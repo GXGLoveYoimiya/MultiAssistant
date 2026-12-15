@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Use vários assistentes de voz ao mesmo tempo: mantenha o Hey Google funcionando com qualquer assistente padrão, mesmo com a tela desligada, e corrija o Super XiaoAi no HyperOS global.</string>
+
+    <!-- Comum -->
+    <string name="common_not_shared_warning">O módulo não está ativado no LSPosed, portanto as configurações ainda não terão efeito. Ative o Multi Assistant no LSPosed, selecione o escopo recomendado e reabra este aplicativo.</string>
+
+    <!-- Navegação -->
+    <string name="nav_home">Início</string>
+    <string name="nav_features">Recursos</string>
+    <string name="nav_settings">Configurações</string>
+
+    <!-- Início -->
+    <string name="main_restart_google">Reiniciar app do Google</string>
+    <string name="restart_google_ok">App do Google reiniciado</string>
+    <string name="restart_google_fail">Falha ao reiniciar. Verifique o acesso Root e tente novamente</string>
+    <string name="status_working">Ativo</string>
+    <string name="status_inactive">Inativo</string>
+    <string name="status_version">Versão %1$s</string>
+    <string name="status_inactive_summary">Ative o módulo no LSPosed e selecione o escopo recomendado</string>
+    <string name="stat_features">Recursos ativos</string>
+    <string name="info_module">Módulo</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">Assistente de voz padrão</string>
+    <string name="env_none">Nenhum</string>
+    <string name="info_google_app">App do Google</string>
+    <string name="info_xiaoai">Super XiaoAi</string>
+    <string name="info_xiaoai_wake">Ativação por voz do Super XiaoAi</string>
+    <string name="env_installed">Instalado</string>
+    <string name="env_installed_ver">Instalado (%1$s)</string>
+    <string name="env_not_installed">Não instalado</string>
+
+    <!-- Recursos -->
+    <string name="features_section_general">Geral</string>
+    <string name="pref_google_always_on_title">Sempre ativar Hey Google</string>
+    <string name="pref_google_always_on_sub">Mantém o Hey Google funcionando mesmo após trocar o assistente de voz padrão. Requer reiniciar o telefone.</string>
+    <string name="pref_google_screen_off_title">Hey Google com tela desligada</string>
+    <string name="pref_google_screen_off_sub">Alguns aparelhos sem suporte oficial desativam o Hey Google com a tela apagada. Ative para usar com a tela desligada. Requer reiniciar o app do Google.</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">Corrigir Super XiaoAi</string>
+    <string name="pref_xiaoai_fix_sub">ROMs globais causam conflito de assinatura ao instalar o Super XiaoAi ou falhas na ativação, reconhecimento de tela e seleção circular. Ative para uso normal. Requer reiniciar o telefone.</string>
+    <string name="pref_xiaoai_mic_share_title">Coexistir com Hey Google</string>
+    <string name="pref_xiaoai_mic_share_sub">Em alguns Xiaomi, ativar o Hey Google desativa a voz do Super XiaoAi. Ative para usar ambos juntos. Requer Root e reiniciar o telefone.</string>
+    <string name="pref_xiaoai_mic_share_no_root">Em alguns telefones Xiaomi, ativar o Hey Google impede que a ativação por voz do Super XiaoAi funcione. Requer acesso Root.</string>
+    <string name="pref_xiaoai_mic_share_no_module">Módulo complementar KernelSU/Magisk (multiassistant) não detectado. Instale e ative o módulo para usar este recurso.</string>
+
+    <!-- Configurações -->
+    <string name="settings_section_general">Geral</string>
+    <string name="main_language_title">Idioma</string>
+    <string name="lang_summary">Definir idioma de exibição do app</string>
+    <string name="lang_system">Seguir sistema</string>
+    <string name="pref_floating_nav">Barra de navegação flutuante</string>
+    <string name="pref_floating_nav_summary">Mostrar a barra de navegação inferior em estilo flutuante</string>
+    <string name="pref_nav_blur">Desfoque de fundo</string>
+    <string name="pref_nav_blur_summary">Desfocar o conteúdo atrás da barra flutuante (Android 13 ou superior)</string>
+    <string name="settings_section_update">Atualizações</string>
+    <string name="settings_check_now">Verificar atualizações</string>
+    <string name="settings_version">Versão atual %1$s</string>
+    <string name="settings_checking">Verificando…</string>
+    <string name="settings_up_to_date">Atualizado (%1$s)</string>
+    <string name="settings_new_version">Nova versão %1$s disponível</string>
+    <string name="settings_tap_to_download">Versão atual %1$s. Toque para ver</string>
+    <string name="settings_check_failed">Falha na verificação. Verifique sua rede e tente novamente</string>
+    <string name="update_title">Versão %1$s</string>
+    <string name="update_text">Versão atual: %1$s</string>
+    <string name="update_later">Mais tarde</string>
+    <string name="update_download">Baixar</string>
+    <string name="settings_section_about">Sobre</string>
+    <string name="settings_project">Página do projeto</string>
+    <string name="settings_issues">Relatar problema</string>
+    <string name="settings_author">Autor</string>
+    <string name="settings_blog">Blog</string>
+    <string name="settings_donate">Doar</string>
+    <string name="settings_license">Licença</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

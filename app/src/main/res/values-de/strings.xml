@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Mehrere Sprachassistenten gleichzeitig nutzen: Hey Google funktioniert auch mit einem anderen Standard-Sprachassistenten und bei ausgeschaltetem Bildschirm, und Super XiaoAi wird auf globalem HyperOS repariert.</string>
+
+    <!-- Allgemein -->
+    <string name="common_not_shared_warning">Das Modul ist in LSPosed nicht aktiviert, sodass Einstellungen noch nicht wirksam werden. Aktiviere Multi Assistant in LSPosed, wähle den empfohlenen Geltungsbereich aus und öffne diese App neu.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Start</string>
+    <string name="nav_features">Funktionen</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Start -->
+    <string name="main_restart_google">Google-App neu starten</string>
+    <string name="restart_google_ok">Google-App neu gestartet</string>
+    <string name="restart_google_fail">Neustart fehlgeschlagen. Prüfe die Root-Rechte und versuche es erneut</string>
+    <string name="status_working">Aktiv</string>
+    <string name="status_inactive">Inaktiv</string>
+    <string name="status_version">Version %1$s</string>
+    <string name="status_inactive_summary">Aktiviere das Modul in LSPosed und wähle den empfohlenen Geltungsbereich</string>
+    <string name="stat_features">Aktive Funktionen</string>
+    <string name="info_module">Modul</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">Standard-Sprachassistent</string>
+    <string name="env_none">Keiner</string>
+    <string name="info_google_app">Google-App</string>
+    <string name="info_xiaoai">Super XiaoAi</string>
+    <string name="info_xiaoai_wake">Super XiaoAi Sprachaktivierung</string>
+    <string name="env_installed">Installiert</string>
+    <string name="env_installed_ver">Installiert (%1$s)</string>
+    <string name="env_not_installed">Nicht installiert</string>
+
+    <!-- Funktionen -->
+    <string name="features_section_general">Allgemein</string>
+    <string name="pref_google_always_on_title">Hey Google immer aktivieren</string>
+    <string name="pref_google_always_on_sub">Hey Google bleibt nutzbar, auch wenn eine andere App als Standard-Sprachassistent gewählt ist. Neustart erforderlich.</string>
+    <string name="pref_google_screen_off_title">Hey Google bei Display aus</string>
+    <string name="pref_google_screen_off_sub">Manche Geräte deaktivieren Hey Google ohne offiziellen Support bei ausgeschaltetem Display. Aktivieren für Nutzung im Standby. Neustart der Google-App erforderlich.</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">Super XiaoAi reparieren</string>
+    <string name="pref_xiaoai_fix_sub">Globale ROMs blockieren Super XiaoAi (Signaturkonflikt) oder Aktivierung, Bildschirmerkennung und Einkreisen. Aktivieren für normale Nutzung. Neustart erforderlich.</string>
+    <string name="pref_xiaoai_mic_share_title">Koexistenz mit Hey Google</string>
+    <string name="pref_xiaoai_mic_share_sub">Auf manchen Xiaomi-Geräten blockiert Hey Google die Sprachaktivierung von Super XiaoAi. Aktivieren für parallele Nutzung. Root und Neustart erforderlich.</string>
+    <string name="pref_xiaoai_mic_share_no_root">Auf einigen Xiaomi-Geräten verhindert aktiviertes Hey Google die Sprachaktivierung von Super XiaoAi. Erfordert Root-Rechte.</string>
+    <string name="pref_xiaoai_mic_share_no_module">Zugehöriges KernelSU/Magisk-Modul (multiassistant) nicht gefunden. Installiere und aktiviere das Modul, um diese Funktion zu nutzen.</string>
+
+    <!-- Einstellungen -->
+    <string name="settings_section_general">Allgemein</string>
+    <string name="main_language_title">Sprache</string>
+    <string name="lang_summary">Anzeigesprache der App festlegen</string>
+    <string name="lang_system">Systemsprache</string>
+    <string name="pref_floating_nav">Schwebende Navigationsleiste</string>
+    <string name="pref_floating_nav_summary">Untere Navigationsleiste schwebend anzeigen</string>
+    <string name="pref_nav_blur">Hintergrundunschärfe</string>
+    <string name="pref_nav_blur_summary">Inhalt hinter der schwebenden Leiste weichzeichnen (ab Android 13)</string>
+    <string name="settings_section_update">Updates</string>
+    <string name="settings_check_now">Nach Updates suchen</string>
+    <string name="settings_version">Aktuelle Version %1$s</string>
+    <string name="settings_checking">Wird geprüft…</string>
+    <string name="settings_up_to_date">Aktuell (%1$s)</string>
+    <string name="settings_new_version">Neue Version %1$s verfügbar</string>
+    <string name="settings_tap_to_download">Aktuelle Version %1$s. Zum Anzeigen tippen</string>
+    <string name="settings_check_failed">Prüfung fehlgeschlagen. Netzwerk prüfen und erneut versuchen</string>
+    <string name="update_title">Version %1$s</string>
+    <string name="update_text">Aktuelle Version: %1$s</string>
+    <string name="update_later">Später</string>
+    <string name="update_download">Herunterladen</string>
+    <string name="settings_section_about">Über</string>
+    <string name="settings_project">Projektseite</string>
+    <string name="settings_issues">Problem melden</string>
+    <string name="settings_author">Autor</string>
+    <string name="settings_blog">Blog</string>
+    <string name="settings_donate">Spenden</string>
+    <string name="settings_license">Lizenz</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

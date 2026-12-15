@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">여러 음성 어시스턴트를 동시에 사용할 수 있습니다. 기본 음성 어시스턴트를 변경해도 화면이 꺼진 상태에서 Hey Google을 사용할 수 있으며, 글로벌 HyperOS의 Super XiaoAi 문제도 해결합니다.</string>
+
+    <!-- 공통 -->
+    <string name="common_not_shared_warning">모듈이 LSPosed에서 활성화되지 않아 설정이 아직 적용되지 않습니다. LSPosed에서 모듈을 활성화하고 권장 범위를 선택한 뒤 이 앱을 다시 열어주세요.</string>
+
+    <!-- 내비게이션 -->
+    <string name="nav_home">홈</string>
+    <string name="nav_features">기능</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- 홈 -->
+    <string name="main_restart_google">Google 앱 재시작</string>
+    <string name="restart_google_ok">Google 앱을 재시작했습니다</string>
+    <string name="restart_google_fail">재시작에 실패했습니다. Root 권한을 확인한 후 다시 시도하세요</string>
+    <string name="status_working">작동 중</string>
+    <string name="status_inactive">비활성화됨</string>
+    <string name="status_version">버전 %1$s</string>
+    <string name="status_inactive_summary">LSPosed에서 모듈을 활성화하고 권장 범위를 선택하세요</string>
+    <string name="stat_features">켜진 기능</string>
+    <string name="info_module">모듈</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">기본 음성 어시스턴트</string>
+    <string name="env_none">없음</string>
+    <string name="info_google_app">Google 앱</string>
+    <string name="info_xiaoai">Super XiaoAi</string>
+    <string name="info_xiaoai_wake">Super XiaoAi 음성 호출</string>
+    <string name="env_installed">설치됨</string>
+    <string name="env_installed_ver">설치됨 (%1$s)</string>
+    <string name="env_not_installed">미설치</string>
+
+    <!-- 기능 -->
+    <string name="features_section_general">일반</string>
+    <string name="pref_google_always_on_title">Hey Google 항상 활성화</string>
+    <string name="pref_google_always_on_sub">기본 음성 어시스턴트를 다른 앱으로 바꿔도 Hey Google을 계속 사용할 수 있습니다. 재시작 후 적용됩니다.</string>
+    <string name="pref_google_screen_off_title">화면 꺼짐 시 Hey Google</string>
+    <string name="pref_google_screen_off_sub">공식 Google 음성 호출 미지원 기기에서는 화면이 꺼지면 Hey Google이 중지됩니다. 켜면 화면이 꺼져도 호출할 수 있습니다. Google 앱 재시작 후 적용됩니다.</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">Super XiaoAi 수정</string>
+    <string name="pref_xiaoai_fix_sub">글로벌 ROM에서는 서명 충돌로 설치가 안 되거나 호출, 화면 인식, 동그라미 검색이 작동하지 않습니다. 켜면 정상적으로 설치 및 사용할 수 있습니다. 재시작 후 적용됩니다.</string>
+    <string name="pref_xiaoai_mic_share_title">Hey Google과 공존</string>
+    <string name="pref_xiaoai_mic_share_sub">일부 Xiaomi 기기에서는 Hey Google을 켜면 Super XiaoAi 음성 호출이 작동하지 않습니다. 켜면 둘 다 동시에 사용할 수 있습니다. Root 권한이 필요하며 재시작 후 적용됩니다.</string>
+    <string name="pref_xiaoai_mic_share_no_root">일부 Xiaomi 기기에서는 Hey Google을 켜면 Super XiaoAi 음성 호출이 작동하지 않습니다. Root 권한이 필요합니다.</string>
+    <string name="pref_xiaoai_mic_share_no_module">전용 KernelSU/Magisk 모듈(multiassistant)이 감지되지 않았습니다. 모듈을 설치하고 활성화해야 이 기능을 사용할 수 있습니다.</string>
+
+    <!-- 설정 -->
+    <string name="settings_section_general">일반</string>
+    <string name="main_language_title">언어</string>
+    <string name="lang_summary">앱 표시 언어 설정</string>
+    <string name="lang_system">시스템 설정 따르기</string>
+    <string name="pref_floating_nav">플로팅 내비게이션 바</string>
+    <string name="pref_floating_nav_summary">하단 내비게이션 바를 플로팅 스타일로 표시합니다</string>
+    <string name="pref_nav_blur">배경 흐림</string>
+    <string name="pref_nav_blur_summary">플로팅 바 뒤의 콘텐츠를 흐리게 표시합니다 (Android 13 이상)</string>
+    <string name="settings_section_update">업데이트</string>
+    <string name="settings_check_now">업데이트 확인</string>
+    <string name="settings_version">현재 버전 %1$s</string>
+    <string name="settings_checking">확인 중…</string>
+    <string name="settings_up_to_date">최신 버전입니다 (%1$s)</string>
+    <string name="settings_new_version">새 버전 %1$s 사용 가능</string>
+    <string name="settings_tap_to_download">현재 버전 %1$s. 탭하여 보기</string>
+    <string name="settings_check_failed">확인에 실패했습니다. 네트워크를 확인한 후 다시 시도하세요</string>
+    <string name="update_title">버전 %1$s</string>
+    <string name="update_text">현재 버전: %1$s</string>
+    <string name="update_later">나중에</string>
+    <string name="update_download">다운로드</string>
+    <string name="settings_section_about">정보</string>
+    <string name="settings_project">프로젝트 페이지</string>
+    <string name="settings_issues">문제 신고</string>
+    <string name="settings_author">개발자</string>
+    <string name="settings_blog">블로그</string>
+    <string name="settings_donate">후원</string>
+    <string name="settings_license">라이선스</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 系统框架：旧版 Xposed API（xposedscope 元数据）写 android，新版写法是 system，两个都写 -->
+    <string-array name="scope" translatable="false">
+        <item>android</item>
+        <item>system</item>
+        <item>com.google.android.googlequicksearchbox</item>
+        <item>com.miui.voiceassist</item>
+        <item>com.miui.voicetrigger</item>
+    </string-array>
+</resources>

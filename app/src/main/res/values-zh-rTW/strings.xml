@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">支援同時使用多個語音助理：更換預設語音助理後仍可於螢幕關閉時喚醒 Hey Google，並修復國際版 HyperOS 的超級小愛。</string>
+
+    <!-- 通用 -->
+    <string name="common_not_shared_warning">模組尚未在 LSPosed 中啟用，設定暫不生效。請先在 LSPosed 中啟用模組並勾選建議作用範圍，然後重新開啟本應用程式。</string>
+
+    <!-- 底欄 -->
+    <string name="nav_home">首頁</string>
+    <string name="nav_features">功能</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- 首頁 -->
+    <string name="main_restart_google">重新啟動 Google 應用程式</string>
+    <string name="restart_google_ok">已重新啟動 Google 應用程式</string>
+    <string name="restart_google_fail">重新啟動失敗，請檢查 Root 權限後再試</string>
+    <string name="status_working">運作中</string>
+    <string name="status_inactive">未啟用</string>
+    <string name="status_version">版本 %1$s</string>
+    <string name="status_inactive_summary">請在 LSPosed 中啟用模組並勾選建議作用範圍</string>
+    <string name="stat_features">已開啟功能</string>
+    <string name="info_module">模組</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">預設語音助理</string>
+    <string name="env_none">無</string>
+    <string name="info_google_app">Google 應用程式</string>
+    <string name="info_xiaoai">超級小愛</string>
+    <string name="info_xiaoai_wake">超級小愛語音喚醒</string>
+    <string name="env_installed">已安裝</string>
+    <string name="env_installed_ver">已安裝（%1$s）</string>
+    <string name="env_not_installed">未安裝</string>
+
+    <!-- 功能 -->
+    <string name="features_section_general">一般</string>
+    <string name="pref_google_always_on_title">始終啟用 Hey Google</string>
+    <string name="pref_google_always_on_sub">開啟後，將預設語音助理改為其他應用程式時仍可使用 Hey Google。重新啟動手機後生效。</string>
+    <string name="pref_google_screen_off_title">螢幕關閉時可用 Hey Google</string>
+    <string name="pref_google_screen_off_sub">部分手機不受 Google 官方語音喚醒支援，螢幕關閉後會自動停用 Hey Google。開啟後螢幕關閉也能正常喚醒。重新啟動 Google 應用程式後生效。</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">修復超級小愛</string>
+    <string name="pref_xiaoai_fix_sub">國際版系統預設不支援超級小愛，會因簽章衝突無法安裝，或喚醒、識屏、畫圈異常。開啟後可正常安裝與使用。重新啟動手機後生效。</string>
+    <string name="pref_xiaoai_mic_share_title">與 Hey Google 共存</string>
+    <string name="pref_xiaoai_mic_share_sub">部分小米手機開啟 Hey Google 後會導致超級小愛無法語音喚醒。開啟後可讓兩者同時可用。需要 Root 權限，重新啟動手機後生效。</string>
+    <string name="pref_xiaoai_mic_share_no_root">部分小米手機開啟 Hey Google 後會導致超級小愛無法語音喚醒。需要 Root 權限。</string>
+    <string name="pref_xiaoai_mic_share_no_module">未偵測到配套的 KernelSU/Magisk 模組（multiassistant），安裝並啟用該模組後才能開啟此功能。</string>
+
+    <!-- 設定 -->
+    <string name="settings_section_general">一般</string>
+    <string name="main_language_title">語言</string>
+    <string name="lang_summary">設定應用程式顯示語言</string>
+    <string name="lang_system">跟隨系統</string>
+    <string name="pref_floating_nav">懸浮底欄</string>
+    <string name="pref_floating_nav_summary">以懸浮樣式顯示底部導覽列</string>
+    <string name="pref_nav_blur">背景模糊</string>
+    <string name="pref_nav_blur_summary">模糊懸浮底欄後方內容（需 Android 13 以上）</string>
+    <string name="settings_section_update">更新</string>
+    <string name="settings_check_now">檢查更新</string>
+    <string name="settings_version">目前版本 %1$s</string>
+    <string name="settings_checking">正在檢查…</string>
+    <string name="settings_up_to_date">已是最新版本（%1$s）</string>
+    <string name="settings_new_version">發現新版本 %1$s</string>
+    <string name="settings_tap_to_download">目前版本 %1$s，點擊查看</string>
+    <string name="settings_check_failed">檢查失敗，請檢查網路後再試</string>
+    <string name="update_title">新版本 %1$s</string>
+    <string name="update_text">目前版本：%1$s</string>
+    <string name="update_later">稍後</string>
+    <string name="update_download">下載</string>
+    <string name="settings_section_about">關於</string>
+    <string name="settings_project">專案首頁</string>
+    <string name="settings_issues">問題回報</string>
+    <string name="settings_author">作者</string>
+    <string name="settings_blog">部落格</string>
+    <string name="settings_donate">贊助</string>
+    <string name="settings_license">開源授權</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

@@ -1,0 +1,19 @@
+# 编译产物
+build/
+**/build/
+.gradle/
+local.properties
+.idea/
+*.apk
+*.zip
+*.idsig
+# 签名密钥不进版本库（在 _toolchain）
+*.keystore
+*.jks
+*.keystore.properties
+.kotlin/
+# 内部交接/任务文档（含本机路径，不公开）
+HANDOFF.md
+docs_ag_*.md
+# 发布说明草稿（发 Release 时用 --notes-file）
+release_notes_*.md

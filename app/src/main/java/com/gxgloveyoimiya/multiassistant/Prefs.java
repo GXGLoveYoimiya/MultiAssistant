@@ -1,0 +1,51 @@
+package com.gxgloveyoimiya.multiassistant;
+
+import de.robv.android.xposed.XSharedPreferences;
+
+/**
+ * 模块设置。界面用 MODE_WORLD_READABLE 写，被挂钩的进程里用 XSharedPreferences 读。
+ * 每项功能一个开关，全部默认关闭。
+ */
+final class Prefs {
+    static final String PKG = "com.gxgloveyoimiya.multiassistant";
+    static final String FILE = "settings";
+
+    // ---- 通用（所有机型） ----
+    /** Google 唤醒常驻：默认助手不是 Google 时，另外保持 Google 语音服务运行（Hey Google 照常可用）。系统框架，重启生效 */
+    static final String GOOGLE_ALWAYS_ON = "google_always_on";
+    /** 熄屏/锁屏也能说 Hey Google（原 Hey Google Fix）。Google 应用，重启 Google 应用后生效 */
+    static final String GOOGLE_SCREEN_OFF = "google_screen_off";
+
+    // ---- 小米专属 ----
+    /** 修复超级小爱：允许安装并授予系统权限、系统应用身份（电源键等唤醒设置）、开机自动启动语音唤醒、识屏与画圈权限。系统框架+小爱进程，重启生效 */
+    static final String XIAOAI_FIX = "xiaoai_fix";
+    /**
+     * 小爱与其他唤醒词共用麦克风：不是 Xposed 功能，由 KernelSU/Magisk 模块在开机时覆盖音频配置
+     * （concurrent_capture=true）。这里只存界面状态，真正的开关是 /data/adb/multiassistant/mic_share_off 文件（存在即关闭）。
+     */
+    static final String XIAOAI_MIC_SHARE = "xiaoai_mic_share";
+
+    private static XSharedPreferences xsp;
+    private static long lastCheck;
+
+    private Prefs() {
+    }
+
+    private static synchronized XSharedPreferences get() {
+        if (xsp == null) xsp = new XSharedPreferences(PKG, FILE);
+        long now = android.os.SystemClock.uptimeMillis();
+        if (now - lastCheck > 500) {          // 最多半秒检查一次文件变化
+            lastCheck = now;
+            if (xsp.hasFileChanged()) xsp.reload();
+        }
+        return xsp;
+    }
+
+    static boolean on(String key) {
+        try {
+            return get().getBoolean(key, false);
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+}

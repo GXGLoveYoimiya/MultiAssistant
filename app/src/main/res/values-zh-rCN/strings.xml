@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">支持多个语音助手同时使用：更换默认语音助手后仍可熄屏唤醒 Hey Google，并修复 HyperOS 国际版的超级小爱。</string>
+
+    <!-- 通用 -->
+    <string name="common_not_shared_warning">模块尚未在 LSPosed 中启用，设置暂不生效。请先在 LSPosed 中启用模块并勾选推荐作用域，然后重新打开本应用。</string>
+
+    <!-- 底栏 -->
+    <string name="nav_home">主页</string>
+    <string name="nav_features">功能</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 主页 -->
+    <string name="main_restart_google">重启 Google 应用</string>
+    <string name="restart_google_ok">已重启 Google 应用</string>
+    <string name="restart_google_fail">重启失败，请检查 Root 权限后重试</string>
+    <string name="status_working">工作中</string>
+    <string name="status_inactive">未启用</string>
+    <string name="status_version">版本 %1$s</string>
+    <string name="status_inactive_summary">请在 LSPosed 中启用模块并勾选推荐作用域</string>
+    <string name="stat_features">已开启功能</string>
+    <string name="info_module">模块</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">默认语音助手</string>
+    <string name="env_none">无</string>
+    <string name="info_google_app">Google 应用</string>
+    <string name="info_xiaoai">超级小爱</string>
+    <string name="info_xiaoai_wake">超级小爱语音唤醒</string>
+    <string name="env_installed">已安装</string>
+    <string name="env_installed_ver">已安装（%1$s）</string>
+    <string name="env_not_installed">未安装</string>
+
+    <!-- 功能 -->
+    <string name="features_section_general">通用</string>
+    <string name="pref_google_always_on_title">始终启用 Hey Google</string>
+    <string name="pref_google_always_on_sub">开启后，将默认语音助手改为其他应用时仍可使用 Hey Google。重启手机后生效。</string>
+    <string name="pref_google_screen_off_title">熄屏可用 Hey Google</string>
+    <string name="pref_google_screen_off_sub">部分手机不受 Google 官方语音唤醒支持，熄屏后会自动停用 Hey Google。开启后熄屏也能正常唤醒。重启 Google 应用后生效。</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">修复超级小爱</string>
+    <string name="pref_xiaoai_fix_sub">国际版系统默认不支持超级小爱，会因签名冲突无法安装，或唤醒、识屏、画圈异常。开启后可正常安装和使用。重启手机后生效。</string>
+    <string name="pref_xiaoai_mic_share_title">与 Hey Google 共存</string>
+    <string name="pref_xiaoai_mic_share_sub">部分小米手机开启 Hey Google 后会导致超级小爱无法语音唤醒。开启后可让两者同时可用。需要 Root 权限，重启手机后生效。</string>
+    <string name="pref_xiaoai_mic_share_no_root">部分小米手机开启 Hey Google 后会导致超级小爱无法语音唤醒。需要 Root 权限。</string>
+    <string name="pref_xiaoai_mic_share_no_module">未检测到配套的 KernelSU/Magisk 模块（multiassistant），安装并启用该模块后才能开启此功能。</string>
+
+    <!-- 设置 -->
+    <string name="settings_section_general">通用</string>
+    <string name="main_language_title">语言</string>
+    <string name="lang_summary">设置应用显示语言</string>
+    <string name="lang_system">跟随系统</string>
+    <string name="pref_floating_nav">悬浮底栏</string>
+    <string name="pref_floating_nav_summary">以悬浮样式显示底部导航栏</string>
+    <string name="pref_nav_blur">背景模糊</string>
+    <string name="pref_nav_blur_summary">模糊悬浮底栏后方内容（需 Android 13 及以上）</string>
+    <string name="settings_section_update">更新</string>
+    <string name="settings_check_now">检查更新</string>
+    <string name="settings_version">当前版本 %1$s</string>
+    <string name="settings_checking">正在检查…</string>
+    <string name="settings_up_to_date">已是最新版本（%1$s）</string>
+    <string name="settings_new_version">发现新版本 %1$s</string>
+    <string name="settings_tap_to_download">当前版本 %1$s，点击查看</string>
+    <string name="settings_check_failed">检查失败，请检查网络后重试</string>
+    <string name="update_title">新版本 %1$s</string>
+    <string name="update_text">当前版本：%1$s</string>
+    <string name="update_later">稍后</string>
+    <string name="update_download">下载</string>
+    <string name="settings_section_about">关于</string>
+    <string name="settings_project">项目主页</string>
+    <string name="settings_issues">问题反馈</string>
+    <string name="settings_author">作者</string>
+    <string name="settings_blog">博客</string>
+    <string name="settings_donate">捐赠</string>
+    <string name="settings_license">开源许可</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">複数の音声アシスタントを同時に利用できます。デフォルトの音声アシスタントを変更しても画面オフで Hey Google を使え、グローバル版 HyperOS の Super XiaoAi も修復します。</string>
+
+    <!-- 共通 -->
+    <string name="common_not_shared_warning">モジュールが LSPosed で有効になっていないため、設定はまだ反映されません。LSPosed で有効にして推奨スコープを選択し、このアプリを開き直してください。</string>
+
+    <!-- ナビゲーション -->
+    <string name="nav_home">ホーム</string>
+    <string name="nav_features">機能</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- ホーム -->
+    <string name="main_restart_google">Google アプリを再起動</string>
+    <string name="restart_google_ok">Google アプリを再起動しました</string>
+    <string name="restart_google_fail">再起動に失敗しました。Root 権限を確認してやり直してください</string>
+    <string name="status_working">動作中</string>
+    <string name="status_inactive">無効</string>
+    <string name="status_version">バージョン %1$s</string>
+    <string name="status_inactive_summary">LSPosed でモジュールを有効にし、推奨スコープを選択してください</string>
+    <string name="stat_features">有効な機能</string>
+    <string name="info_module">モジュール</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">デフォルト音声アシスタント</string>
+    <string name="env_none">なし</string>
+    <string name="info_google_app">Google アプリ</string>
+    <string name="info_xiaoai">Super XiaoAi</string>
+    <string name="info_xiaoai_wake">Super XiaoAi 音声起動</string>
+    <string name="env_installed">インストール済み</string>
+    <string name="env_installed_ver">インストール済み（%1$s）</string>
+    <string name="env_not_installed">未インストール</string>
+
+    <!-- 機能 -->
+    <string name="features_section_general">一般</string>
+    <string name="pref_google_always_on_title">Hey Google を常時有効</string>
+    <string name="pref_google_always_on_sub">デフォルト音声アシスタントを変更しても Hey Google を使えます。再起動後に有効になります。</string>
+    <string name="pref_google_screen_off_title">画面オフで Hey Google</string>
+    <string name="pref_google_screen_off_sub">公式の音声起動に非対応な端末では画面オフ時に Hey Google が停止します。有効にすると画面オフでも起動できます。Google アプリの再起動後に有効になります。</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">Super XiaoAi を修復</string>
+    <string name="pref_xiaoai_fix_sub">グローバル版では署名の競合でインストールできない、または起動・画面認識・囲んで検索が正常に動作しません。有効にすると正常に利用できます。再起動後に有効になります。</string>
+    <string name="pref_xiaoai_mic_share_title">Hey Google と共存</string>
+    <string name="pref_xiaoai_mic_share_sub">一部の Xiaomi 端末では Hey Google が有効だと Super XiaoAi の音声起動が使えません。有効にすると両方同時に使えます。Root 権限が必要で、再起動後に有効になります。</string>
+    <string name="pref_xiaoai_mic_share_no_root">一部の Xiaomi 端末では Hey Google を有効にすると Super XiaoAi の音声起動が使えなくなります。Root 権限が必要です。</string>
+    <string name="pref_xiaoai_mic_share_no_module">専用の KernelSU/Magisk モジュール（multiassistant）が見つかりません。インストールして有効にすると利用できます。</string>
+
+    <!-- 設定 -->
+    <string name="settings_section_general">一般</string>
+    <string name="main_language_title">言語</string>
+    <string name="lang_summary">アプリの表示言語を設定</string>
+    <string name="lang_system">システムに従う</string>
+    <string name="pref_floating_nav">フローティングバー</string>
+    <string name="pref_floating_nav_summary">下部のナビゲーションバーをフローティング表示にします</string>
+    <string name="pref_nav_blur">背景のぼかし</string>
+    <string name="pref_nav_blur_summary">フローティングバーの背後をぼかします（Android 13 以降）</string>
+    <string name="settings_section_update">アップデート</string>
+    <string name="settings_check_now">アップデートを確認</string>
+    <string name="settings_version">現在のバージョン %1$s</string>
+    <string name="settings_checking">確認中…</string>
+    <string name="settings_up_to_date">最新バージョンです（%1$s）</string>
+    <string name="settings_new_version">新しいバージョン %1$s があります</string>
+    <string name="settings_tap_to_download">現在のバージョン %1$s。タップして表示</string>
+    <string name="settings_check_failed">確認に失敗しました。ネットワークを確認してやり直してください</string>
+    <string name="update_title">バージョン %1$s</string>
+    <string name="update_text">現在のバージョン：%1$s</string>
+    <string name="update_later">後で</string>
+    <string name="update_download">ダウンロード</string>
+    <string name="settings_section_about">このアプリについて</string>
+    <string name="settings_project">プロジェクトページ</string>
+    <string name="settings_issues">問題を報告</string>
+    <string name="settings_author">作者</string>
+    <string name="settings_blog">ブログ</string>
+    <string name="settings_donate">寄付</string>
+    <string name="settings_license">ライセンス</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

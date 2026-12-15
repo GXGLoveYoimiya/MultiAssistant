@@ -1,0 +1,21 @@
+<!-- Multi Assistant 单色主题图标：双圆交叠（左实右半透，保留交叠层次） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.86"
+        android:scaleY="0.86">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.95"
+            android:pathData="M46.08,38.16 A15.84,15.84 0 1,0 46.08,69.84 A15.84,15.84 0 1,0 46.08,38.16 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.50"
+            android:pathData="M61.92,38.16 A15.84,15.84 0 1,0 61.92,69.84 A15.84,15.84 0 1,0 61.92,38.16 Z" />
+    </group>
+</vector>

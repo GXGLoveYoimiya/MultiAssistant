@@ -1,0 +1,86 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'com.gxgloveyoimiya.multiassistant'
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
+
+    defaultConfig {
+        applicationId 'com.gxgloveyoimiya.multiassistant'
+        minSdk 31
+        targetSdk 37
+        versionCode 1
+        versionName '1.0'
+    }
+
+    androidResources {
+        localeFilters += ['en', 'zh-rCN', 'zh-rTW', 'zh-rHK', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'pt']
+    }
+
+    def ksPath = System.getenv('SIGN_PROPS') ?: findProperty('signProps') ?: "${rootDir}/../../_toolchain/GXGLoveYoimiya.keystore.properties"
+    def ksFile = file(ksPath)
+    def ksProps = new Properties()
+    if (ksFile.exists()) ksFile.withInputStream { ksProps.load(it) }
+    else logger.warn("没有签名配置 ${ksFile}，使用 debug 密钥签名")
+    signingConfigs {
+        if (ksFile.exists()) {
+            gxg {
+                storeFile file(ksProps['storeFile'])
+                storePassword ksProps['storePassword']
+                keyAlias ksProps['keyAlias']
+                keyPassword ksProps['keyPassword']
+            }
+        }
+    }
+    def signing = ksFile.exists() ? signingConfigs.gxg : signingConfigs.debug
+    buildTypes {
+        debug { signingConfig signing }
+        release {
+            signingConfig signing
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures { compose true }
+}
+
+dependencies {
+    compileOnly project(':xposed-stub')
+    implementation platform('androidx.compose:compose-bom:2026.09.00')
+    implementation 'androidx.compose.ui:ui'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'top.yukonga.miuix.kmp:miuix-ui-android:0.9.5-rc02'
+    implementation 'top.yukonga.miuix.kmp:miuix-preference-android:0.9.5-rc02'
+    implementation 'top.yukonga.miuix.kmp:miuix-glass-android:0.9.5-rc02'
+    implementation 'top.yukonga.miuix.kmp:miuix-blur-android:0.9.5-rc02'
+    implementation 'top.yukonga.miuix.kmp:miuix-icons-android:0.9.5-rc02'
+    implementation 'androidx.compose.material:material-icons-extended'
+    implementation 'androidx.activity:activity-compose:1.12.4'
+    implementation 'androidx.core:core-ktx:1.19.0'
+}
+
+tasks.register('copyReleaseApk') {
+    def apk = layout.buildDirectory.file('outputs/apk/release/app-release.apk')
+    def dest = file("${rootDir}/../../MultiAssistant_v${android.defaultConfig.versionName}.apk")
+    doNotTrackState('复制到共享目录，不做增量检查')
+    doLast {
+        java.nio.file.Files.copy(
+            apk.get().asFile.toPath(),
+            dest.toPath(),
+            java.nio.file.StandardCopyOption.REPLACE_EXISTING
+        )
+    }
+}
+
+tasks.matching { it.name == 'assembleRelease' }.configureEach {
+    finalizedBy(tasks.named('copyReleaseApk'))
+}

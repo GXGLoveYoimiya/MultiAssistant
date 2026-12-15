@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="xposed_description">Одновременная работа нескольких голосовых ассистентов: Hey Google продолжает работать с любым ассистентом по умолчанию и при выключенном экране, а также исправляется работа Super XiaoAi на глобальной HyperOS.</string>
+
+    <!-- Общее -->
+    <string name="common_not_shared_warning">Модуль не включён в LSPosed, поэтому настройки пока не действуют. Включите Multi Assistant в LSPosed, выберите рекомендуемую область и перезапустите приложение.</string>
+
+    <!-- Навигация -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_features">Функции</string>
+    <string name="nav_settings">Настройки</string>
+
+    <!-- Главная -->
+    <string name="main_restart_google">Перезапустить приложение Google</string>
+    <string name="restart_google_ok">Приложение Google перезапущено</string>
+    <string name="restart_google_fail">Не удалось перезапустить. Проверьте права Root и повторите попытку</string>
+    <string name="status_working">Активен</string>
+    <string name="status_inactive">Отключён</string>
+    <string name="status_version">Версия %1$s</string>
+    <string name="status_inactive_summary">Включите модуль в LSPosed и выберите рекомендуемую область</string>
+    <string name="stat_features">Включено функций</string>
+    <string name="info_module">Модуль</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">Голосовой ассистент по умолчанию</string>
+    <string name="env_none">Нет</string>
+    <string name="info_google_app">Приложение Google</string>
+    <string name="info_xiaoai">Super XiaoAi</string>
+    <string name="info_xiaoai_wake">Голосовая активация Super XiaoAi</string>
+    <string name="env_installed">Установлено</string>
+    <string name="env_installed_ver">Установлено (%1$s)</string>
+    <string name="env_not_installed">Не установлено</string>
+
+    <!-- Функции -->
+    <string name="features_section_general">Общие</string>
+    <string name="pref_google_always_on_title">Всегда включать Hey Google</string>
+    <string name="pref_google_always_on_sub">Сохраняет работу Hey Google даже при выборе другого голосового ассистента по умолчанию. Требуется перезагрузка.</string>
+    <string name="pref_google_screen_off_title">Hey Google при выкл. экране</string>
+    <string name="pref_google_screen_off_sub">Некоторые устройства отключают Hey Google при выключении экрана без официальной поддержки. Включите для работы с выкл. экраном. Требуется перезапуск Google.</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">Исправить Super XiaoAi</string>
+    <string name="pref_xiaoai_fix_sub">Глобальные прошивки вызывают конфликт подписей при установке Super XiaoAi и сбои активации, экрана и обведения. Включите для нормальной работы. Требуется перезагрузка.</string>
+    <string name="pref_xiaoai_mic_share_title">Совместимость с Hey Google</string>
+    <string name="pref_xiaoai_mic_share_sub">На некоторых Xiaomi включённый Hey Google блокирует голосовую активацию Super XiaoAi. Включите для совместной работы. Нужны Root и перезагрузка.</string>
+    <string name="pref_xiaoai_mic_share_no_root">На некоторых смартфонах Xiaomi включение Hey Google отключает голосовую активацию Super XiaoAi. Требуются права Root.</string>
+    <string name="pref_xiaoai_mic_share_no_module">Сопутствующий модуль KernelSU/Magisk (multiassistant) не найден. Установите и включите его для использования этой функции.</string>
+
+    <!-- Настройки -->
+    <string name="settings_section_general">Общие</string>
+    <string name="main_language_title">Язык</string>
+    <string name="lang_summary">Язык интерфейса приложения</string>
+    <string name="lang_system">Как в системе</string>
+    <string name="pref_floating_nav">Плавающая панель навигации</string>
+    <string name="pref_floating_nav_summary">Отображать нижнюю панель навигации в плавающем стиле</string>
+    <string name="pref_nav_blur">Размытие фона</string>
+    <string name="pref_nav_blur_summary">Размывать содержимое за плавающей панелью (Android 13 и выше)</string>
+    <string name="settings_section_update">Обновления</string>
+    <string name="settings_check_now">Проверить обновления</string>
+    <string name="settings_version">Текущая версия %1$s</string>
+    <string name="settings_checking">Проверка…</string>
+    <string name="settings_up_to_date">Последняя версия (%1$s)</string>
+    <string name="settings_new_version">Доступна новая версия %1$s</string>
+    <string name="settings_tap_to_download">Текущая версия %1$s. Нажмите для просмотра</string>
+    <string name="settings_check_failed">Ошибка проверки. Проверьте сеть и повторите попытку</string>
+    <string name="update_title">Версия %1$s</string>
+    <string name="update_text">Текущая версия: %1$s</string>
+    <string name="update_later">Позже</string>
+    <string name="update_download">Скачать</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_project">Страница проекта</string>
+    <string name="settings_issues">Сообщить о проблеме</string>
+    <string name="settings_author">Автор</string>
+    <string name="settings_blog">Блог</string>
+    <string name="settings_donate">Поддержать</string>
+    <string name="settings_license">Лицензия</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>

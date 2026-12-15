@@ -1,0 +1,6 @@
+id=multiassistant
+name=Multi Assistant
+version=v1.0
+versionCode=1
+author=GXGLoveYoimiya
+description=Multi Assistant 的配套模块：开机时开启高通录音并发唤醒，让“小爱同学”和其他唤醒词（如 Hey Google）能同时监听

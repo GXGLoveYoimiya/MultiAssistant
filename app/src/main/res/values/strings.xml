@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Multi Assistant</string>
+    <string name="xposed_description">Use multiple voice assistants at the same time: keep Hey Google working with any default voice assistant, even when the screen is off, and fix Super XiaoAi on global HyperOS.</string>
+
+    <!-- Common -->
+    <string name="common_not_shared_warning">The module is not enabled in LSPosed, so settings will not take effect yet. Enable Multi Assistant in LSPosed, select the recommended scope, then reopen this app.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_features">Features</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="main_restart_google">Restart Google app</string>
+    <string name="restart_google_ok">Google app restarted</string>
+    <string name="restart_google_fail">Failed to restart. Check Root access and try again</string>
+    <string name="status_working">Active</string>
+    <string name="status_inactive">Not enabled</string>
+    <string name="status_version">Version %1$s</string>
+    <string name="status_inactive_summary">Enable the module in LSPosed and select the recommended scope</string>
+    <string name="stat_features">Features on</string>
+    <string name="info_module">Module</string>
+    <string name="info_android">Android</string>
+    <string name="info_default_assistant">Default voice assistant</string>
+    <string name="env_none">None</string>
+    <string name="info_google_app">Google app</string>
+    <string name="info_xiaoai">Super XiaoAi</string>
+    <string name="info_xiaoai_wake">Super XiaoAi Voice Wake</string>
+    <string name="env_installed">Installed</string>
+    <string name="env_installed_ver">Installed (%1$s)</string>
+    <string name="env_not_installed">Not installed</string>
+
+    <!-- Features -->
+    <string name="features_section_general">General</string>
+    <string name="pref_google_always_on_title">Always enable Hey Google</string>
+    <string name="pref_google_always_on_sub">Keep Hey Google working even when another app is set as the default voice assistant. Takes effect after reboot.</string>
+    <string name="pref_google_screen_off_title">Hey Google with screen off</string>
+    <string name="pref_google_screen_off_sub">Some phones do not support official Google voice wake-up and disable Hey Google when the screen is off. Enable to wake with screen off. Takes effect after restarting the Google app.</string>
+    <string name="features_section_xiaomi">HyperOS</string>
+    <string name="pref_xiaoai_fix_title">Fix Super XiaoAi</string>
+    <string name="pref_xiaoai_fix_sub">Global ROMs do not support Super XiaoAi, causing install signature conflicts or broken wake-up, screen recognition, and circle select. Enable for normal installation and use. Takes effect after reboot.</string>
+    <string name="pref_xiaoai_mic_share_title">Coexist with Hey Google</string>
+    <string name="pref_xiaoai_mic_share_sub">On some Xiaomi phones, enabling Hey Google breaks Super XiaoAi voice wake-up. Enable to use both together. Requires Root access. Takes effect after reboot.</string>
+    <string name="pref_xiaoai_mic_share_no_root">On some Xiaomi phones, enabling Hey Google stops Super XiaoAi voice wake-up from working. Requires Root access.</string>
+    <string name="pref_xiaoai_mic_share_no_module">Companion KernelSU/Magisk module (multiassistant) not detected. Install and enable it to use this feature.</string>
+
+    <!-- Settings -->
+    <string name="settings_section_general">General</string>
+    <string name="main_language_title">Language</string>
+    <string name="lang_summary">Set app display language</string>
+    <string name="lang_system">Follow system</string>
+    <string name="pref_floating_nav">Floating navigation bar</string>
+    <string name="pref_floating_nav_summary">Show the bottom navigation bar as a floating bar</string>
+    <string name="pref_nav_blur">Background blur</string>
+    <string name="pref_nav_blur_summary">Blur content behind the floating bar (Android 13 or later)</string>
+    <string name="settings_section_update">Updates</string>
+    <string name="settings_check_now">Check for updates</string>
+    <string name="settings_version">Current version %1$s</string>
+    <string name="settings_checking">Checking…</string>
+    <string name="settings_up_to_date">Up to date (%1$s)</string>
+    <string name="settings_new_version">New version %1$s available</string>
+    <string name="settings_tap_to_download">Current version %1$s. Tap to view</string>
+    <string name="settings_check_failed">Check failed. Check your network and try again</string>
+    <string name="update_title">Version %1$s</string>
+    <string name="update_text">Current version: %1$s</string>
+    <string name="update_later">Later</string>
+    <string name="update_download">Download</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_project">Project page</string>
+    <string name="settings_issues">Report an issue</string>
+    <string name="settings_author">Author</string>
+    <string name="settings_blog">Blog</string>
+    <string name="settings_donate">Donate</string>
+    <string name="settings_license">License</string>
+    <string name="settings_license_gpl3">GPL-3.0</string>
+</resources>
