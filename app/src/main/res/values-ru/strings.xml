@@ -33,7 +33,7 @@
     <!-- Функции -->
     <string name="features_section_general">Общие</string>
     <string name="pref_google_always_on_title">Всегда включать Hey Google</string>
-    <string name="pref_google_always_on_sub">Сохраняет работу Hey Google даже при выборе другого голосового ассистента по умолчанию. Требуется перезагрузка.</string>
+    <string name="pref_google_always_on_sub">Сохраняет работу Hey Google даже при выборе другого голосового ассистента по умолчанию. Свайп из нижнего угла экрана также открывает Google. Требуется перезагрузка.</string>
     <string name="pref_google_screen_off_title">Hey Google при выкл. экране</string>
     <string name="pref_google_screen_off_sub">Некоторые устройства отключают Hey Google при выключении экрана без официальной поддержки. Включите для работы с выкл. экраном. Требуется перезапуск Google.</string>
     <string name="features_section_xiaomi">HyperOS</string>

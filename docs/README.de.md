@@ -14,7 +14,7 @@ Jede Funktion hat einen eigenen Schalter. Alle sind standardmäßig deaktiviert;
 
 ### Allgemein
 
-- **Hey Google immer aktivieren**: Hey Google bleibt nutzbar, auch wenn eine andere App als Standard-Sprachassistent gewählt ist. Neustart erforderlich.
+- **Hey Google immer aktivieren**: Hey Google bleibt nutzbar, auch wenn eine andere App als Standard-Sprachassistent gewählt ist. Wischen aus einer unteren Bildschirmecke öffnet ebenfalls Google. Neustart erforderlich.
 - **Hey Google bei Display aus**: Manche Geräte deaktivieren Hey Google ohne offiziellen Support bei ausgeschaltetem Display. Aktivieren für Nutzung im Standby. Neustart der Google-App erforderlich.
 
 ### HyperOS
@@ -41,6 +41,7 @@ Jede Funktion hat einen eigenen Schalter. Alle sind standardmäßig deaktiviert;
 2. Das Modul in LSPosed aktivieren. Folgende Geltungsbereiche werden automatisch ausgewählt:
    - System-Framework (`android`)
    - Google-App (`com.google.android.googlequicksearchbox`), erforderlich für „Hey Google bei Display aus“
+   - System-Launcher (`com.miui.home`), unter HyperOS nötig, um Google per Wischen aus einer unteren Ecke zu öffnen
    - Super XiaoAi (`com.miui.voiceassist`) und Super XiaoAi Sprachaktivierung (`com.miui.voicetrigger`), erforderlich für „Super XiaoAi reparieren“
 3. Für „Koexistenz mit Hey Google“ zusätzlich das zugehörige Modul (`MultiAssistant_module_v1.0.zip`) aus Releases herunterladen und in KernelSU oder Magisk installieren.
 4. Multi Assistant öffnen, die benötigten Funktionen einschalten und anschließend das Smartphone oder die Google-App wie beim jeweiligen Schalter beschrieben neu starten.

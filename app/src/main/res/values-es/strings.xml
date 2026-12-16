@@ -33,7 +33,7 @@
     <!-- Funciones -->
     <string name="features_section_general">General</string>
     <string name="pref_google_always_on_title">Activar siempre Hey Google</string>
-    <string name="pref_google_always_on_sub">Mantiene activo Hey Google aunque cambies el asistente de voz predeterminado. Requiere reiniciar el teléfono.</string>
+    <string name="pref_google_always_on_sub">Mantiene activo Hey Google aunque cambies el asistente de voz predeterminado. Deslizar desde una esquina inferior de la pantalla también abre Google. Requiere reiniciar el teléfono.</string>
     <string name="pref_google_screen_off_title">Hey Google con pantalla apagada</string>
     <string name="pref_google_screen_off_sub">Algunos dispositivos no admiten la activación oficial de Google y apagan Hey Google sin pantalla. Actívalo para usarlo con pantalla apagada. Requiere reiniciar la app de Google.</string>
     <string name="features_section_xiaomi">HyperOS</string>

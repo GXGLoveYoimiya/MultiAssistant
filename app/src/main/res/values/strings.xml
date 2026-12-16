@@ -34,7 +34,7 @@
     <!-- Features -->
     <string name="features_section_general">General</string>
     <string name="pref_google_always_on_title">Always enable Hey Google</string>
-    <string name="pref_google_always_on_sub">Keep Hey Google working even when another app is set as the default voice assistant. Takes effect after reboot.</string>
+    <string name="pref_google_always_on_sub">Keep Hey Google working even when another app is set as the default voice assistant. Swiping in from a bottom corner of the screen also opens Google. Takes effect after reboot.</string>
     <string name="pref_google_screen_off_title">Hey Google with screen off</string>
     <string name="pref_google_screen_off_sub">Some phones do not support official Google voice wake-up and disable Hey Google when the screen is off. Enable to wake with screen off. Takes effect after restarting the Google app.</string>
     <string name="features_section_xiaomi">HyperOS</string>

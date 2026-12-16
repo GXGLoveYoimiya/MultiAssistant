@@ -19,6 +19,7 @@ public class Hook implements IXposedHookLoadPackage {
     static final String TAG = "MultiAssistant: ";
     static final String GSA = "com.google.android.googlequicksearchbox";
     static final String XIAOAI = "com.miui.voiceassist";
+    static final String HOME = "com.miui.home";
     static final String XIAOAI_WAKE = "com.miui.voicetrigger";
     static final Set<String> XIAOAI_PKGS = new HashSet<>(Arrays.asList(XIAOAI, XIAOAI_WAKE));
 
@@ -36,6 +37,8 @@ public class Hook implements IXposedHookLoadPackage {
             }
         } else if (GSA.equals(pkg)) {
             GoogleScreenOffHook.setup(lp);
+        } else if (HOME.equals(pkg)) {
+            if (Xiaomi.isXiaomi()) CornerGestureHook.setupHome(lp.classLoader);
         } else if (XIAOAI_PKGS.contains(pkg)) {
             XiaoAiAppHook.setup(lp.classLoader);
         }

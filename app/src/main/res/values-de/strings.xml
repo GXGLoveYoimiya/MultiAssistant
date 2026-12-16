@@ -33,7 +33,7 @@
     <!-- Funktionen -->
     <string name="features_section_general">Allgemein</string>
     <string name="pref_google_always_on_title">Hey Google immer aktivieren</string>
-    <string name="pref_google_always_on_sub">Hey Google bleibt nutzbar, auch wenn eine andere App als Standard-Sprachassistent gewählt ist. Neustart erforderlich.</string>
+    <string name="pref_google_always_on_sub">Hey Google bleibt nutzbar, auch wenn eine andere App als Standard-Sprachassistent gewählt ist. Wischen aus einer unteren Bildschirmecke öffnet ebenfalls Google. Neustart erforderlich.</string>
     <string name="pref_google_screen_off_title">Hey Google bei Display aus</string>
     <string name="pref_google_screen_off_sub">Manche Geräte deaktivieren Hey Google ohne offiziellen Support bei ausgeschaltetem Display. Aktivieren für Nutzung im Standby. Neustart der Google-App erforderlich.</string>
     <string name="features_section_xiaomi">HyperOS</string>

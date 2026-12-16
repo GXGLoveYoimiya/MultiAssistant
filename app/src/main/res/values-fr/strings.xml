@@ -33,7 +33,7 @@
     <!-- Fonctions -->
     <string name="features_section_general">Général</string>
     <string name="pref_google_always_on_title">Toujours activer Hey Google</string>
-    <string name="pref_google_always_on_sub">Permet d\'utiliser Hey Google même après avoir choisi un autre assistant vocal par défaut. Redémarrage du téléphone requis.</string>
+    <string name="pref_google_always_on_sub">Permet d\'utiliser Hey Google même après avoir choisi un autre assistant vocal par défaut. Un balayage depuis un coin inférieur de l\'écran ouvre aussi Google. Redémarrage du téléphone requis.</string>
     <string name="pref_google_screen_off_title">Hey Google écran éteint</string>
     <string name="pref_google_screen_off_sub">Certains appareils désactivent Hey Google écran éteint faute de support officiel. Activez pour le réveiller écran éteint. Redémarrage de l\'app Google requis.</string>
     <string name="features_section_xiaomi">HyperOS</string>

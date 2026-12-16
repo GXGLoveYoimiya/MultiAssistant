@@ -33,7 +33,7 @@
     <!-- 機能 -->
     <string name="features_section_general">一般</string>
     <string name="pref_google_always_on_title">Hey Google を常時有効</string>
-    <string name="pref_google_always_on_sub">デフォルト音声アシスタントを変更しても Hey Google を使えます。再起動後に有効になります。</string>
+    <string name="pref_google_always_on_sub">デフォルト音声アシスタントを変更しても Hey Google を使えます。画面下の隅からスワイプしても Google を開けます。再起動後に有効になります。</string>
     <string name="pref_google_screen_off_title">画面オフで Hey Google</string>
     <string name="pref_google_screen_off_sub">公式の音声起動に非対応な端末では画面オフ時に Hey Google が停止します。有効にすると画面オフでも起動できます。Google アプリの再起動後に有効になります。</string>
     <string name="features_section_xiaomi">HyperOS</string>

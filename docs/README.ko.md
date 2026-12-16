@@ -14,7 +14,7 @@ Android는 한 번에 하나의 기본 음성 어시스턴트만 허용합니다
 
 ### 일반
 
-- **Hey Google 항상 활성화**: 기본 음성 어시스턴트를 다른 앱으로 바꿔도 Hey Google을 계속 사용할 수 있습니다. 재시작 후 적용됩니다.
+- **Hey Google 항상 활성화**: 기본 음성 어시스턴트를 다른 앱으로 바꿔도 Hey Google을 계속 사용할 수 있으며, 화면 하단 모서리에서 스와이프해도 Google이 열립니다. 재시작 후 적용됩니다.
 - **화면 꺼짐 시 Hey Google**: 공식 Google 음성 호출 미지원 기기에서는 화면이 꺼지면 Hey Google이 중지됩니다. 켜면 화면이 꺼져도 호출할 수 있습니다. Google 앱 재시작 후 적용됩니다.
 
 ### HyperOS
@@ -41,6 +41,7 @@ Android는 한 번에 하나의 기본 음성 어시스턴트만 허용합니다
 2. LSPosed에서 모듈을 활성화합니다. 다음 범위 항목이 자동으로 선택됩니다.
    - 시스템 프레임워크(`android`)
    - Google 앱(`com.google.android.googlequicksearchbox`), “화면 꺼짐 시 Hey Google”에 필요
+   - 시스템 런처(`com.miui.home`): HyperOS에서 하단 모서리 스와이프로 Google을 여는 데 필요
    - Super XiaoAi(`com.miui.voiceassist`) 및 Super XiaoAi 음성 호출(`com.miui.voicetrigger`), “Super XiaoAi 수정”에 필요
 3. “Hey Google과 공존”을 사용하려면 Releases에서 전용 모듈(`MultiAssistant_module_v1.0.zip`)도 다운로드하여 KernelSU 또는 Magisk에 설치합니다.
 4. Multi Assistant를 열어 필요한 기능을 켠 다음, 각 스위치 설명에 따라 휴대전화 또는 Google 앱을 재시작합니다.

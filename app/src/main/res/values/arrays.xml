@@ -7,5 +7,6 @@
         <item>com.google.android.googlequicksearchbox</item>
         <item>com.miui.voiceassist</item>
         <item>com.miui.voicetrigger</item>
+        <item>com.miui.home</item>
     </string-array>
 </resources>

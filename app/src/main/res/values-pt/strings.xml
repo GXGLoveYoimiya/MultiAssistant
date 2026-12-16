@@ -33,7 +33,7 @@
     <!-- Recursos -->
     <string name="features_section_general">Geral</string>
     <string name="pref_google_always_on_title">Sempre ativar Hey Google</string>
-    <string name="pref_google_always_on_sub">Mantém o Hey Google funcionando mesmo após trocar o assistente de voz padrão. Requer reiniciar o telefone.</string>
+    <string name="pref_google_always_on_sub">Mantém o Hey Google funcionando mesmo após trocar o assistente de voz padrão. Deslizar de um canto inferior da tela também abre o Google. Requer reiniciar o telefone.</string>
     <string name="pref_google_screen_off_title">Hey Google com tela desligada</string>
     <string name="pref_google_screen_off_sub">Alguns aparelhos sem suporte oficial desativam o Hey Google com a tela apagada. Ative para usar com a tela desligada. Requer reiniciar o app do Google.</string>
     <string name="features_section_xiaomi">HyperOS</string>

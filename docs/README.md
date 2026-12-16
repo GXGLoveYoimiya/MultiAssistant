@@ -14,7 +14,7 @@ Android 同一时间只允许一个默认语音助手。把默认语音助手换
 
 ### 通用
 
-- **始终启用 Hey Google**：开启后，将默认语音助手改为其他应用时仍可使用 Hey Google。重启手机后生效。
+- **始终启用 Hey Google**：开启后，将默认语音助手改为其他应用时仍可使用 Hey Google，也可以从屏幕底部角落滑动打开 Google。重启手机后生效。
 - **熄屏可用 Hey Google**：部分手机不受 Google 官方语音唤醒支持，熄屏后会自动停用 Hey Google。开启后熄屏也能正常唤醒。重启 Google 应用后生效。
 
 ### HyperOS
@@ -41,6 +41,7 @@ Android 同一时间只允许一个默认语音助手。把默认语音助手换
 2. 在 LSPosed 中启用模块。作用域会自动勾选以下几项：
    - 系统框架（`android`）
    - Google 应用（`com.google.android.googlequicksearchbox`），“熄屏可用 Hey Google”需要它
+   - 系统桌面（`com.miui.home`），HyperOS 上从底部角落滑动打开 Google 需要它
    - 超级小爱（`com.miui.voiceassist`）和超级小爱语音唤醒（`com.miui.voicetrigger`），“修复超级小爱”需要它们
 3. 需要“与 Hey Google 共存”时，再从 Releases 下载配套模块（`MultiAssistant_module_v1.0.zip`），在 KernelSU 或 Magisk 中安装。
 4. 打开 Multi Assistant，打开需要的功能，然后按开关说明重启手机或 Google 应用。

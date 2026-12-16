@@ -26,6 +26,7 @@ import de.robv.android.xposed.XposedHelpers;
  * 这里在默认助手不是 Google 时，另建一个 Google 专用的 Impl（影子）并保持绑定；
  * Google 调用系统语音接口时，临时把 mImpl 指向影子，调完换回。
  * 唤醒后 Google 自己弹出浮窗，不经过默认助手的界面，所以默认助手设成谁都不受影响。
+ * 另外，从底部角落滑动唤起助手的请求也交给影子，打开 Google（见 CornerGestureHook）。
  */
 final class ShadowVisHook {
     static final ComponentName GSA = new ComponentName("com.google.android.googlequicksearchbox",
@@ -85,7 +86,8 @@ final class ShadowVisHook {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam p) throws Throwable {
                     Object sh = shadow;
-                    if (sh == null || Binder.getCallingUid() != shadowUid) return;
+                    if (sh == null) return;
+                    if (Binder.getCallingUid() != shadowUid && !CornerGestureHook.isCornerGesture(p)) return;
                     Object stub = p.thisObject;
                     synchronized (stub) {
                         Object cur = XposedHelpers.getObjectField(stub, "mImpl");

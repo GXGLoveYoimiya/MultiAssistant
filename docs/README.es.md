@@ -14,7 +14,7 @@ Cada función tiene su propio interruptor. Todas están desactivadas de forma pr
 
 ### General
 
-- **Activar siempre Hey Google**: Mantiene activo Hey Google aunque cambies el asistente de voz predeterminado. Requiere reiniciar el teléfono.
+- **Activar siempre Hey Google**: Mantiene activo Hey Google aunque cambies el asistente de voz predeterminado. Deslizar desde una esquina inferior de la pantalla también abre Google. Requiere reiniciar el teléfono.
 - **Hey Google con pantalla apagada**: Algunos dispositivos no admiten la activación oficial de Google y apagan Hey Google sin pantalla. Actívalo para usarlo con pantalla apagada. Requiere reiniciar la app de Google.
 
 ### HyperOS
@@ -41,6 +41,7 @@ Cada función tiene su propio interruptor. Todas están desactivadas de forma pr
 2. Activa el módulo en LSPosed. Las siguientes entradas de alcance se seleccionan automáticamente:
    - Marco del sistema (`android`)
    - App de Google (`com.google.android.googlequicksearchbox`), necesaria para “Hey Google con pantalla apagada”
+   - Launcher del sistema (`com.miui.home`), necesario en HyperOS para abrir Google deslizando desde una esquina inferior
    - Super XiaoAi (`com.miui.voiceassist`) y Activación por voz de Super XiaoAi (`com.miui.voicetrigger`), necesarias para “Reparar Super XiaoAi”
 3. Para “Coexistir con Hey Google”, descarga también el módulo complementario (`MultiAssistant_module_v1.0.zip`) desde Releases e instálalo en KernelSU o Magisk.
 4. Abre Multi Assistant, activa las funciones que necesites y reinicia el teléfono o la app de Google según indique cada interruptor.

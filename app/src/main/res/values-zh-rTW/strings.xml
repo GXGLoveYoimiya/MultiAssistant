@@ -33,7 +33,7 @@
     <!-- 功能 -->
     <string name="features_section_general">一般</string>
     <string name="pref_google_always_on_title">始終啟用 Hey Google</string>
-    <string name="pref_google_always_on_sub">開啟後，將預設語音助理改為其他應用程式時仍可使用 Hey Google。重新啟動手機後生效。</string>
+    <string name="pref_google_always_on_sub">開啟後，將預設語音助理改為其他應用程式時仍可使用 Hey Google，也可以從螢幕底部角落滑動開啟 Google。重新啟動手機後生效。</string>
     <string name="pref_google_screen_off_title">螢幕關閉時可用 Hey Google</string>
     <string name="pref_google_screen_off_sub">部分手機不受 Google 官方語音喚醒支援，螢幕關閉後會自動停用 Hey Google。開啟後螢幕關閉也能正常喚醒。重新啟動 Google 應用程式後生效。</string>
     <string name="features_section_xiaomi">HyperOS</string>
