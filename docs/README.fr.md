@@ -43,7 +43,7 @@ Chaque fonction dispose de son propre interrupteur. Toutes sont désactivées pa
    - Application Google (`com.google.android.googlequicksearchbox`), nécessaire pour « Hey Google écran éteint »'
    - Lanceur système (`com.miui.home`), nécessaire sous HyperOS pour ouvrir Google en balayant depuis un coin inférieur
    - Super XiaoAi (`com.miui.voiceassist`) et Réveil vocal Super XiaoAi (`com.miui.voicetrigger`), nécessaires pour « Réparer Super XiaoAi »'
-3. Pour « Coexister avec Hey Google », téléchargez également le module associé (`MultiAssistant_module_v1.0.zip`) depuis Releases et installez-le dans KernelSU ou Magisk.'
+3. Pour « Coexister avec Hey Google », téléchargez également le module associé (`MultiAssistant_module_v1.1.zip`) depuis Releases et installez-le dans KernelSU ou Magisk.'
 4. Ouvrez Multi Assistant, activez les fonctions souhaitées, puis redémarrez le téléphone ou l'app Google selon la description de chaque interrupteur.'
 '
 ## Limites'

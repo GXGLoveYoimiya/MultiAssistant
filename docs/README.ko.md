@@ -43,7 +43,7 @@ Android는 한 번에 하나의 기본 음성 어시스턴트만 허용합니다
    - Google 앱(`com.google.android.googlequicksearchbox`), “화면 꺼짐 시 Hey Google”에 필요
    - 시스템 런처(`com.miui.home`): HyperOS에서 하단 모서리 스와이프로 Google을 여는 데 필요
    - Super XiaoAi(`com.miui.voiceassist`) 및 Super XiaoAi 음성 호출(`com.miui.voicetrigger`), “Super XiaoAi 수정”에 필요
-3. “Hey Google과 공존”을 사용하려면 Releases에서 전용 모듈(`MultiAssistant_module_v1.0.zip`)도 다운로드하여 KernelSU 또는 Magisk에 설치합니다.
+3. “Hey Google과 공존”을 사용하려면 Releases에서 전용 모듈(`MultiAssistant_module_v1.1.zip`)도 다운로드하여 KernelSU 또는 Magisk에 설치합니다.
 4. Multi Assistant를 열어 필요한 기능을 켠 다음, 각 스위치 설명에 따라 휴대전화 또는 Google 앱을 재시작합니다.
 
 ## 제한 사항

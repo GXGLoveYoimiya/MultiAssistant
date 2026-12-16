@@ -43,7 +43,7 @@ Android 同一時間只允許一個預設語音助理。把預設語音助理換
    - Google 應用程式（`com.google.android.googlequicksearchbox`），「螢幕關閉時可用 Hey Google」需要它
    - 系統桌面（`com.miui.home`），在 HyperOS 上從底部角落滑動開啟 Google 需要它
    - 超級小愛（`com.miui.voiceassist`）與超級小愛語音喚醒（`com.miui.voicetrigger`），「修復超級小愛」需要它們
-3. 需要「與 Hey Google 共存」時，再從 Releases 下載配套模組（`MultiAssistant_module_v1.0.zip`），在 KernelSU 或 Magisk 中安裝。
+3. 需要「與 Hey Google 共存」時，再從 Releases 下載配套模組（`MultiAssistant_module_v1.1.zip`），在 KernelSU 或 Magisk 中安裝。
 4. 開啟 Multi Assistant，打開需要的功能，再依各開關說明重新啟動手機或 Google 應用程式。
 
 ## 限制

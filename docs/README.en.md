@@ -43,7 +43,7 @@ Each feature has its own switch. All are off by default; turn on what you need i
    - Google app (`com.google.android.googlequicksearchbox`), needed by "Hey Google with screen off"
    - System launcher (`com.miui.home`), needed on HyperOS to open Google by swiping from a bottom corner
    - Super XiaoAi (`com.miui.voiceassist`) and Super XiaoAi voice wake-up (`com.miui.voicetrigger`), needed by "Fix Super XiaoAi"
-3. For "Coexist with Hey Google", also download the companion module (`MultiAssistant_module_v1.0.zip`) from Releases and install it in KernelSU or Magisk.
+3. For "Coexist with Hey Google", also download the companion module (`MultiAssistant_module_v1.1.zip`) from Releases and install it in KernelSU or Magisk.
 4. Open Multi Assistant, turn on the features you need, then reboot the phone or restart the Google app as each switch describes.
 
 ## Limitations

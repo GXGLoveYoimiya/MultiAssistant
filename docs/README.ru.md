@@ -43,7 +43,7 @@ Android допускает только одного голосового асс
    - Приложение Google (`com.google.android.googlequicksearchbox`), требуется для «Hey Google при выкл. экране»
    - Системный лаунчер (`com.miui.home`) — нужен в HyperOS, чтобы открывать Google свайпом из нижнего угла
    - Super XiaoAi (`com.miui.voiceassist`) и Голосовая активация Super XiaoAi (`com.miui.voicetrigger`), требуются для «Исправить Super XiaoAi»
-3. Для «Совместимость с Hey Google» также скачайте сопутствующий модуль (`MultiAssistant_module_v1.0.zip`) из Releases и установите его в KernelSU или Magisk.
+3. Для «Совместимость с Hey Google» также скачайте сопутствующий модуль (`MultiAssistant_module_v1.1.zip`) из Releases и установите его в KernelSU или Magisk.
 4. Откройте Multi Assistant, включите нужные функции, затем перезагрузите телефон или приложение Google согласно описанию каждого переключателя.
 
 ## Ограничения
