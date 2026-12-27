@@ -14,7 +14,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.lang.reflect.Method;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,7 +51,7 @@ final class XiaoAiDeviceHook {
     /** 一轮对话。连续对话时，上一轮的回答还没到，下一轮的聆听就已经开始，所以要分开记 */
     private static final class Turn {
         String text = "";
-        boolean decided, spoken;
+        boolean decided, spoken, aboutDevice;
         DevicePlugin.Match match;
     }
 
@@ -111,7 +113,7 @@ final class XiaoAiDeviceHook {
             Turn turn = TURNS.get(id);
             if (turn == null) {
                 TURNS.put(id, turn = new Turn());
-                if (!connected) KEEPER.execute(XiaoAiDeviceHook::connectAll);     // 刚开口就先连，不等说完
+                if (!connected) KEEPER.execute(XiaoAiDeviceHook::connectAll);     // 刚开始听就先连，不等说完
             }
             if (turn.decided) return null;
             JSONArray results = payload.optJSONArray("results");
@@ -123,7 +125,12 @@ final class XiaoAiDeviceHook {
         if (turn == null) return null;
         // 识别结果不一定带 is_final，服务器开始回答就说明识别已经结束
         if (name.startsWith("Nlp.") || name.startsWith("Template.") || name.startsWith("SpeechSynthesizer.")) decide(turn);
-        if (turn.match == null) return null;
+        if (turn.match == null) {
+            // 说的是插件里的设备，但没有听懂：保留服务器的回答，不让它误开应用（比如浏览器）
+            if (!turn.aboutDevice || !"Launcher.LaunchApp".equals(name)) return null;
+            header.put("name", "Ignored");
+            return o.toString();
+        }
         switch (name) {
             case "Template.Toast":
                 if (payload == null) return null;
@@ -164,8 +171,11 @@ final class XiaoAiDeviceHook {
         List<DevicePlugin> all = plugins();
         DevicePlugin.Match m = DevicePlugin.match(all, turn.text);
         long now = SystemClock.elapsedRealtime();
-        if (m == null && last != null && all.contains(last.plugin) && now - lastTime < FOLLOW_UP_MS) {
-            m = DevicePlugin.matchFollowUp(last, turn.text);
+        if (last != null && (!all.contains(last.plugin) || now - lastTime >= FOLLOW_UP_MS)) last = null;
+        if (m == null && last != null) m = DevicePlugin.matchFollowUp(last, turn.text);
+        if (m == null) m = DevicePlugin.matchWords(all, turn.text, last);
+        if (m == null) {
+            for (DevicePlugin p : all) turn.aboutDevice |= p.mentions(turn.text, last);
         }
         last = m;       // 中间说了别的就不再接着算
         lastTime = now;
@@ -252,11 +262,44 @@ final class XiaoAiDeviceHook {
         }
     }
 
+    /** 最近写成功的值和时间，只在 WORKER 线程里用 */
+    private static final Map<String, Long> WRITTEN = new HashMap<>();
+
     /** 按顺序逐个写入：有些设备收到“开关 + 档位”合在一条里的指令时，会忽略档位却照样回复成功 */
     private static String set(Context ctx, String model, JSONArray objects) throws JSONException {
-        for (int i = 0; objects != null && i < objects.length(); i++) {
-            String error = call(ctx, "set", model, new JSONArray().put(objects.getJSONObject(i))).error;
+        if (objects == null) return null;
+        // 刚写过同样的值（比如刚开过灯）先跳过：能快一步，而且有些设备重复收到“开”会把档位重置
+        long now = SystemClock.elapsedRealtime();
+        List<JSONObject> todo = new ArrayList<>();
+        JSONArray skipped = new JSONArray();
+        for (int i = 0; i < objects.length(); i++) {
+            JSONObject o = objects.getJSONObject(i);
+            Long time = WRITTEN.get(model + o);
+            if (time != null && now - time < FOLLOW_UP_MS) skipped.put(o);
+            else todo.add(o);
+        }
+        String error = write(ctx, model, todo);
+        if (error != null || skipped.length() == 0) return error;
+        // 事后核对跳过的，对不上（比如有人按了设备上的按钮）就全部重写
+        Answer current = call(ctx, "get", model, skipped);
+        boolean same = current.error == null && current.objects.length() == skipped.length();
+        for (int i = 0; same && i < skipped.length(); i++) {
+            same = String.valueOf(current.objects.getJSONObject(i).opt("value")).equals(String.valueOf(skipped.getJSONObject(i).opt("value")));
+        }
+        if (same) return null;
+        todo.clear();
+        for (int i = 0; i < objects.length(); i++) todo.add(objects.getJSONObject(i));
+        return write(ctx, model, todo);
+    }
+
+    private static String write(Context ctx, String model, List<JSONObject> objects) throws JSONException {
+        for (JSONObject o : objects) {
+            boolean toggle = o.opt("value") instanceof Boolean;     // 开关一动，其他属性可能跟着变
+            String property = toggle ? model : model + "{\"siid\":" + o.getInt("siid") + ",\"piid\":" + o.getInt("piid") + ",";
+            WRITTEN.keySet().removeIf(k -> k.startsWith(property));
+            String error = call(ctx, "set", model, new JSONArray().put(o)).error;
             if (error != null) return error;
+            WRITTEN.put(model + o, SystemClock.elapsedRealtime());
         }
         return null;
     }
