@@ -22,6 +22,8 @@ final class DevicePlugin {
 
     final String model, name, author, version;
     final List<Command> commands = new ArrayList<>();
+    /** 示例说法：显示在模块里，导入时逐句检查能否匹配 */
+    final List<String> examples = new ArrayList<>();
     private final JSONObject source;
 
     static final class Command {
@@ -49,21 +51,32 @@ final class DevicePlugin {
     /** 解析并检查插件，不合格时抛出带原因的异常 */
     DevicePlugin(JSONObject o) throws JSONException {
         source = o;
-        if (o.optInt("format") != FORMAT) throw new JSONException("format 必须是 " + FORMAT);
+        if (o.optInt("format") != FORMAT) throw new JSONException("format must be " + FORMAT);
         model = o.getString("model");
-        if (!model.matches("[a-z0-9_-]+\\.[a-z0-9_-]+\\.[a-z0-9_-]+")) throw new JSONException("model 不正确：" + model);
+        if (!model.matches("[a-z0-9_-]+\\.[a-z0-9_-]+\\.[a-z0-9_-]+")) throw new JSONException("invalid model: " + model);
         name = o.getString("name").trim();
-        if (name.isEmpty()) throw new JSONException("name 不能为空");
+        if (name.isEmpty()) throw new JSONException("name is empty");
         author = o.optString("author");
         version = o.optString("version");
         JSONArray cs = o.getJSONArray("commands");
-        if (cs.length() == 0 || cs.length() > MAX_COMMANDS) throw new JSONException("commands 数量不正确");
+        if (cs.length() == 0 || cs.length() > MAX_COMMANDS) throw new JSONException("commands must have 1 to " + MAX_COMMANDS + " items");
         for (int i = 0; i < cs.length(); i++) {
             try {
                 commands.add(command(cs.getJSONObject(i)));
             } catch (Exception e) {
-                throw new JSONException("第 " + (i + 1) + " 条 command：" + e.getMessage());
+                throw new JSONException("commands[" + i + "]: " + e.getMessage());
             }
+        }
+        readExamples(o.optJSONArray("examples"));
+    }
+
+    private void readExamples(JSONArray a) throws JSONException {
+        for (int i = 0; a != null && i < a.length(); i++) {
+            String s = a.getString(i);
+            if (match(java.util.Collections.singletonList(this), s) == null) {
+                throw new JSONException("examples[" + i + "] matches no command: " + s);
+            }
+            examples.add(s);
         }
     }
 
@@ -162,7 +175,7 @@ final class DevicePlugin {
             }
         }
         JSONArray say = o.getJSONArray("say");
-        if (say.length() == 0) throw new JSONException("say 不能为空");
+        if (say.length() == 0) throw new JSONException("say is empty");
         for (int i = 0; i < say.length(); i++) {
             List<String> vars = new ArrayList<>();
             c.say.add(compile(say.getString(i), vars));
@@ -170,7 +183,7 @@ final class DevicePlugin {
         }
         c.set = o.optJSONArray("set");
         c.adjust = o.optJSONArray("adjust");
-        if (c.set == null && c.adjust == null) throw new JSONException("set 和 adjust 至少要有一个");
+        if (c.set == null && c.adjust == null) throw new JSONException("set or adjust is required");
         for (int i = 0; c.set != null && i < c.set.length(); i++) {
             JSONObject p = c.set.getJSONObject(i);
             property(p);
@@ -178,7 +191,7 @@ final class DevicePlugin {
             if (v instanceof String && ((String) v).startsWith("{")) {
                 String key = ((String) v).replaceAll("[{}]", "");
                 for (List<String> names : c.vars) {
-                    if (!names.contains(key)) throw new JSONException("每个说法里都要有 {" + key + "}");
+                    if (!names.contains(key)) throw new JSONException("every phrase in say must contain {" + key + "}");
                 }
             }
         }
@@ -186,7 +199,7 @@ final class DevicePlugin {
             JSONObject p = c.adjust.getJSONObject(i);
             property(p);
             p.getInt("by");
-            if (p.getInt("min") > p.getInt("max")) throw new JSONException("min 不能大于 max");
+            if (p.getInt("min") > p.getInt("max")) throw new JSONException("min is greater than max");
         }
         c.reply = o.optString("reply", "好的");
         return c;
@@ -195,7 +208,8 @@ final class DevicePlugin {
     private static void property(JSONObject p) throws JSONException {
         p.getInt("siid");
         p.getInt("piid");
-        p.getInt("type");
+        int type = p.getInt("type");
+        if (type < 0 || type > 10) throw new JSONException("invalid type: " + type);
     }
 
     /** 说法 → 正则：[可选]、(甲|乙)、{数字}，其余按字面 */
@@ -213,15 +227,15 @@ final class DevicePlugin {
                 case ']':
                 case ')':
                     r.append(ch == ']' ? ")?" : ")");
-                    if (--depth < 0) throw new JSONException("括号不配对：" + say);
+                    if (--depth < 0) throw new JSONException("unbalanced brackets: " + say);
                     break;
                 case '|':
-                    if (depth == 0) throw new JSONException("| 要写在括号里：" + say);
+                    if (depth == 0) throw new JSONException("| must be inside brackets: " + say);
                     r.append('|');
                     break;
                 case '{':
                     int end = say.indexOf('}', i);
-                    if (end < 0) throw new JSONException("大括号不配对：" + say);
+                    if (end < 0) throw new JSONException("unbalanced braces: " + say);
                     vars.add(say.substring(i + 1, end));
                     r.append("([0-9零〇一二两三四五六七八九十百]{1,5})");
                     i = end;
@@ -230,9 +244,9 @@ final class DevicePlugin {
                     if (!Character.isWhitespace(ch)) r.append(Pattern.quote(String.valueOf(Character.toLowerCase(ch))));
             }
         }
-        if (depth != 0) throw new JSONException("括号不配对：" + say);
+        if (depth != 0) throw new JSONException("unbalanced brackets: " + say);
         Pattern p = Pattern.compile(r.toString());
-        if (p.matcher("").matches()) throw new JSONException("说法不能全是可选内容：" + say);
+        if (p.matcher("").matches()) throw new JSONException("phrase is entirely optional: " + say);
         return p;
     }
 

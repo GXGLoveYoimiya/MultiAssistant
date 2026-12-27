@@ -43,6 +43,20 @@
     <string name="pref_xiaoai_mic_share_sub">일부 Xiaomi 기기에서는 Hey Google을 켜면 Super XiaoAi 음성 호출이 작동하지 않습니다. 켜면 둘 다 동시에 사용할 수 있습니다. Root 권한이 필요하며 재시작 후 적용됩니다.</string>
     <string name="pref_xiaoai_mic_share_no_root">일부 Xiaomi 기기에서는 Hey Google을 켜면 Super XiaoAi 음성 호출이 작동하지 않습니다. Root 권한이 필요합니다.</string>
     <string name="pref_xiaoai_mic_share_no_module">전용 KernelSU/Magisk 모듈(multiassistant)이 감지되지 않았습니다. 모듈을 설치하고 활성화해야 이 기능을 사용할 수 있습니다.</string>
+    <string name="features_section_mijia">Xiaomi Home</string>
+    <string name="pref_mijia_title">더 많은 Xiaomi Home 기기 제어</string>
+    <string name="pref_mijia_sub">Super XiaoAi는 일부 Xiaomi Home 기기를 제어할 수 없습니다. 사용 설정하면 기기 플러그인으로 이러한 기기를 음성으로 제어할 수 있습니다. 블루투스 기기만 지원하며 휴대전화가 가까이 있어야 합니다. LSPosed 범위에서 Xiaomi Home을 선택하세요.</string>
+    <string name="plugin_import">기기 플러그인 가져오기</string>
+    <string name="plugin_import_sub">.json 플러그인 파일 선택</string>
+    <string name="plugin_docs">플러그인 개발 안내</string>
+    <string name="plugin_docs_sub">AI에 전달해 내 기기용 플러그인을 만들 수 있습니다</string>
+    <string name="plugin_imported">\"%1$s\" 가져옴</string>
+    <string name="plugin_read_failed">가져오지 못했습니다. 파일을 읽을 수 없습니다</string>
+    <string name="plugin_invalid">가져오지 못했습니다. 플러그인 형식이 잘못되었습니다: %1$s</string>
+    <string name="plugin_author">제작자: %1$s</string>
+    <string name="plugin_examples">말하기 예시</string>
+    <string name="plugin_delete">삭제</string>
+    <string name="plugin_close">닫기</string>
 
     <!-- 설정 -->
     <string name="settings_section_general">일반</string>

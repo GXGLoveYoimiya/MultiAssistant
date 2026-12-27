@@ -125,7 +125,7 @@ final class XiaoAiDeviceHook {
                 XposedHelpers.findClass("android.app.ActivityThread", null), "currentApplication");
         String error;
         try {
-            error = m.set == null ? null : call(app, "set", m.plugin.model, m.set).error;
+            error = set(app, m.plugin.model, m.set);
             if (error == null && m.adjust != null) error = adjust(app, m);
         } catch (Throwable t) {
             error = String.valueOf(t);
@@ -134,6 +134,15 @@ final class XiaoAiDeviceHook {
         Hook.log("小爱设备控制失败：" + error);
         String msg = m.plugin.name + "：" + error;
         new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(app, msg, Toast.LENGTH_LONG).show());
+    }
+
+    /** 按顺序逐个写入：有些设备收到“开关 + 档位”合在一条里的指令时，会忽略档位却照样回复成功 */
+    private static String set(Context ctx, String model, JSONArray objects) throws JSONException {
+        for (int i = 0; objects != null && i < objects.length(); i++) {
+            String error = call(ctx, "set", model, new JSONArray().put(objects.getJSONObject(i))).error;
+            if (error != null) return error;
+        }
+        return null;
     }
 
     /** 先读当前值，加减后写回，不超出插件写的范围 */
@@ -151,7 +160,7 @@ final class XiaoAiDeviceHook {
                         .put("type", a.getInt("type")).put("value", next));
             }
         }
-        return set.length() == 0 ? "读不到当前状态" : call(ctx, "set", m.plugin.model, set).error;
+        return set.length() == 0 ? "读不到当前状态" : set(ctx, m.plugin.model, set);
     }
 
     private static final class Answer {

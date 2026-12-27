@@ -10,8 +10,10 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -110,6 +112,9 @@ import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.ByteArrayOutputStream
 import kotlin.math.abs
 
 /** 主界面：MIUIX 风格，底栏分 主页 / 功能 / 设置 三页。 */
@@ -158,13 +163,14 @@ private data class MicShareState(
 private fun countEnabled(repo: SettingsRepo, isXiaomi: Boolean, micShare: MicShareState): Int {
     val general = GENERAL_KEYS.count { repo.getBool(it) }
     if (!isXiaomi) return general
-    if (!repo.getBool(Prefs.XIAOAI_FIX)) return general
+    val mijia = if (repo.getBool(Prefs.MIJIA_DEVICES)) 1 else 0
+    if (!repo.getBool(Prefs.XIAOAI_FIX)) return general + mijia
     val mic = if (micShare.loaded) {
         if (micShare.enabled) 1 else 0
     } else {
         if (repo.getBool(Prefs.XIAOAI_MIC_SHARE)) 1 else 0
     }
-    return general + 1 + mic
+    return general + mijia + 1 + mic
 }
 
 private fun openUrl(context: Context, url: String) {
@@ -667,9 +673,128 @@ private fun FeaturesPage(
                     }
                 }
             }
+            item { MijiaSection(repo, onFeatureChanged) }
         }
     }
 }
+
+/** 米家设备控制：开关、导入插件、已导入的插件 */
+@Composable
+private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var on by remember { mutableStateOf(repo.getBool(Prefs.MIJIA_DEVICES)) }
+    var plugins by remember { mutableStateOf(DevicePlugin.parseAll(repo.getString(Prefs.DEVICE_PLUGINS, ""))) }
+    var detail by remember { mutableStateOf<DevicePlugin?>(null) }
+    var showDetail by remember { mutableStateOf(false) }
+
+    fun save(list: List<DevicePlugin>) {
+        plugins = list
+        repo.setString(Prefs.DEVICE_PLUGINS, JSONArray(list.map { it.toJson() }).toString())
+    }
+
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            val text = withContext(Dispatchers.IO) { readPluginFile(context, uri) }
+            val message = if (text == null) {
+                context.getString(R.string.plugin_read_failed)
+            } else {
+                runCatching { DevicePlugin(JSONObject(text)) }.fold(
+                    onSuccess = { p ->
+                        save(plugins.filter { it.model != p.model } + p)     // 同型号的旧插件直接替换
+                        context.getString(R.string.plugin_imported, p.name)
+                    },
+                    onFailure = { context.getString(R.string.plugin_invalid, it.message) },
+                )
+            }
+            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    SmallTitle(stringResource(R.string.features_section_mijia))
+    Group {
+        PrefSwitch(
+            repo,
+            Prefs.MIJIA_DEVICES,
+            MiuixIcons.Regular.Community,
+            stringResource(R.string.pref_mijia_title),
+            stringResource(R.string.pref_mijia_sub),
+        ) {
+            on = it
+            onFeatureChanged()
+        }
+        if (on) {
+            plugins.forEach { p ->
+                ArrowPreference(
+                    title = p.name,
+                    summary = listOf(p.model, p.version).filter { it.isNotEmpty() }.joinToString(" · "),
+                    startAction = { RowIcon(MiuixIcons.Regular.Layers) },
+                    onClick = { detail = p; showDetail = true },
+                )
+            }
+            ArrowPreference(
+                title = stringResource(R.string.plugin_import),
+                summary = stringResource(R.string.plugin_import_sub),
+                startAction = { RowIcon(MiuixIcons.Regular.Tune) },
+                onClick = { runCatching { picker.launch(arrayOf("*/*")) } },
+            )
+            ArrowPreference(
+                title = stringResource(R.string.plugin_docs),
+                summary = stringResource(R.string.plugin_docs_sub),
+                startAction = { RowIcon(MiuixIcons.Regular.Info) },
+                onClick = { openUrl(context, MainActivity.REPO + "/blob/main/docs/PLUGIN.md") },
+            )
+        }
+    }
+
+    val p = detail
+    OverlayDialog(
+        show = showDetail && p != null,
+        title = p?.name,
+        summary = p?.author?.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.plugin_author, it) },
+        onDismissRequest = { showDetail = false },
+    ) {
+        if (p != null) {
+            if (p.examples.isNotEmpty()) {
+                Text(
+                    stringResource(R.string.plugin_examples),
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    fontSize = 14.sp,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    p.examples.joinToString("\n"),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(max = 280.dp)
+                        .verticalScroll(rememberScrollState()),
+                )
+                Spacer(Modifier.height(24.dp))
+            }
+            DialogButtons(
+                cancel = stringResource(R.string.plugin_delete),
+                confirm = stringResource(R.string.plugin_close),
+                onCancel = { showDetail = false; save(plugins.filter { it.model != p.model }) },
+                onConfirm = { showDetail = false },
+            )
+        }
+    }
+}
+
+/** 读插件文件，读不了或超过 256 KB 时返回 null */
+private fun readPluginFile(context: Context, uri: Uri): String? = runCatching {
+    context.contentResolver.openInputStream(uri)?.use { input ->
+        val max = 256 * 1024
+        val buf = ByteArrayOutputStream()
+        val chunk = ByteArray(8192)
+        while (buf.size() <= max) {
+            val n = input.read(chunk)
+            if (n < 0) break
+            buf.write(chunk, 0, n)
+        }
+        if (buf.size() > max) null else buf.toString("UTF-8").removePrefix("\uFEFF")
+    }
+}.getOrNull()
 
 // ---------------------------------------------------------------- 设置
 

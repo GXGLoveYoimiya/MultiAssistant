@@ -44,6 +44,20 @@
     <string name="pref_xiaoai_mic_share_sub">On some Xiaomi phones, enabling Hey Google breaks Super XiaoAi voice wake-up. Enable to use both together. Requires Root access. Takes effect after reboot.</string>
     <string name="pref_xiaoai_mic_share_no_root">On some Xiaomi phones, enabling Hey Google stops Super XiaoAi voice wake-up from working. Requires Root access.</string>
     <string name="pref_xiaoai_mic_share_no_module">Companion KernelSU/Magisk module (multiassistant) not detected. Install and enable it to use this feature.</string>
+    <string name="features_section_mijia">Xiaomi Home</string>
+    <string name="pref_mijia_title">Control more Xiaomi Home devices</string>
+    <string name="pref_mijia_sub">Super XiaoAi cannot control some Xiaomi Home devices. Enable to control them by voice with device plugins. Bluetooth devices only, and the phone must be nearby. Select Xiaomi Home in the LSPosed scope.</string>
+    <string name="plugin_import">Import device plugin</string>
+    <string name="plugin_import_sub">Select a .json plugin file</string>
+    <string name="plugin_docs">Plugin guide</string>
+    <string name="plugin_docs_sub">Give it to an AI to make a plugin for your own device</string>
+    <string name="plugin_imported">Imported \"%1$s\"</string>
+    <string name="plugin_read_failed">Import failed. Cannot read the file</string>
+    <string name="plugin_invalid">Import failed. The plugin is invalid: %1$s</string>
+    <string name="plugin_author">Author: %1$s</string>
+    <string name="plugin_examples">What you can say</string>
+    <string name="plugin_delete">Delete</string>
+    <string name="plugin_close">Close</string>
 
     <!-- Settings -->
     <string name="settings_section_general">General</string>

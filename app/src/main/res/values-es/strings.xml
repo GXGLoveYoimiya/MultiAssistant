@@ -43,6 +43,20 @@
     <string name="pref_xiaoai_mic_share_sub">En algunos Xiaomi, activar Hey Google desactiva la voz de Super XiaoAi. Actívalo para usar ambos a la vez. Requiere Root y reiniciar el teléfono.</string>
     <string name="pref_xiaoai_mic_share_no_root">En algunos teléfonos Xiaomi, activar Hey Google impide que funcione la activación por voz de Super XiaoAi. Requiere permisos Root.</string>
     <string name="pref_xiaoai_mic_share_no_module">No se detectó el módulo complementario de KernelSU/Magisk (multiassistant). Instálalo y actívalo para usar esta función.</string>
+    <string name="features_section_mijia">Xiaomi Home</string>
+    <string name="pref_mijia_title">Controlar más dispositivos de Xiaomi Home</string>
+    <string name="pref_mijia_sub">Super XiaoAi no puede controlar algunos dispositivos de Xiaomi Home. Al activar esta opción, podrás controlarlos por voz mediante complementos. Solo admite dispositivos Bluetooth y el teléfono debe estar cerca. Selecciona Xiaomi Home en el ámbito de LSPosed.</string>
+    <string name="plugin_import">Importar complemento</string>
+    <string name="plugin_import_sub">Selecciona un archivo de complemento .json</string>
+    <string name="plugin_docs">Guía de complementos</string>
+    <string name="plugin_docs_sub">Dásela a una IA para crear un complemento para tu dispositivo</string>
+    <string name="plugin_imported">\"%1$s\" importado</string>
+    <string name="plugin_read_failed">Error al importar. No se puede leer el archivo</string>
+    <string name="plugin_invalid">Error al importar. El complemento no es válido: %1$s</string>
+    <string name="plugin_author">Autor: %1$s</string>
+    <string name="plugin_examples">Qué puedes decir</string>
+    <string name="plugin_delete">Eliminar</string>
+    <string name="plugin_close">Cerrar</string>
 
     <!-- Ajustes -->
     <string name="settings_section_general">General</string>

@@ -43,6 +43,20 @@
     <string name="pref_xiaoai_mic_share_sub">部分小米手机开启 Hey Google 后会导致超级小爱无法语音唤醒。开启后可让两者同时可用。需要 Root 权限，重启手机后生效。</string>
     <string name="pref_xiaoai_mic_share_no_root">部分小米手机开启 Hey Google 后会导致超级小爱无法语音唤醒。需要 Root 权限。</string>
     <string name="pref_xiaoai_mic_share_no_module">未检测到配套的 KernelSU/Magisk 模块（multiassistant），安装并启用该模块后才能开启此功能。</string>
+    <string name="features_section_mijia">米家</string>
+    <string name="pref_mijia_title">控制更多米家设备</string>
+    <string name="pref_mijia_sub">超级小爱无法控制部分米家设备。开启后，可通过设备插件用语音控制它们。仅支持蓝牙设备，手机需在设备附近。需在 LSPosed 作用域中勾选米家。</string>
+    <string name="plugin_import">导入设备插件</string>
+    <string name="plugin_import_sub">选择 .json 格式的插件文件</string>
+    <string name="plugin_docs">插件开发说明</string>
+    <string name="plugin_docs_sub">可交给 AI，为自己的设备制作插件</string>
+    <string name="plugin_imported">已导入“%1$s”</string>
+    <string name="plugin_read_failed">导入失败，无法读取文件</string>
+    <string name="plugin_invalid">导入失败，插件格式有误：%1$s</string>
+    <string name="plugin_author">作者：%1$s</string>
+    <string name="plugin_examples">可以这样说</string>
+    <string name="plugin_delete">删除</string>
+    <string name="plugin_close">关闭</string>
 
     <!-- 设置 -->
     <string name="settings_section_general">通用</string>

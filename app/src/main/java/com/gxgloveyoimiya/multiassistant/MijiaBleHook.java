@@ -225,6 +225,15 @@ final class MijiaBleHook {
             }
             if (mac == null) return result(false, -5, "米家里没有这台设备", null);
         }
+        if (handler != null) handler.removeCallbacksAndMessages(null);      // 执行期间不要断开
+        try {
+            return send(ctx, mac, opcode, json);
+        } finally {
+            scheduleDisconnect(mac);
+        }
+    }
+
+    private static Bundle send(Context ctx, String mac, int opcode, String json) throws Exception {
         long t0 = SystemClock.uptimeMillis();
         int c = connect(ctx, mac);
         if (c == ERR_RELOGIN) {
@@ -238,7 +247,6 @@ final class MijiaBleHook {
         XposedHelpers.callMethod(service(ctx), "bleSpecOperation", mac, opcode, json, "", cb);
         boolean replied = rw.await(10);
         if (!replied || rw.code != 0) authedMac = null;     // 下次重新登录
-        scheduleDisconnect(mac);
         if (!replied) return result(false, -7, "设备没有回应", null);
         Hook.log("米家设备控制：连接 " + (t1 - t0) + "ms，指令 " + (SystemClock.uptimeMillis() - t1) + "ms，结果 " + rw.code);
         return result(rw.code == 0, rw.code, rw.msg, rw.data);

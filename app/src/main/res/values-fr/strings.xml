@@ -43,6 +43,20 @@
     <string name="pref_xiaoai_mic_share_sub">Sur certains Xiaomi, Hey Google empêche le réveil vocal de Super XiaoAi. Activez pour utiliser les deux ensemble. Accès Root et redémarrage requis.</string>
     <string name="pref_xiaoai_mic_share_no_root">Sur certains téléphones Xiaomi, l\'activation de Hey Google empêche le réveil vocal de Super XiaoAi de fonctionner. Nécessite l\'accès Root.</string>
     <string name="pref_xiaoai_mic_share_no_module">Module KernelSU/Magisk associé (multiassistant) introuvable. Installez et activez ce module pour utiliser cette fonction.</string>
+    <string name="features_section_mijia">Xiaomi Home</string>
+    <string name="pref_mijia_title">Contrôler plus d\'appareils Xiaomi Home</string>
+    <string name="pref_mijia_sub">Super XiaoAi ne peut pas contrôler certains appareils Xiaomi Home. Activez cette option pour les contrôler à la voix grâce à des plug-ins. Seuls les appareils Bluetooth sont pris en charge et le téléphone doit être à proximité. Sélectionnez Xiaomi Home dans la portée LSPosed.</string>
+    <string name="plugin_import">Importer un plug-in</string>
+    <string name="plugin_import_sub">Sélectionner un fichier de plug-in .json</string>
+    <string name="plugin_docs">Guide des plug-ins</string>
+    <string name="plugin_docs_sub">À transmettre à une IA pour créer un plug-in pour votre appareil</string>
+    <string name="plugin_imported">« %1$s » importé</string>
+    <string name="plugin_read_failed">Échec de l\'importation. Impossible de lire le fichier</string>
+    <string name="plugin_invalid">Échec de l\'importation. Plug-in non valide : %1$s</string>
+    <string name="plugin_author">Auteur : %1$s</string>
+    <string name="plugin_examples">Exemples de commandes vocales</string>
+    <string name="plugin_delete">Supprimer</string>
+    <string name="plugin_close">Fermer</string>
 
     <!-- Paramètres -->
     <string name="settings_section_general">Général</string>
