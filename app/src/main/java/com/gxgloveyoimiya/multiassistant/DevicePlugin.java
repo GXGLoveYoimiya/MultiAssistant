@@ -116,8 +116,11 @@ final class DevicePlugin {
 
     /** 去掉客气话：“帮我把我的风扇打开一下” → “风扇打开” */
     static String normalize(String s) {
-        String t = s.replace("一下", "").replaceFirst("^(小爱同学|小爱|请|麻烦你?|帮忙|帮我|给我|替我|你|把|将|我的|我)+", "")
-                .replaceFirst("(了|吧|谢谢|呀|啊|呢|哦)+$", "");
+        // 不去掉单独的“吗”：“风扇开了吗”是在问状态，不是指令
+        String t = s.replaceAll("一下子?|帮我|给我|替我", "")
+                .replaceFirst("^(小爱同学|小爱)?你?(可以|能)(.+)吗$", "$3")       // “能把风扇打开吗”是请求
+                .replaceFirst("^(小爱同学|小爱|请|麻烦你?|帮忙|能不能|可不可以|可以|能|我想要?|我要|现在|快|你|把|将|我的|我)+", "")
+                .replaceFirst("(好不好|行不行|好吗|行吗|可以吗|了|吧|谢谢|呀|啊|呢|哦)+$", "");
         return t.isEmpty() ? s : t;
     }
 
