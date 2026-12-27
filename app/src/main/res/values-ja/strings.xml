@@ -46,6 +46,8 @@
     <string name="features_section_mijia">Xiaomi Home</string>
     <string name="pref_mijia_title">操作できる Xiaomi Home デバイスを追加</string>
     <string name="pref_mijia_sub">Super XiaoAi では一部の Xiaomi Home デバイスを操作できません。有効にすると、デバイスプラグインを使って音声で操作できます。対応するのは Bluetooth デバイスのみで、スマートフォンが近くにある必要があります。LSPosed のスコープで Xiaomi Home を選択してください。</string>
+    <string name="pref_mijia_keep_title">Bluetooth 接続を維持</string>
+    <string name="pref_mijia_keep_sub">デバイスの操作後も接続を維持し、次回の応答を速くします。デバイスの電池消費が増え、その間はほかのスマートフォンから接続できない場合があります。オフの場合は 2 分後に切断します。</string>
     <string name="plugin_import">デバイスプラグインをインポート</string>
     <string name="plugin_import_sub">.json 形式のプラグインファイルを選択</string>
     <string name="plugin_docs">プラグイン開発ガイド</string>

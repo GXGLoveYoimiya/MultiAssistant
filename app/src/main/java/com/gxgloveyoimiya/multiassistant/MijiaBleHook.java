@@ -289,10 +289,11 @@ final class MijiaBleHook {
         if (handler == null) handler = new Handler(Looper.getMainLooper());
         handler.removeCallbacksAndMessages(null);
         handler.postDelayed(() -> {
-            // 用户正开着米家时不断开，免得打断设备页面
+            // 开了“保持蓝牙连接”就不断开；用户正开着米家时也不断开，免得打断设备页面
             ActivityManager.RunningAppProcessInfo me = new ActivityManager.RunningAppProcessInfo();
             ActivityManager.getMyMemoryState(me);
-            if (me.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+            if (Prefs.on(Prefs.MIJIA_KEEP_CONNECTED)
+                    || me.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
                 scheduleDisconnect(mac);
                 return;
             }

@@ -46,6 +46,8 @@
     <string name="features_section_mijia">Xiaomi Home</string>
     <string name="pref_mijia_title">Weitere Xiaomi Home-Geräte steuern</string>
     <string name="pref_mijia_sub">Super XiaoAi kann einige Xiaomi Home-Geräte nicht steuern. Aktivieren, um sie mit Geräte-Plug-ins per Sprache zu steuern. Nur für Bluetooth-Geräte, das Telefon muss in der Nähe sein. Wähle Xiaomi Home im LSPosed-Bereich aus.</string>
+    <string name="pref_mijia_keep_title">Bluetooth verbunden halten</string>
+    <string name="pref_mijia_keep_sub">Bleibt nach dem Steuern eines Geräts verbunden, damit der nächste Befehl schneller ausgeführt wird. Erhöht den Akkuverbrauch des Geräts, und andere Telefone können sich eventuell nicht verbinden. Wenn deaktiviert, wird die Verbindung nach 2 Minuten getrennt.</string>
     <string name="plugin_import">Geräte-Plug-in importieren</string>
     <string name="plugin_import_sub">.json-Plug-in-Datei auswählen</string>
     <string name="plugin_docs">Plug-in-Anleitung</string>

@@ -46,6 +46,8 @@
     <string name="features_section_mijia">Xiaomi Home</string>
     <string name="pref_mijia_title">Contrôler plus d\'appareils Xiaomi Home</string>
     <string name="pref_mijia_sub">Super XiaoAi ne peut pas contrôler certains appareils Xiaomi Home. Activez cette option pour les contrôler à la voix grâce à des plug-ins. Seuls les appareils Bluetooth sont pris en charge et le téléphone doit être à proximité. Sélectionnez Xiaomi Home dans la portée LSPosed.</string>
+    <string name="pref_mijia_keep_title">Maintenir la connexion Bluetooth</string>
+    <string name="pref_mijia_keep_sub">Reste connecté après le contrôle d\'un appareil pour répondre plus vite la fois suivante. L\'appareil consomme plus de batterie et d\'autres téléphones peuvent ne pas pouvoir s\'y connecter. Si désactivé, déconnexion après 2 minutes.</string>
     <string name="plugin_import">Importer un plug-in</string>
     <string name="plugin_import_sub">Sélectionner un fichier de plug-in .json</string>
     <string name="plugin_docs">Guide des plug-ins</string>

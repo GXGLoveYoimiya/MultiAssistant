@@ -725,6 +725,13 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
             onFeatureChanged()
         }
         if (on) {
+            PrefSwitch(
+                repo,
+                Prefs.MIJIA_KEEP_CONNECTED,
+                MiuixIcons.Regular.Link,
+                stringResource(R.string.pref_mijia_keep_title),
+                stringResource(R.string.pref_mijia_keep_sub),
+            )
             plugins.forEach { p ->
                 ArrowPreference(
                     title = p.name,

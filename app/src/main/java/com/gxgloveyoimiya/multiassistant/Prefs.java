@@ -27,6 +27,8 @@ final class Prefs {
 
     /** 用小爱控制只能由米家蓝牙控制的设备，具体设备由插件文件描述。米家+小爱进程 */
     static final String MIJIA_DEVICES = "mijia_devices";
+    /** 控制过的米家设备一直保持蓝牙连接 */
+    static final String MIJIA_KEEP_CONNECTED = "mijia_keep_connected";
     /** 已导入的设备插件，JSON 数组 */
     static final String DEVICE_PLUGINS = "device_plugins";
 

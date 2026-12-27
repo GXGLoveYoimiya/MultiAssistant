@@ -46,6 +46,8 @@
     <string name="features_section_mijia">米家</string>
     <string name="pref_mijia_title">控制更多米家裝置</string>
     <string name="pref_mijia_sub">超級小愛無法控制部分米家裝置。開啟後，可透過裝置外掛程式以語音控制這些裝置。僅支援藍牙裝置，手機需在裝置附近。需在 LSPosed 作用域中勾選米家。</string>
+    <string name="pref_mijia_keep_title">保持藍牙連線</string>
+    <string name="pref_mijia_keep_sub">控制裝置後不中斷連線，下次回應更快。會增加裝置耗電，期間其他手機可能無法連接該裝置。關閉時，2 分鐘後自動中斷連線。</string>
     <string name="plugin_import">匯入裝置外掛程式</string>
     <string name="plugin_import_sub">選擇 .json 格式的外掛程式檔案</string>
     <string name="plugin_docs">外掛程式開發說明</string>
