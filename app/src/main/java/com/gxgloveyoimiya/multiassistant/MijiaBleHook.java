@@ -354,7 +354,7 @@ final class MijiaBleHook {
                     r.done((Integer) a[0], null, null);
                     return null;
                 case "onRequestSuccess":
-                    r.done(0, "", a[0] == null ? null : dump(((Intent) a[0]).getExtras()));
+                    r.done(0, "", a[0] == null ? null : json(((Intent) a[0]).getExtras()));
                     return null;
                 case "onRequestFailed":
                     r.done((Integer) a[0], (String) a[1], null);
@@ -371,12 +371,9 @@ final class MijiaBleHook {
         });
     }
 
-    @SuppressWarnings("deprecation")
-    private static String dump(Bundle b) {
-        if (b == null) return null;
-        StringBuilder s = new StringBuilder();
-        for (String k : b.keySet()) s.append(k).append('=').append(b.get(k)).append('\n');
-        return s.toString().trim();
+    /** 指令结果，形如 {"objects":[{siid,piid,value,code}]} */
+    private static String json(Bundle b) {
+        return b == null ? null : b.getString("key_spec_json_resp");
     }
 
     private static Bundle result(boolean ok, int code, String msg, String data) {

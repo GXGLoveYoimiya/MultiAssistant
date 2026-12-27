@@ -1,0 +1,183 @@
+package com.gxgloveyoimiya.multiassistant;
+
+import android.app.Application;
+import android.content.Context;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+import de.robv.android.xposed.XC_MethodHook;
+import de.robv.android.xposed.XposedHelpers;
+
+/**
+ * 小爱进程，开关 Prefs.MIJIA_DEVICES。
+ * 小爱服务器发来的每条指令都是一段 JSON，由 APIUtils.readInstruction(String) 解析。这里先看语音识别结果，
+ * 与设备插件里的说法匹配时，让米家在后台控制设备（见 MijiaBleHook），并把同一轮对话里服务器的“暂不支持”换成插件的回答。
+ * 没有匹配的话不做任何改动。
+ */
+final class XiaoAiDeviceHook {
+    private static final Uri MIJIA_URI = Uri.parse("content://" + MijiaBleHook.AUTHORITY);
+    private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
+
+    private static List<DevicePlugin> plugins;
+    private static String pluginsJson;
+
+    // 当前这一轮对话
+    private static String dialog = "";
+    private static String text = "";
+    private static boolean decided;
+    private static DevicePlugin.Match match;
+
+    private XiaoAiDeviceHook() {
+    }
+
+    static void setup(ClassLoader cl) {
+        try {
+            Class<?> api = XposedHelpers.findClassIfExists("com.xiaomi.ai.api.common.APIUtils", cl);
+            if (api == null) return;
+            XposedHelpers.findAndHookMethod(api, "readInstruction", String.class, new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam p) {
+                    if (p.args[0] == null || !Prefs.on(Prefs.MIJIA_DEVICES)) return;
+                    try {
+                        String changed = onInstruction((String) p.args[0]);
+                        if (changed != null) p.args[0] = changed;
+                    } catch (Throwable t) {
+                        Hook.log("小爱设备控制出错 " + t);
+                    }
+                }
+            });
+        } catch (Throwable t) {
+            Hook.log("小爱设备控制挂钩失败 " + t);
+        }
+    }
+
+    /** 返回改写后的指令；不需要改时返回 null */
+    private static synchronized String onInstruction(String json) throws JSONException {
+        if (!json.contains("\"header\"")) return null;
+        boolean recognizing = json.contains("\"RecognizeResult\"");
+        if (!recognizing && decided && match == null) return null;      // 不归插件管的对话，不多解析
+        JSONObject o = new JSONObject(json);
+        JSONObject header = o.optJSONObject("header");
+        JSONObject payload = o.optJSONObject("payload");
+        if (header == null || payload == null) return null;
+        String ns = header.optString("namespace"), name = header.optString("name"), id = header.optString("dialog_id");
+
+        if ("SpeechRecognizer".equals(ns)) {
+            if (!"RecognizeResult".equals(name)) return null;
+            JSONArray results = payload.optJSONArray("results");
+            String t = results == null || results.length() == 0 ? "" : results.getJSONObject(0).optString("text");
+            if (!id.equals(dialog) || decided && !t.equals(text)) {
+                dialog = id;
+                decided = false;
+                match = null;
+            }
+            text = t;
+            if (payload.optBoolean("is_final")) decide();
+            return null;
+        }
+        if (!id.equals(dialog)) return null;
+        // 识别结果不一定带 is_final，服务器开始回答就说明识别已经结束
+        if ("Nlp".equals(ns) || "Template".equals(ns) || "SpeechSynthesizer".equals(ns)) decide();
+        if (match == null) return null;
+        if ("Template".equals(ns) && "Toast".equals(name)) {
+            payload.put("text", match.reply);
+            return o.toString();
+        }
+        if ("SpeechSynthesizer".equals(ns) && "Speak".equals(name)) {
+            payload.put("text", match.reply);
+            return o.toString();
+        }
+        return null;
+    }
+
+    private static void decide() {
+        if (decided) return;
+        decided = true;
+        match = DevicePlugin.match(plugins(), text);
+        if (match == null) return;
+        Hook.log("小爱设备控制：匹配到插件 " + match.plugin.model);
+        DevicePlugin.Match m = match;
+        WORKER.execute(() -> run(m));
+    }
+
+    private static List<DevicePlugin> plugins() {
+        String json = Prefs.string(Prefs.DEVICE_PLUGINS);
+        if (plugins == null || !json.equals(pluginsJson)) {
+            plugins = DevicePlugin.parseAll(json);
+            pluginsJson = json;
+        }
+        return plugins;
+    }
+
+    static void run(DevicePlugin.Match m) {
+        Application app = (Application) XposedHelpers.callStaticMethod(
+                XposedHelpers.findClass("android.app.ActivityThread", null), "currentApplication");
+        String error;
+        try {
+            error = m.set == null ? null : call(app, "set", m.plugin.model, m.set).error;
+            if (error == null && m.adjust != null) error = adjust(app, m);
+        } catch (Throwable t) {
+            error = String.valueOf(t);
+        }
+        if (error == null) return;
+        Hook.log("小爱设备控制失败：" + error);
+        String msg = m.plugin.name + "：" + error;
+        new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(app, msg, Toast.LENGTH_LONG).show());
+    }
+
+    /** 先读当前值，加减后写回，不超出插件写的范围 */
+    private static String adjust(Context ctx, DevicePlugin.Match m) throws JSONException {
+        Answer now = call(ctx, "get", m.plugin.model, m.adjust);
+        if (now.error != null) return now.error;
+        JSONArray set = new JSONArray();
+        for (int i = 0; i < m.adjust.length(); i++) {
+            JSONObject a = m.adjust.getJSONObject(i);
+            for (int j = 0; j < now.objects.length(); j++) {
+                JSONObject v = now.objects.getJSONObject(j);
+                if (v.optInt("siid") != a.getInt("siid") || v.optInt("piid") != a.getInt("piid")) continue;
+                int next = Math.max(a.getInt("min"), Math.min(a.getInt("max"), v.getInt("value") + a.getInt("by")));
+                set.put(new JSONObject().put("siid", a.getInt("siid")).put("piid", a.getInt("piid"))
+                        .put("type", a.getInt("type")).put("value", next));
+            }
+        }
+        return set.length() == 0 ? "读不到当前状态" : call(ctx, "set", m.plugin.model, set).error;
+    }
+
+    private static final class Answer {
+        String error;
+        JSONArray objects = new JSONArray();
+    }
+
+    private static Answer call(Context ctx, String op, String model, JSONArray objects) throws JSONException {
+        Bundle in = new Bundle();
+        in.putString("model", model);
+        in.putString("json", new JSONObject().put("objects", objects).toString());
+        Bundle b = ctx.getContentResolver().call(MIJIA_URI, MijiaBleHook.METHOD, op, in);
+        Answer a = new Answer();
+        if (b == null) {
+            a.error = "米家没有响应";
+        } else if (!b.getBoolean("ok")) {
+            a.error = b.getString("msg") + "（" + b.getInt("code") + "）";
+        } else {
+            String data = b.getString("data");
+            JSONArray r = data == null ? null : new JSONObject(data).optJSONArray("objects");
+            if (r != null) a.objects = r;
+            for (int i = 0; i < a.objects.length(); i++) {
+                int code = a.objects.getJSONObject(i).optInt("code");
+                if (code != 0) a.error = "设备不接受这条指令（" + code + "）";
+            }
+        }
+        return a;
+    }
+}
