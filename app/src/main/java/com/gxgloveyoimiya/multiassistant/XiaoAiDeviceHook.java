@@ -13,7 +13,9 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.lang.reflect.Method;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -24,7 +26,7 @@ import de.robv.android.xposed.XposedHelpers;
  * 小爱进程，开关 Prefs.MIJIA_DEVICES。
  * 小爱服务器发来的每条指令都是一段 JSON，由 APIUtils.readInstruction(String) 解析。这里先看语音识别结果，
  * 与设备插件里的说法匹配时，让米家在后台控制设备（见 MijiaBleHook），并把同一轮对话里服务器的“暂不支持”换成插件的回答。
- * 服务器的语音是直接发来的音频，改文字没用，所以设成只显示文字，等指令执行完再让小爱念出结果。
+ * 服务器的语音是直接发来的音频，改文字没用，所以跳过它，等指令执行完再让小爱念出结果。
  * 没有匹配的话不做任何改动。
  */
 final class XiaoAiDeviceHook {
@@ -34,11 +36,20 @@ final class XiaoAiDeviceHook {
     private static List<DevicePlugin> plugins;
     private static String pluginsJson;
 
-    // 当前这一轮对话
-    private static String dialog = "";
-    private static String text = "";
-    private static boolean decided;
-    private static DevicePlugin.Match match;
+    /** 一轮对话。连续对话时，上一轮的回答还没到，下一轮的聆听就已经开始，所以要分开记 */
+    private static final class Turn {
+        String text = "";
+        boolean decided;
+        DevicePlugin.Match match;
+    }
+
+    private static final int MAX_TURNS = 20;
+    private static final Map<String, Turn> TURNS = new LinkedHashMap<String, Turn>() {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, Turn> eldest) {
+            return size() > MAX_TURNS;
+        }
+    };
 
     private XiaoAiDeviceHook() {
     }
@@ -67,50 +78,52 @@ final class XiaoAiDeviceHook {
     /** 返回改写后的指令；不需要改时返回 null */
     private static synchronized String onInstruction(String json) throws JSONException {
         if (!json.contains("\"header\"")) return null;
-        boolean recognizing = json.contains("\"RecognizeResult\"");
-        if (!recognizing && decided && match == null) return null;      // 不归插件管的对话，不多解析
         JSONObject o = new JSONObject(json);
         JSONObject header = o.optJSONObject("header");
         JSONObject payload = o.optJSONObject("payload");
-        if (header == null || payload == null) return null;
-        String ns = header.optString("namespace"), name = header.optString("name"), id = header.optString("dialog_id");
+        if (header == null) return null;
+        String name = header.optString("namespace") + "." + header.optString("name"), id = header.optString("dialog_id");
 
-        if ("SpeechRecognizer".equals(ns)) {
-            if (!"RecognizeResult".equals(name)) return null;
+        if ("SpeechRecognizer.RecognizeResult".equals(name)) {
+            if (payload == null) return null;
+            Turn turn = TURNS.get(id);
+            if (turn == null) TURNS.put(id, turn = new Turn());
+            if (turn.decided) return null;
             JSONArray results = payload.optJSONArray("results");
-            String t = results == null || results.length() == 0 ? "" : results.getJSONObject(0).optString("text");
-            if (!id.equals(dialog) || decided && !t.equals(text)) {
-                dialog = id;
-                decided = false;
-                match = null;
-            }
-            text = t;
-            if (payload.optBoolean("is_final")) decide();
+            turn.text = results == null || results.length() == 0 ? "" : results.getJSONObject(0).optString("text");
+            if (payload.optBoolean("is_final")) decide(turn);
             return null;
         }
-        if (!id.equals(dialog)) return null;
+        Turn turn = TURNS.get(id);
+        if (turn == null) return null;
         // 识别结果不一定带 is_final，服务器开始回答就说明识别已经结束
-        if ("Nlp".equals(ns) || "Template".equals(ns) || "SpeechSynthesizer".equals(ns)) decide();
-        if (match == null) return null;
-        if ("Template".equals(ns) && "Toast".equals(name)) {
-            payload.put("text", match.reply);
-            return o.toString();
+        if (name.startsWith("Nlp.") || name.startsWith("Template.") || name.startsWith("SpeechSynthesizer.")) decide(turn);
+        if (turn.match == null) return null;
+        switch (name) {
+            case "Template.Toast":
+                if (payload == null) return null;
+                payload.put("text", turn.match.reply);
+                return o.toString();
+            case "SpeechSynthesizer.Speak":
+                if (payload == null) return null;
+                // 文字留空，小爱会直接跳过这一步；有文字时它会先停掉所有播放，把下面 speak() 念的结果掐断
+                payload.put("text", "").put("text_only", true).remove("url");
+                return o.toString();
+            case "SpeechSynthesizer.StartSpeakStream":      // 换成小爱不认识的名字，让它不播放服务器的语音
+                header.put("name", "Ignored");
+                return o.toString();
+            default:
+                return null;
         }
-        if ("SpeechSynthesizer".equals(ns) && "Speak".equals(name)) {
-            payload.put("text", match.reply).put("text_only", true).remove("url");
-            return o.toString();
-        }
-        Hook.log("小爱设备控制：未改动的指令 " + ns + "." + name);
-        return null;
     }
 
-    private static void decide() {
-        if (decided) return;
-        decided = true;
-        match = DevicePlugin.match(plugins(), text);
-        if (match == null) return;
-        Hook.log("小爱设备控制：匹配到插件 " + match.plugin.model);
-        DevicePlugin.Match m = match;
+    private static void decide(Turn turn) {
+        if (turn.decided) return;
+        turn.decided = true;
+        DevicePlugin.Match m = DevicePlugin.match(plugins(), turn.text);
+        if (m == null) return;
+        turn.match = m;
+        Hook.log("小爱设备控制：匹配到插件 " + m.plugin.model);
         WORKER.execute(() -> run(m));
     }
 
