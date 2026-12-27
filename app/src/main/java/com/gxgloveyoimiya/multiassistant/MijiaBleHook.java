@@ -75,6 +75,7 @@ final class MijiaBleHook {
         loader = cl;
         Class<?> provider = XposedHelpers.findClassIfExists(PROVIDER, cl);
         if (provider == null) return;
+        Prefs.init();
         try {
             XposedHelpers.findAndHookMethod(provider, "call", String.class, String.class, Bundle.class, new XC_MethodHook() {
                 @Override

@@ -32,19 +32,21 @@ final class DevicePlugin {
         final Map<String, int[]> numbers = new HashMap<>();
         JSONArray set, adjust;
         String reply;
+        String topic;       // 说的是什么（如“风扇”），接着说下一句时可以省掉
     }
 
     /** 匹配结果：要写入的属性、要增减的属性和回答 */
     static final class Match {
         final DevicePlugin plugin;
         final JSONArray set, adjust;
-        final String reply;
+        final String reply, topic;
 
-        Match(DevicePlugin plugin, JSONArray set, JSONArray adjust, String reply) {
+        Match(DevicePlugin plugin, JSONArray set, JSONArray adjust, String reply, String topic) {
             this.plugin = plugin;
             this.set = set;
             this.adjust = adjust;
             this.reply = reply;
+            this.topic = topic;
         }
     }
 
@@ -62,7 +64,7 @@ final class DevicePlugin {
         if (cs.length() == 0 || cs.length() > MAX_COMMANDS) throw new JSONException("commands must have 1 to " + MAX_COMMANDS + " items");
         for (int i = 0; i < cs.length(); i++) {
             try {
-                commands.add(command(cs.getJSONObject(i)));
+                commands.add(command(cs.getJSONObject(i), o.optString("topic")));
             } catch (Exception e) {
                 throw new JSONException("commands[" + i + "]: " + e.getMessage());
             }
@@ -102,7 +104,7 @@ final class DevicePlugin {
 
     static Match match(List<DevicePlugin> plugins, String spoken) {
         if (spoken == null || spoken.length() > MAX_TEXT) return null;
-        String raw = spoken.replaceAll("[\\p{P}\\p{S}\\s]", "").toLowerCase(java.util.Locale.ROOT);
+        String raw = clean(spoken);
         String text = normalize(raw);
         for (DevicePlugin p : plugins) {
             for (Command c : p.commands) {
@@ -112,6 +114,25 @@ final class DevicePlugin {
             }
         }
         return null;
+    }
+
+    /** 接着上一句说，省掉了设备名：在前面补上刚才说的东西再匹配，只认同一样东西的指令 */
+    static Match matchFollowUp(Match last, String spoken) {
+        if (last.topic.isEmpty() || spoken == null || spoken.length() > MAX_TEXT) return null;
+        String text = normalize(clean(spoken)).replaceFirst("^(它|这个|那个)", "");
+        int same = Math.min(last.topic.length(), text.length());
+        while (!last.topic.endsWith(text.substring(0, same))) same--;       // “风扇灯” + “灯关掉” → “风扇灯关掉”
+        if (same == text.length()) return null;
+        for (Command c : last.plugin.commands) {
+            if (!c.topic.equals(last.topic)) continue;
+            Match m = last.plugin.match(c, last.topic + text.substring(same));
+            if (m != null) return m;
+        }
+        return null;
+    }
+
+    private static String clean(String s) {
+        return s.replaceAll("[\\p{P}\\p{S}\\s]", "").toLowerCase(java.util.Locale.ROOT);
     }
 
     /** 去掉客气话：“帮我把我的风扇打开一下” → “风扇打开” */
@@ -144,7 +165,7 @@ final class DevicePlugin {
                 for (Map.Entry<String, Integer> e : values.entrySet()) {
                     reply = reply.replace("{" + e.getKey() + "}", String.valueOf(e.getValue()));
                 }
-                return new Match(this, fill(c.set, values), c.adjust, reply);
+                return new Match(this, fill(c.set, values), c.adjust, reply, c.topic);
             } catch (JSONException e) {
                 return null;
             }
@@ -167,7 +188,7 @@ final class DevicePlugin {
         return out;
     }
 
-    private static Command command(JSONObject o) throws JSONException {
+    private static Command command(JSONObject o, String topic) throws JSONException {
         Command c = new Command();
         JSONObject nums = o.optJSONObject("numbers");
         if (nums != null) {
@@ -205,6 +226,7 @@ final class DevicePlugin {
             if (p.getInt("min") > p.getInt("max")) throw new JSONException("min is greater than max");
         }
         c.reply = o.optString("reply", "好的");
+        c.topic = o.optString("topic", topic);
         return c;
     }
 

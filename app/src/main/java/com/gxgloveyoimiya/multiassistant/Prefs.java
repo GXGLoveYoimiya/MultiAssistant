@@ -48,6 +48,14 @@ final class Prefs {
         return xsp;
     }
 
+    /** 进程启动时就建好：要用到模块安装包的位置，等模块更新后再建会找不到旧安装包，读不到设置 */
+    static void init() {
+        try {
+            get();
+        } catch (Throwable ignored) {
+        }
+    }
+
     static String string(String key) {
         try {
             return get().getString(key, "");

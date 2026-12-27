@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.widget.Toast;
 
 import org.json.JSONArray;
@@ -44,6 +45,11 @@ final class XiaoAiDeviceHook {
         DevicePlugin.Match match;
     }
 
+    /** 说完一句后，这段时间内可以省掉设备名接着说 */
+    private static final long FOLLOW_UP_MS = 60_000;
+    private static DevicePlugin.Match last;
+    private static long lastTime;
+
     private static final int MAX_TURNS = 20;
     private static final Map<String, Turn> TURNS = new LinkedHashMap<String, Turn>() {
         @Override
@@ -57,6 +63,7 @@ final class XiaoAiDeviceHook {
 
     static void setup(ClassLoader cl) {
         loader = cl;
+        Prefs.init();
         try {
             Class<?> api = XposedHelpers.findClassIfExists("com.xiaomi.ai.api.common.APIUtils", cl);
             if (api == null) return;
@@ -126,11 +133,20 @@ final class XiaoAiDeviceHook {
     private static void decide(Turn turn) {
         if (turn.decided) return;
         turn.decided = true;
-        DevicePlugin.Match m = DevicePlugin.match(plugins(), turn.text);
+        if (turn.text.isEmpty()) return;        // 连续对话时没说话的一轮
+        List<DevicePlugin> all = plugins();
+        DevicePlugin.Match m = DevicePlugin.match(all, turn.text);
+        long now = SystemClock.elapsedRealtime();
+        if (m == null && last != null && all.contains(last.plugin) && now - lastTime < FOLLOW_UP_MS) {
+            m = DevicePlugin.matchFollowUp(last, turn.text);
+        }
+        last = m;       // 中间说了别的就不再接着算
+        lastTime = now;
         if (m == null) return;
         turn.match = m;
         Hook.log("小爱设备控制：匹配到插件 " + m.plugin.model);
-        WORKER.execute(() -> run(m));
+        DevicePlugin.Match task = m;
+        WORKER.execute(() -> run(task));
     }
 
     private static List<DevicePlugin> plugins() {
