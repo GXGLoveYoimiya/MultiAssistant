@@ -51,8 +51,9 @@
     <string name="plugin_docs">Guia de plug-ins</string>
     <string name="plugin_docs_sub">Entregue a uma IA para criar um plug-in para o seu dispositivo</string>
     <string name="plugin_imported">\"%1$s\" importado</string>
-    <string name="plugin_read_failed">Falha na importação. Não foi possível ler o arquivo</string>
-    <string name="plugin_invalid">Falha na importação. Plug-in inválido: %1$s</string>
+    <string name="plugin_read_failed">Não foi possível ler o arquivo</string>
+    <string name="plugin_import_failed">Falha na importação</string>
+    <string name="plugin_copy_error">Copiar</string>
     <string name="plugin_author">Autor: %1$s</string>
     <string name="plugin_examples">O que você pode dizer</string>
     <string name="plugin_delete">Excluir</string>

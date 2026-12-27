@@ -51,8 +51,9 @@
     <string name="plugin_docs">插件开发说明</string>
     <string name="plugin_docs_sub">可交给 AI，为自己的设备制作插件</string>
     <string name="plugin_imported">已导入“%1$s”</string>
-    <string name="plugin_read_failed">导入失败，无法读取文件</string>
-    <string name="plugin_invalid">导入失败，插件格式有误：%1$s</string>
+    <string name="plugin_read_failed">无法读取文件</string>
+    <string name="plugin_import_failed">导入失败</string>
+    <string name="plugin_copy_error">复制</string>
     <string name="plugin_author">作者：%1$s</string>
     <string name="plugin_examples">可以这样说</string>
     <string name="plugin_delete">删除</string>

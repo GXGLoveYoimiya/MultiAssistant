@@ -1,6 +1,8 @@
 package com.gxgloveyoimiya.multiassistant
 
 import android.app.Activity
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -115,6 +117,7 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.ByteArrayOutputStream
+import java.io.IOException
 import kotlin.math.abs
 
 /** 主界面：MIUIX 风格，底栏分 主页 / 功能 / 设置 三页。 */
@@ -687,6 +690,8 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
     var plugins by remember { mutableStateOf(DevicePlugin.parseAll(repo.getString(Prefs.DEVICE_PLUGINS, ""))) }
     var detail by remember { mutableStateOf<DevicePlugin?>(null) }
     var showDetail by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf("") }
+    var showError by remember { mutableStateOf(false) }
 
     fun save(list: List<DevicePlugin>) {
         plugins = list
@@ -696,18 +701,14 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         if (uri != null) scope.launch {
             val text = withContext(Dispatchers.IO) { readPluginFile(context, uri) }
-            val message = if (text == null) {
-                context.getString(R.string.plugin_read_failed)
-            } else {
-                runCatching { DevicePlugin(JSONObject(text)) }.fold(
-                    onSuccess = { p ->
-                        save(plugins.filter { it.model != p.model } + p)     // 同型号的旧插件直接替换
-                        context.getString(R.string.plugin_imported, p.name)
-                    },
-                    onFailure = { context.getString(R.string.plugin_invalid, it.message) },
-                )
+            val plugin = runCatching { DevicePlugin(JSONObject(text ?: throw IOException(context.getString(R.string.plugin_read_failed)))) }
+            plugin.onSuccess { p ->
+                save(plugins.filter { it.model != p.model } + p)     // 同型号的旧插件直接替换
+                Toast.makeText(context, context.getString(R.string.plugin_imported, p.name), Toast.LENGTH_SHORT).show()
+            }.onFailure {
+                error = it.message.orEmpty()
+                showError = true
             }
-            Toast.makeText(context, message, Toast.LENGTH_LONG).show()
         }
     }
 
@@ -747,6 +748,8 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
         }
     }
 
+    PluginErrorDialog(showError, error) { showError = false }
+
     val p = detail
     OverlayDialog(
         show = showDetail && p != null,
@@ -778,6 +781,37 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
                 onConfirm = { showDetail = false },
             )
         }
+    }
+}
+
+/** 导入失败的原因：完整显示，可以复制后发给 AI 修改 */
+@Composable
+private fun PluginErrorDialog(show: Boolean, error: String, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    OverlayDialog(
+        show = show,
+        title = stringResource(R.string.plugin_import_failed),
+        onDismissRequest = onDismiss,
+    ) {
+        Text(
+            error,
+            color = MiuixTheme.colorScheme.onSurfaceSecondary,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(max = 280.dp)
+                .verticalScroll(rememberScrollState()),
+        )
+        Spacer(Modifier.height(24.dp))
+        DialogButtons(
+            cancel = stringResource(R.string.plugin_copy_error),
+            confirm = stringResource(R.string.plugin_close),
+            onCancel = {
+                context.getSystemService(ClipboardManager::class.java)
+                    .setPrimaryClip(ClipData.newPlainText("plugin error", error))
+                onDismiss()
+            },
+            onConfirm = onDismiss,
+        )
     }
 }
 

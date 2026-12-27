@@ -51,8 +51,9 @@
     <string name="plugin_docs">Руководство по плагинам</string>
     <string name="plugin_docs_sub">Передайте его ИИ, чтобы создать плагин для своего устройства</string>
     <string name="plugin_imported">Плагин «%1$s» импортирован</string>
-    <string name="plugin_read_failed">Ошибка импорта. Не удалось прочитать файл</string>
-    <string name="plugin_invalid">Ошибка импорта. Недопустимый плагин: %1$s</string>
+    <string name="plugin_read_failed">Не удалось прочитать файл</string>
+    <string name="plugin_import_failed">Ошибка импорта</string>
+    <string name="plugin_copy_error">Копировать</string>
     <string name="plugin_author">Автор: %1$s</string>
     <string name="plugin_examples">Примеры голосовых команд</string>
     <string name="plugin_delete">Удалить</string>

@@ -51,8 +51,9 @@
     <string name="plugin_docs">プラグイン開発ガイド</string>
     <string name="plugin_docs_sub">AI に渡して、自分のデバイス用のプラグインを作成できます</string>
     <string name="plugin_imported">「%1$s」をインポートしました</string>
-    <string name="plugin_read_failed">インポートできませんでした。ファイルを読み取れません</string>
-    <string name="plugin_invalid">インポートできませんでした。プラグインの形式が正しくありません：%1$s</string>
+    <string name="plugin_read_failed">ファイルを読み取れません</string>
+    <string name="plugin_import_failed">インポートできませんでした</string>
+    <string name="plugin_copy_error">コピー</string>
     <string name="plugin_author">作者：%1$s</string>
     <string name="plugin_examples">話しかけ方の例</string>
     <string name="plugin_delete">削除</string>

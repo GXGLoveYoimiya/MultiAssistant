@@ -21,6 +21,7 @@ Android では、デフォルトの音声アシスタントは一度に 1 つし
 
 - **Super XiaoAi を修復**：グローバル版では署名の競合でインストールできない、または起動・画面認識・囲んで検索が正常に動作しません。有効にすると正常に利用できます。再起動後に有効になります。
 - **Hey Google と共存**：一部の Xiaomi 端末では Hey Google が有効だと Super XiaoAi の音声起動が使えません。有効にすると両方同時に使えます。Root 権限と付属の KernelSU/Magisk モジュールが必要で、再起動後に有効になります。
+- **操作できる Xiaomi Home デバイスを追加**：Super XiaoAi では一部の Xiaomi Home デバイスを操作できません。有効にすると、デバイスプラグインを使って音声で操作できます。プラグインはコードを含まない JSON ファイルで、[プラグイン開発ガイド](PLUGIN.md)（中国語）を AI に渡せば自分のデバイス用に作成できます。対応するのは Bluetooth デバイスのみで、スマートフォンが近くにある必要があります。
 
 ### その他
 
@@ -43,6 +44,7 @@ Android では、デフォルトの音声アシスタントは一度に 1 つし
    - Google アプリ（`com.google.android.googlequicksearchbox`）：「画面オフで Hey Google」に必要
    - システムランチャー（`com.miui.home`）：HyperOS で画面下の隅からスワイプして Google を開くのに必要
    - Super XiaoAi（`com.miui.voiceassist`）と Super XiaoAi 音声起動（`com.miui.voicetrigger`）：「Super XiaoAi を修復」に必要
+   - Xiaomi Home（`com.xiaomi.smarthome`）：「操作できる Xiaomi Home デバイスを追加」に必要
 3. 「Hey Google と共存」を使う場合は、Releases から付属モジュール（`MultiAssistant_module_v1.1.zip`）もダウンロードし、KernelSU または Magisk でインストールします。
 4. Multi Assistant を開いて必要な機能をオンにし、各スイッチの説明に従って端末または Google アプリを再起動します。
 

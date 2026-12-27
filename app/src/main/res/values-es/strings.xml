@@ -51,8 +51,9 @@
     <string name="plugin_docs">Guía de complementos</string>
     <string name="plugin_docs_sub">Dásela a una IA para crear un complemento para tu dispositivo</string>
     <string name="plugin_imported">\"%1$s\" importado</string>
-    <string name="plugin_read_failed">Error al importar. No se puede leer el archivo</string>
-    <string name="plugin_invalid">Error al importar. El complemento no es válido: %1$s</string>
+    <string name="plugin_read_failed">No se puede leer el archivo</string>
+    <string name="plugin_import_failed">Error al importar</string>
+    <string name="plugin_copy_error">Copiar</string>
     <string name="plugin_author">Autor: %1$s</string>
     <string name="plugin_examples">Qué puedes decir</string>
     <string name="plugin_delete">Eliminar</string>

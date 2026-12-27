@@ -21,6 +21,7 @@ Jede Funktion hat einen eigenen Schalter. Alle sind standardmäßig deaktiviert;
 
 - **Super XiaoAi reparieren**: Globale ROMs blockieren Super XiaoAi (Signaturkonflikt) oder Aktivierung, Bildschirmerkennung und Einkreisen. Aktivieren für normale Nutzung. Neustart erforderlich.
 - **Koexistenz mit Hey Google**: Auf manchen Xiaomi-Geräten blockiert Hey Google die Sprachaktivierung von Super XiaoAi. Aktivieren für parallele Nutzung. Root, das zugehörige KernelSU/Magisk-Modul und Neustart erforderlich.
+- **Weitere Xiaomi Home-Geräte steuern**: Super XiaoAi kann einige Xiaomi Home-Geräte nicht steuern. Aktivieren, um sie mit Geräte-Plug-ins per Sprache zu steuern. Ein Plug-in ist eine JSON-Datei ohne Code; mit der [Plug-in-Anleitung](PLUGIN.md) (auf Chinesisch) kann eine KI eines für das eigene Gerät erstellen. Nur für Bluetooth-Geräte, das Telefon muss in der Nähe sein.
 
 ### Sonstiges
 
@@ -43,6 +44,7 @@ Jede Funktion hat einen eigenen Schalter. Alle sind standardmäßig deaktiviert;
    - Google-App (`com.google.android.googlequicksearchbox`), erforderlich für „Hey Google bei Display aus“
    - System-Launcher (`com.miui.home`), unter HyperOS nötig, um Google per Wischen aus einer unteren Ecke zu öffnen
    - Super XiaoAi (`com.miui.voiceassist`) und Super XiaoAi Sprachaktivierung (`com.miui.voicetrigger`), erforderlich für „Super XiaoAi reparieren“
+   - Xiaomi Home (`com.xiaomi.smarthome`), erforderlich für „Weitere Xiaomi Home-Geräte steuern“
 3. Für „Koexistenz mit Hey Google“ zusätzlich das zugehörige Modul (`MultiAssistant_module_v1.1.zip`) aus Releases herunterladen und in KernelSU oder Magisk installieren.
 4. Multi Assistant öffnen, die benötigten Funktionen einschalten und anschließend das Smartphone oder die Google-App wie beim jeweiligen Schalter beschrieben neu starten.
 

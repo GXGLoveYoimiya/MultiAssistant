@@ -51,8 +51,9 @@
     <string name="plugin_docs">外掛開發說明</string>
     <string name="plugin_docs_sub">可交給 AI，為自己的裝置製作外掛</string>
     <string name="plugin_imported">已匯入「%1$s」</string>
-    <string name="plugin_read_failed">匯入失敗，無法讀取檔案</string>
-    <string name="plugin_invalid">匯入失敗，外掛格式有誤：%1$s</string>
+    <string name="plugin_read_failed">無法讀取檔案</string>
+    <string name="plugin_import_failed">匯入失敗</string>
+    <string name="plugin_copy_error">複製</string>
     <string name="plugin_author">作者：%1$s</string>
     <string name="plugin_examples">可以這樣說</string>
     <string name="plugin_delete">刪除</string>

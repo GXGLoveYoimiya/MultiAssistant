@@ -12,7 +12,8 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  * 入口：按进程分发。
  *   系统框架（android）：Google 唤醒常驻；小米：小爱安装/权限、系统应用身份、语音唤醒自启动
  *   Google 应用：熄屏 Hey Google
- *   小爱 / 小爱语音唤醒：系统应用身份（客户端检查）
+ *   小爱 / 小爱语音唤醒：系统应用身份（客户端检查）；小爱：按设备插件控制米家设备
+ *   米家：在后台通过蓝牙读写设备
  * 每个功能在自己的代码里读开关，开关关闭时不改变任何行为。
  */
 public class Hook implements IXposedHookLoadPackage {

@@ -52,8 +52,9 @@
     <string name="plugin_docs">Plugin guide</string>
     <string name="plugin_docs_sub">Give it to an AI to make a plugin for your own device</string>
     <string name="plugin_imported">Imported \"%1$s\"</string>
-    <string name="plugin_read_failed">Import failed. Cannot read the file</string>
-    <string name="plugin_invalid">Import failed. The plugin is invalid: %1$s</string>
+    <string name="plugin_read_failed">Cannot read the file</string>
+    <string name="plugin_import_failed">Import failed</string>
+    <string name="plugin_copy_error">Copy</string>
     <string name="plugin_author">Author: %1$s</string>
     <string name="plugin_examples">What you can say</string>
     <string name="plugin_delete">Delete</string>

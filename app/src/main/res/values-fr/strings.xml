@@ -51,8 +51,9 @@
     <string name="plugin_docs">Guide des plug-ins</string>
     <string name="plugin_docs_sub">À transmettre à une IA pour créer un plug-in pour votre appareil</string>
     <string name="plugin_imported">« %1$s » importé</string>
-    <string name="plugin_read_failed">Échec de l\'importation. Impossible de lire le fichier</string>
-    <string name="plugin_invalid">Échec de l\'importation. Plug-in non valide : %1$s</string>
+    <string name="plugin_read_failed">Impossible de lire le fichier</string>
+    <string name="plugin_import_failed">Échec de l\'importation</string>
+    <string name="plugin_copy_error">Copier</string>
     <string name="plugin_author">Auteur : %1$s</string>
     <string name="plugin_examples">Exemples de commandes vocales</string>
     <string name="plugin_delete">Supprimer</string>

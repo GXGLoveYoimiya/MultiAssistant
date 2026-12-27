@@ -21,6 +21,7 @@ Android 同一時間只允許一個預設語音助手。把預設語音助手換
 
 - **修復超級小愛**：國際版系統預設不支援超級小愛，會因簽名衝突無法安裝，或喚醒、識屏、畫圈異常。開啟後可正常安裝和使用。重啟手機後生效。
 - **與 Hey Google 共存**：部分小米手機開啟 Hey Google 後會導致超級小愛無法語音喚醒。開啟後可讓兩者同時可用。需要 Root 權限和配套的 KernelSU/Magisk 模組，重啟手機後生效。
+- **控制更多米家裝置**：超級小愛無法控制部分米家裝置。開啟後，可透過裝置外掛程式以語音控制這些裝置。外掛程式是不含程式碼的 JSON 檔案，可以按照[外掛程式開發說明](PLUGIN.md)（簡體中文）讓 AI 為自己的裝置製作。僅支援藍牙裝置，手機需在裝置附近。
 
 ### 其他
 
@@ -43,6 +44,7 @@ Android 同一時間只允許一個預設語音助手。把預設語音助手換
    - Google 應用程式（`com.google.android.googlequicksearchbox`），「熄屏可用 Hey Google」需要它
    - 系統桌面（`com.miui.home`），在 HyperOS 上從底部角落滑動開啟 Google 需要它
    - 超級小愛（`com.miui.voiceassist`）和超級小愛語音喚醒（`com.miui.voicetrigger`），「修復超級小愛」需要它們
+   - 米家（`com.xiaomi.smarthome`），「控制更多米家裝置」需要它
 3. 需要「與 Hey Google 共存」時，再從 Releases 下載配套模組（`MultiAssistant_module_v1.1.zip`），在 KernelSU 或 Magisk 中安裝。
 4. 開啟 Multi Assistant，打開需要的功能，然後按開關說明重啟手機或 Google 應用程式。
 
