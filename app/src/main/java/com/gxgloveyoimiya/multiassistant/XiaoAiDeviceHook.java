@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedHelpers;
@@ -38,6 +40,11 @@ final class XiaoAiDeviceHook {
     private static ClassLoader loader;
     private static List<DevicePlugin> plugins;
     private static String pluginsJson;
+
+    /** 保持连接：每分钟检查一次；连不上（比如人不在家）时逐次放慢，最慢十分钟一次 */
+    private static final long KEEP_CHECK_S = 60, KEEP_CHECK_MAX_S = 600;
+    private static final ScheduledExecutorService KEEPER = Executors.newSingleThreadScheduledExecutor();
+    private static volatile boolean connected;
 
     /** 一轮对话。连续对话时，上一轮的回答还没到，下一轮的聆听就已经开始，所以要分开记 */
     private static final class Turn {
@@ -65,7 +72,7 @@ final class XiaoAiDeviceHook {
     private XiaoAiDeviceHook() {
     }
 
-    static void setup(ClassLoader cl) {
+    static void setup(ClassLoader cl, boolean mainProcess) {
         loader = cl;
         Prefs.init();
         try {
@@ -85,7 +92,9 @@ final class XiaoAiDeviceHook {
             });
         } catch (Throwable t) {
             Hook.log("小爱设备控制挂钩失败 " + t);
+            return;
         }
+        if (mainProcess) KEEPER.schedule(() -> keepConnected(KEEP_CHECK_S), 3, TimeUnit.SECONDS);
     }
 
     /** 返回改写后的指令；不需要改时返回 null */
@@ -100,7 +109,10 @@ final class XiaoAiDeviceHook {
         if ("SpeechRecognizer.RecognizeResult".equals(name)) {
             if (payload == null) return null;
             Turn turn = TURNS.get(id);
-            if (turn == null) TURNS.put(id, turn = new Turn());
+            if (turn == null) {
+                TURNS.put(id, turn = new Turn());
+                if (!connected) KEEPER.execute(XiaoAiDeviceHook::connectAll);     // 刚开口就先连，不等说完
+            }
             if (turn.decided) return null;
             JSONArray results = payload.optJSONArray("results");
             turn.text = results == null || results.length() == 0 ? "" : results.getJSONObject(0).optString("text");
@@ -164,7 +176,35 @@ final class XiaoAiDeviceHook {
         WORKER.execute(() -> run(task));
     }
 
-    private static List<DevicePlugin> plugins() {
+    /** 开了“保持蓝牙连接”时提前连好，说话时不用等连接。米家没在运行时会由系统启动 */
+    private static void keepConnected(long delay) {
+        connectAll();
+        long next = connected || !Prefs.on(Prefs.MIJIA_KEEP_CONNECTED) ? KEEP_CHECK_S : Math.min(delay * 2, KEEP_CHECK_MAX_S);
+        KEEPER.schedule(() -> keepConnected(next), next, TimeUnit.SECONDS);
+    }
+
+    private static void connectAll() {
+        try {
+            if (!Prefs.on(Prefs.MIJIA_DEVICES) || !Prefs.on(Prefs.MIJIA_KEEP_CONNECTED)) return;
+            boolean ok = true;
+            for (DevicePlugin p : plugins()) {
+                Bundle in = new Bundle();
+                in.putString("model", p.model);
+                Bundle b = app().getContentResolver().call(MIJIA_URI, MijiaBleHook.METHOD, "connect", in);
+                ok &= b != null && b.getBoolean("ok");
+            }
+            connected = ok;
+        } catch (Throwable t) {
+            connected = false;
+        }
+    }
+
+    private static Application app() {
+        return (Application) XposedHelpers.callStaticMethod(
+                XposedHelpers.findClass("android.app.ActivityThread", null), "currentApplication");
+    }
+
+    private static synchronized List<DevicePlugin> plugins() {
         String json = Prefs.string(Prefs.DEVICE_PLUGINS);
         if (plugins == null || !json.equals(pluginsJson)) {
             plugins = DevicePlugin.parseAll(json);
@@ -174,8 +214,7 @@ final class XiaoAiDeviceHook {
     }
 
     static void run(DevicePlugin.Match m) {
-        Application app = (Application) XposedHelpers.callStaticMethod(
-                XposedHelpers.findClass("android.app.ActivityThread", null), "currentApplication");
+        Application app = app();
         String error;
         try {
             error = set(app, m.plugin.model, m.set);

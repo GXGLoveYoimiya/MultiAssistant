@@ -40,6 +40,7 @@ import de.robv.android.xposed.XposedHelpers;
  *
  * call(METHOD, 操作, extras)：
  *   操作 list：返回米家里的设备（model、name、mac）
+ *   操作 connect：extras 里 model（或 mac），只连接，已连上时立即返回
  *   操作 get / set：extras 里 model（或 mac）、json（{"objects":[{siid,piid,value,type}]}）
  * 返回 Bundle：ok（boolean）、code（int）、msg（String）、data（String）
  */
@@ -52,6 +53,7 @@ final class MijiaBleHook {
     /** 米家蓝牙 spec 指令编号 */
     private static final int OP_SET = 0;
     private static final int OP_GET = 2;
+    private static final int OP_CONNECT = -1;       // 本模块自己的编号：只连接
 
     private static final Object LOCK = new Object();
     private static ClassLoader loader;
@@ -183,6 +185,7 @@ final class MijiaBleHook {
             synchronized (LOCK) {       // 同一时间只处理一条，避免蓝牙连接互相打断
                 if ("list".equals(op)) return list(ctx);
                 if (extras == null) return result(false, -3, "缺少参数", null);
+                if ("connect".equals(op)) return operate(ctx, OP_CONNECT, extras);
                 if ("get".equals(op)) return operate(ctx, OP_GET, extras);
                 if ("set".equals(op)) return operate(ctx, OP_SET, extras);
                 return result(false, -3, "未知操作 " + op, null);
@@ -215,7 +218,7 @@ final class MijiaBleHook {
         String json = extras.getString("json");
         String mac = extras.getString("mac");
         String model = extras.getString("model");
-        if (json == null || (mac == null && model == null)) return result(false, -3, "缺少参数", null);
+        if ((json == null && opcode != OP_CONNECT) || (mac == null && model == null)) return result(false, -3, "缺少参数", null);
         if (mac == null) {
             for (Object d : devices(ctx)) {
                 String[] f = describe(d);
@@ -243,6 +246,10 @@ final class MijiaBleHook {
         }
         if (c != 0) return result(false, c, "连接失败", null);
         long t1 = SystemClock.uptimeMillis();
+        if (opcode == OP_CONNECT) {
+            if (t1 - t0 > 500) Hook.log("米家设备控制：提前连接 " + (t1 - t0) + "ms");
+            return result(true, 0, "", null);
+        }
         Reply rw = new Reply();
         Object cb = proxy("com.xiaomi.router.miio.miioplugin.IPluginCallback2", rw);
         XposedHelpers.callMethod(service(ctx), "bleSpecOperation", mac, opcode, json, "", cb);

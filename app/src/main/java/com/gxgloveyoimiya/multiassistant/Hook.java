@@ -46,7 +46,7 @@ public class Hook implements IXposedHookLoadPackage {
             if (MIJIA.equals(lp.processName)) MijiaBleHook.setup(lp.classLoader);
         } else if (XIAOAI_PKGS.contains(pkg)) {
             XiaoAiAppHook.setup(lp.classLoader);
-            if (XIAOAI.equals(pkg)) XiaoAiDeviceHook.setup(lp.classLoader);
+            if (XIAOAI.equals(pkg)) XiaoAiDeviceHook.setup(lp.classLoader, XIAOAI.equals(lp.processName));
         }
     }
 

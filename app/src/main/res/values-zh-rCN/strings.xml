@@ -47,7 +47,7 @@
     <string name="pref_mijia_title">控制更多米家设备</string>
     <string name="pref_mijia_sub">超级小爱无法控制部分米家设备。开启后，可通过设备插件用语音控制它们。仅支持蓝牙设备，手机需在设备附近。需在 LSPosed 作用域中勾选米家。</string>
     <string name="pref_mijia_keep_title">保持蓝牙连接</string>
-    <string name="pref_mijia_keep_sub">控制设备后不断开连接，下次响应更快。会增加设备耗电，期间其他手机可能无法连接该设备。关闭时，2 分钟后自动断开。</string>
+    <string name="pref_mijia_keep_sub">提前连接设备，断开后自动重连，响应更快。会增加设备耗电，期间其他手机可能无法连接该设备。关闭时，2 分钟后自动断开。</string>
     <string name="plugin_import">导入设备插件</string>
     <string name="plugin_import_sub">选择 .json 格式的插件文件</string>
     <string name="plugin_docs">插件开发说明</string>
