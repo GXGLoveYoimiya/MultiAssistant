@@ -25,6 +25,9 @@ final class Prefs {
      */
     static final String XIAOAI_MIC_SHARE = "xiaoai_mic_share";
 
+    /** 用小爱控制只能由米家蓝牙控制的设备，具体设备由插件文件描述。米家+小爱进程 */
+    static final String MIJIA_DEVICES = "mijia_devices";
+
     private static XSharedPreferences xsp;
     private static long lastCheck;
 

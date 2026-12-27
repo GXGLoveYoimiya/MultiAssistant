@@ -8,5 +8,6 @@
         <item>com.miui.voiceassist</item>
         <item>com.miui.voicetrigger</item>
         <item>com.miui.home</item>
+        <item>com.xiaomi.smarthome</item>
     </string-array>
 </resources>

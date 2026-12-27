@@ -20,6 +20,7 @@ public class Hook implements IXposedHookLoadPackage {
     static final String GSA = "com.google.android.googlequicksearchbox";
     static final String XIAOAI = "com.miui.voiceassist";
     static final String HOME = "com.miui.home";
+    static final String MIJIA = "com.xiaomi.smarthome";
     static final String XIAOAI_WAKE = "com.miui.voicetrigger";
     static final Set<String> XIAOAI_PKGS = new HashSet<>(Arrays.asList(XIAOAI, XIAOAI_WAKE));
 
@@ -39,6 +40,9 @@ public class Hook implements IXposedHookLoadPackage {
             GoogleScreenOffHook.setup(lp);
         } else if (HOME.equals(pkg)) {
             if (Xiaomi.isXiaomi()) CornerGestureHook.setupHome(lp.classLoader);
+        } else if (MIJIA.equals(pkg)) {
+            // 米家有多个进程，入口 ContentProvider 只在主进程
+            if (MIJIA.equals(lp.processName)) MijiaBleHook.setup(lp.classLoader);
         } else if (XIAOAI_PKGS.contains(pkg)) {
             XiaoAiAppHook.setup(lp.classLoader);
         }
