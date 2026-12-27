@@ -14,6 +14,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.lang.reflect.Method;
+import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,6 +50,9 @@ final class XiaoAiDeviceHook {
     private static final long FOLLOW_UP_MS = 60_000;
     private static DevicePlugin.Match last;
     private static long lastTime;
+
+    /** 只表示对话进度、不会执行动作的指令，由插件处理的对话里也照常放行 */
+    private static final List<String> PASS_NAMESPACES = Arrays.asList("Nlp", "Dialog", "General", "Offline", "SpeechRecognizer");
 
     private static final int MAX_TURNS = 20;
     private static final Map<String, Turn> TURNS = new LinkedHashMap<String, Turn>() {
@@ -117,17 +121,28 @@ final class XiaoAiDeviceHook {
                 if (payload == null) return null;
                 // 文字留空，小爱会直接跳过这一步；有文字时它会先停掉所有播放，把 speak() 念的回答掐断
                 payload.put("text", "").put("text_only", true).remove("url");
-                if (!turn.spoken) {
-                    turn.spoken = true;
-                    speak(turn.match.reply);
-                }
+                speakReply(turn);
                 return o.toString();
-            case "SpeechSynthesizer.StartSpeakStream":      // 换成小爱不认识的名字，让它不播放服务器的语音
+            case "Dialog.Finish":       // 服务器没有给出语音回答时，在这里补上
+                speakReply(turn);
+                return null;
+            case "Template.Query":
+            case "Template.ResultOperationInfo":
+            case "Template.SetDisplayProperty":
+            case "SpeechSynthesizer.FinishSpeakStream":
+                return null;
+            default:
+                if (PASS_NAMESPACES.contains(header.optString("namespace"))) return null;
+                // 服务器可能把这句话理解成别的意思，带上打开应用、播放语音等动作。换成小爱不认识的名字，让它不执行
                 header.put("name", "Ignored");
                 return o.toString();
-            default:
-                return null;
         }
+    }
+
+    private static void speakReply(Turn turn) {
+        if (turn.spoken) return;
+        turn.spoken = true;
+        speak(turn.match.reply);
     }
 
     private static void decide(Turn turn) {
