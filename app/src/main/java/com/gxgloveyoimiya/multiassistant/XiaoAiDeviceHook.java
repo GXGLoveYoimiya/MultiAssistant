@@ -12,6 +12,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.lang.reflect.Method;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -23,6 +24,7 @@ import de.robv.android.xposed.XposedHelpers;
  * 小爱进程，开关 Prefs.MIJIA_DEVICES。
  * 小爱服务器发来的每条指令都是一段 JSON，由 APIUtils.readInstruction(String) 解析。这里先看语音识别结果，
  * 与设备插件里的说法匹配时，让米家在后台控制设备（见 MijiaBleHook），并把同一轮对话里服务器的“暂不支持”换成插件的回答。
+ * 服务器的语音是直接发来的音频，改文字没用，所以设成只显示文字，等指令执行完再让小爱念出结果。
  * 没有匹配的话不做任何改动。
  */
 final class XiaoAiDeviceHook {
@@ -95,9 +97,10 @@ final class XiaoAiDeviceHook {
             return o.toString();
         }
         if ("SpeechSynthesizer".equals(ns) && "Speak".equals(name)) {
-            payload.put("text", match.reply);
+            payload.put("text", match.reply).put("text_only", true).remove("url");
             return o.toString();
         }
+        Hook.log("小爱设备控制：未改动的指令 " + ns + "." + name);
         return null;
     }
 
@@ -130,10 +133,34 @@ final class XiaoAiDeviceHook {
         } catch (Throwable t) {
             error = String.valueOf(t);
         }
+        speak(app.getClassLoader(), error == null ? m.reply : m.plugin.name + error);
         if (error == null) return;
         Hook.log("小爱设备控制失败：" + error);
         String msg = m.plugin.name + "：" + error;
         new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(app, msg, Toast.LENGTH_LONG).show());
+    }
+
+    /** 用小爱自己的声音念出来（遵守小爱的静音设置）。类名被混淆，其他版本找不到时只显示文字 */
+    private static void speak(ClassLoader cl, String text) {
+        try {
+            Class<?> player = XposedHelpers.findClassIfExists("lh0.u", cl);
+            if (player == null) return;
+            for (Method f : player.getDeclaredMethods()) {
+                Class<?>[] t = f.getParameterTypes();
+                if ("speakTts".equals(f.getName()) && t.length == 2 && t[0] == String.class) {
+                    new Handler(Looper.getMainLooper()).post(() -> {
+                        try {
+                            f.invoke(null, text, null);
+                        } catch (Throwable e) {
+                            Hook.log("小爱朗读失败 " + e);
+                        }
+                    });
+                    return;
+                }
+            }
+        } catch (Throwable t) {
+            Hook.log("小爱朗读失败 " + t);
+        }
     }
 
     /** 按顺序逐个写入：有些设备收到“开关 + 档位”合在一条里的指令时，会忽略档位却照样回复成功 */
