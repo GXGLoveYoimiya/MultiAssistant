@@ -26,20 +26,21 @@ import de.robv.android.xposed.XposedHelpers;
  * 小爱进程，开关 Prefs.MIJIA_DEVICES。
  * 小爱服务器发来的每条指令都是一段 JSON，由 APIUtils.readInstruction(String) 解析。这里先看语音识别结果，
  * 与设备插件里的说法匹配时，让米家在后台控制设备（见 MijiaBleHook），并把同一轮对话里服务器的“暂不支持”换成插件的回答。
- * 服务器的语音是直接发来的音频，改文字没用，所以跳过它，等指令执行完再让小爱念出结果。
+ * 服务器的语音是直接发来的音频，改文字没用，所以跳过它，改让小爱念插件的回答；执行失败时再念一次原因。
  * 没有匹配的话不做任何改动。
  */
 final class XiaoAiDeviceHook {
     private static final Uri MIJIA_URI = Uri.parse("content://" + MijiaBleHook.AUTHORITY);
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
 
+    private static ClassLoader loader;
     private static List<DevicePlugin> plugins;
     private static String pluginsJson;
 
     /** 一轮对话。连续对话时，上一轮的回答还没到，下一轮的聆听就已经开始，所以要分开记 */
     private static final class Turn {
         String text = "";
-        boolean decided;
+        boolean decided, spoken;
         DevicePlugin.Match match;
     }
 
@@ -55,6 +56,7 @@ final class XiaoAiDeviceHook {
     }
 
     static void setup(ClassLoader cl) {
+        loader = cl;
         try {
             Class<?> api = XposedHelpers.findClassIfExists("com.xiaomi.ai.api.common.APIUtils", cl);
             if (api == null) return;
@@ -106,8 +108,12 @@ final class XiaoAiDeviceHook {
                 return o.toString();
             case "SpeechSynthesizer.Speak":
                 if (payload == null) return null;
-                // 文字留空，小爱会直接跳过这一步；有文字时它会先停掉所有播放，把下面 speak() 念的结果掐断
+                // 文字留空，小爱会直接跳过这一步；有文字时它会先停掉所有播放，把 speak() 念的回答掐断
                 payload.put("text", "").put("text_only", true).remove("url");
+                if (!turn.spoken) {
+                    turn.spoken = true;
+                    speak(turn.match.reply);
+                }
                 return o.toString();
             case "SpeechSynthesizer.StartSpeakStream":      // 换成小爱不认识的名字，让它不播放服务器的语音
                 header.put("name", "Ignored");
@@ -146,17 +152,17 @@ final class XiaoAiDeviceHook {
         } catch (Throwable t) {
             error = String.valueOf(t);
         }
-        speak(app.getClassLoader(), error == null ? m.reply : m.plugin.name + error);
         if (error == null) return;
+        speak(m.plugin.name + error);
         Hook.log("小爱设备控制失败：" + error);
         String msg = m.plugin.name + "：" + error;
         new Handler(Looper.getMainLooper()).post(() -> Toast.makeText(app, msg, Toast.LENGTH_LONG).show());
     }
 
     /** 用小爱自己的声音念出来（遵守小爱的静音设置）。类名被混淆，其他版本找不到时只显示文字 */
-    private static void speak(ClassLoader cl, String text) {
+    private static void speak(String text) {
         try {
-            Class<?> player = XposedHelpers.findClassIfExists("lh0.u", cl);
+            Class<?> player = XposedHelpers.findClassIfExists("lh0.u", loader);
             if (player == null) return;
             for (Method f : player.getDeclaredMethods()) {
                 Class<?>[] t = f.getParameterTypes();
