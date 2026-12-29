@@ -11,9 +11,9 @@
     <string name="nav_settings">设置</string>
 
     <!-- 主页 -->
-    <string name="main_restart_google">重启 Google 应用</string>
-    <string name="restart_google_ok">已重启 Google 应用</string>
-    <string name="restart_google_fail">重启失败，请检查 Root 权限后重试</string>
+    <string name="main_restart">重启语音助手</string>
+    <string name="restart_ok">已重启语音助手</string>
+    <string name="restart_fail">重启失败，请检查 Root 权限后重试</string>
     <string name="status_working">工作中</string>
     <string name="status_inactive">未启用</string>
     <string name="status_version">版本 %1$s</string>

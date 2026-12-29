@@ -11,9 +11,9 @@
     <string name="nav_settings">Ajustes</string>
 
     <!-- Inicio -->
-    <string name="main_restart_google">Reiniciar la app de Google</string>
-    <string name="restart_google_ok">App de Google reiniciada</string>
-    <string name="restart_google_fail">Error al reiniciar. Comprueba los permisos Root e inténtalo de nuevo</string>
+    <string name="main_restart">Reiniciar los asistentes de voz</string>
+    <string name="restart_ok">Asistentes de voz reiniciados</string>
+    <string name="restart_fail">Error al reiniciar. Comprueba los permisos Root e inténtalo de nuevo</string>
     <string name="status_working">Activo</string>
     <string name="status_inactive">Inactivo</string>
     <string name="status_version">Versión %1$s</string>

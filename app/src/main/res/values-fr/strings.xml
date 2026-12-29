@@ -11,9 +11,9 @@
     <string name="nav_settings">Paramètres</string>
 
     <!-- Accueil -->
-    <string name="main_restart_google">Redémarrer l\'app Google</string>
-    <string name="restart_google_ok">Application Google redémarrée</string>
-    <string name="restart_google_fail">Échec du redémarrage. Vérifiez l\'accès Root et réessayez</string>
+    <string name="main_restart">Redémarrer les assistants vocaux</string>
+    <string name="restart_ok">Assistants vocaux redémarrés</string>
+    <string name="restart_fail">Échec du redémarrage. Vérifiez l\'accès Root et réessayez</string>
     <string name="status_working">Actif</string>
     <string name="status_inactive">Inactif</string>
     <string name="status_version">Version %1$s</string>

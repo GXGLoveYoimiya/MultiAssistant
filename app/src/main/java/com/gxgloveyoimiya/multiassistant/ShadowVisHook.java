@@ -250,7 +250,7 @@ final class ShadowVisHook {
         return XposedHelpers.getObjectField(shadowImpl, "mHotwordDetectionConnection") != null;
     }
 
-    private static int findPid(Context ctx, String process) {
+    static int findPid(Context ctx, String process) {
         android.app.ActivityManager am = ctx.getSystemService(android.app.ActivityManager.class);
         List<android.app.ActivityManager.RunningAppProcessInfo> list = am.getRunningAppProcesses();
         if (list == null) return -1;

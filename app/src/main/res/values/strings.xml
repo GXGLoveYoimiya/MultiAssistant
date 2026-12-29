@@ -12,9 +12,9 @@
     <string name="nav_settings">Settings</string>
 
     <!-- Home -->
-    <string name="main_restart_google">Restart Google app</string>
-    <string name="restart_google_ok">Google app restarted</string>
-    <string name="restart_google_fail">Failed to restart. Check Root access and try again</string>
+    <string name="main_restart">Restart voice assistants</string>
+    <string name="restart_ok">Voice assistants restarted</string>
+    <string name="restart_fail">Failed to restart. Check Root access and try again</string>
     <string name="status_working">Active</string>
     <string name="status_inactive">Not enabled</string>
     <string name="status_version">Version %1$s</string>

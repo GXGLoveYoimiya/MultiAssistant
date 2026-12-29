@@ -11,9 +11,9 @@
     <string name="nav_settings">Einstellungen</string>
 
     <!-- Start -->
-    <string name="main_restart_google">Google-App neu starten</string>
-    <string name="restart_google_ok">Google-App neu gestartet</string>
-    <string name="restart_google_fail">Neustart fehlgeschlagen. Prüfe die Root-Rechte und versuche es erneut</string>
+    <string name="main_restart">Sprachassistenten neu starten</string>
+    <string name="restart_ok">Sprachassistenten neu gestartet</string>
+    <string name="restart_fail">Neustart fehlgeschlagen. Prüfe die Root-Rechte und versuche es erneut</string>
     <string name="status_working">Aktiv</string>
     <string name="status_inactive">Inaktiv</string>
     <string name="status_version">Version %1$s</string>

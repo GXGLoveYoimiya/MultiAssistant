@@ -11,9 +11,9 @@
     <string name="nav_settings">설정</string>
 
     <!-- 홈 -->
-    <string name="main_restart_google">Google 앱 재시작</string>
-    <string name="restart_google_ok">Google 앱을 재시작했습니다</string>
-    <string name="restart_google_fail">재시작에 실패했습니다. Root 권한을 확인한 후 다시 시도하세요</string>
+    <string name="main_restart">음성 어시스턴트 재시작</string>
+    <string name="restart_ok">음성 어시스턴트를 재시작했습니다</string>
+    <string name="restart_fail">재시작에 실패했습니다. Root 권한을 확인한 후 다시 시도하세요</string>
     <string name="status_working">작동 중</string>
     <string name="status_inactive">비활성화됨</string>
     <string name="status_version">버전 %1$s</string>

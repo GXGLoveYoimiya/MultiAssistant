@@ -11,9 +11,9 @@
     <string name="nav_settings">Настройки</string>
 
     <!-- Главная -->
-    <string name="main_restart_google">Перезапустить приложение Google</string>
-    <string name="restart_google_ok">Приложение Google перезапущено</string>
-    <string name="restart_google_fail">Не удалось перезапустить. Проверьте права Root и повторите попытку</string>
+    <string name="main_restart">Перезапустить голосовых помощников</string>
+    <string name="restart_ok">Голосовые помощники перезапущены</string>
+    <string name="restart_fail">Не удалось перезапустить. Проверьте права Root и повторите попытку</string>
     <string name="status_working">Активен</string>
     <string name="status_inactive">Отключён</string>
     <string name="status_version">Версия %1$s</string>

@@ -401,29 +401,36 @@ private fun HomePage(
     val noneText = stringResource(R.string.env_none)
     var restarting by remember { mutableStateOf(false) }
 
-    val okMsg = stringResource(R.string.restart_google_ok)
-    val failMsg = stringResource(R.string.restart_google_fail)
+    val okMsg = stringResource(R.string.restart_ok)
+    val failMsg = stringResource(R.string.restart_fail)
     fun restart() {
         if (restarting) return
         restarting = true
         scope.launch {
-            val ok = withContext(Dispatchers.IO) { restartGoogle() }
+            val ok = withContext(Dispatchers.IO) {
+                restartAssistants(
+                    google = googleVer != null,
+                    xiaoai = xiaoaiVer != null,
+                    wake = xiaoaiWakeVer != null,
+                    mijia = xiaoaiVer != null && repo.getBool(Prefs.MIJIA_DEVICES),
+                )
+            }
             restarting = false
             Toast.makeText(context, if (ok) okMsg else failMsg, Toast.LENGTH_SHORT).show()
         }
     }
 
-    // 右上角：重启 Google 应用（改完开关后用），重启中显示转圈
+    // 右上角：重启 Google 应用和超级小爱（改完开关后用），重启中显示转圈
     PageList(
         stringResource(R.string.app_name),
         bottom = bottom,
         userScrollEnabled = gestureAxis.intValue != AXIS_H,
         actions = {
             if (restarting) Spinner()
-            else IconButton(onClick = { restart() }, enabled = googleVer != null, modifier = Modifier.padding(end = 4.dp)) {
+            else IconButton(onClick = { restart() }, enabled = googleVer != null || xiaoaiVer != null, modifier = Modifier.padding(end = 4.dp)) {
                 Icon(
                     MiuixIcons.Regular.Refresh,
-                    contentDescription = stringResource(R.string.main_restart_google),
+                    contentDescription = stringResource(R.string.main_restart),
                     tint = MiuixTheme.colorScheme.onBackground,
                 )
             }
@@ -520,8 +527,26 @@ private fun appVersionFull(c: Context): Pair<String, Long> = try {
     "?" to 0L
 }
 
-/** 用 root 强行停止 Google 应用，下次调用或后台拉起时重新加载模块。 */
-private fun restartGoogle(): Boolean = runSu("am force-stop $PKG_GOOGLE").first == 0
+/**
+ * 用 root 强行停止各助手，下次调用或后台拉起时重新加载模块。
+ * 小爱语音唤醒被强行停止后不会自己恢复，要主动启动；开了米家设备控制时米家也要重启，
+ * 并把小爱在后台拉起来，好提前连接设备。
+ */
+private fun restartAssistants(google: Boolean, xiaoai: Boolean, wake: Boolean, mijia: Boolean): Boolean {
+    val stop = buildList {
+        if (google) add(PKG_GOOGLE)
+        if (mijia) add(Hook.MIJIA)
+        if (xiaoai) add(PKG_XIAOAI)
+        if (wake) add(PKG_XIAOAI_WAKE)
+    }
+    val cmd = buildList {
+        stop.forEach { add("am force-stop $it") }
+        if (wake) add("am start-foreground-service -n $PKG_XIAOAI_WAKE/.VoiceTriggerService")
+    }.joinToString(" && ")
+    val ok = runSu(cmd).first == 0
+    if (ok && mijia) runSu("timeout 4 content query --uri content://com.miui.voiceassist.xiaoai.manager.provider")
+    return ok
+}
 
 /** 主页顶部状态卡片：浅绿底、大字“工作中”、右下角露出一半的大对号（未启用时是浅红底和叹号）。 */
 @Composable
