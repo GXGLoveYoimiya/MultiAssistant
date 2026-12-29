@@ -699,22 +699,23 @@ private fun FeaturesPage(
                             onCheckedChange = onToggleMicShare,
                         )
                     }
+                    MijiaItems(repo, onFeatureChanged)
                 }
             }
-            item { MijiaSection(repo, onFeatureChanged) }
         }
     }
 }
 
-/** 米家设备控制：开关、导入插件、已导入的插件 */
+/** 米家设备控制：开关、导入插件、已导入的插件。要靠小爱来说，所以放在 HyperOS 分组里 */
 @Composable
-private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
+private fun MijiaItems(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var on by remember { mutableStateOf(repo.getBool(Prefs.MIJIA_DEVICES)) }
     var plugins by remember { mutableStateOf(DevicePlugin.parseAll(repo.getString(Prefs.DEVICE_PLUGINS, ""))) }
     var detail by remember { mutableStateOf<DevicePlugin?>(null) }
     var showDetail by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf("") }
     var showError by remember { mutableStateOf(false) }
 
@@ -737,47 +738,44 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
         }
     }
 
-    SmallTitle(stringResource(R.string.features_section_mijia))
-    Group {
+    PrefSwitch(
+        repo,
+        Prefs.MIJIA_DEVICES,
+        MiuixIcons.Regular.Community,
+        stringResource(R.string.pref_mijia_title),
+        stringResource(R.string.pref_mijia_sub),
+    ) {
+        on = it
+        onFeatureChanged()
+    }
+    if (on) {
         PrefSwitch(
             repo,
-            Prefs.MIJIA_DEVICES,
-            MiuixIcons.Regular.Community,
-            stringResource(R.string.pref_mijia_title),
-            stringResource(R.string.pref_mijia_sub),
-        ) {
-            on = it
-            onFeatureChanged()
-        }
-        if (on) {
-            PrefSwitch(
-                repo,
-                Prefs.MIJIA_KEEP_CONNECTED,
-                MiuixIcons.Regular.Link,
-                stringResource(R.string.pref_mijia_keep_title),
-                stringResource(R.string.pref_mijia_keep_sub),
-            )
-            plugins.forEach { p ->
-                ArrowPreference(
-                    title = p.name,
-                    summary = listOf(p.model, p.version).filter { it.isNotEmpty() }.joinToString(" · "),
-                    startAction = { RowIcon(MiuixIcons.Regular.Layers) },
-                    onClick = { detail = p; showDetail = true },
-                )
-            }
+            Prefs.MIJIA_KEEP_CONNECTED,
+            MiuixIcons.Regular.Link,
+            stringResource(R.string.pref_mijia_keep_title),
+            stringResource(R.string.pref_mijia_keep_sub),
+        )
+        plugins.forEach { p ->
             ArrowPreference(
-                title = stringResource(R.string.plugin_import),
-                summary = stringResource(R.string.plugin_import_sub),
-                startAction = { RowIcon(MiuixIcons.Regular.Tune) },
-                onClick = { runCatching { picker.launch(arrayOf("*/*")) } },
-            )
-            ArrowPreference(
-                title = stringResource(R.string.plugin_docs),
-                summary = stringResource(R.string.plugin_docs_sub),
-                startAction = { RowIcon(MiuixIcons.Regular.Info) },
-                onClick = { openUrl(context, MainActivity.REPO + "/blob/main/docs/PLUGIN.md") },
+                title = p.name,
+                summary = listOf(p.model, p.version).filter { it.isNotEmpty() }.joinToString(" · "),
+                startAction = { RowIcon(MiuixIcons.Regular.Layers) },
+                onClick = { detail = p; confirmDelete = false; showDetail = true },
             )
         }
+        ArrowPreference(
+            title = stringResource(R.string.plugin_import),
+            summary = stringResource(R.string.plugin_import_sub),
+            startAction = { RowIcon(MiuixIcons.Regular.Tune) },
+            onClick = { runCatching { picker.launch(arrayOf("*/*")) } },
+        )
+        ArrowPreference(
+            title = stringResource(R.string.plugin_docs),
+            summary = stringResource(R.string.plugin_docs_sub),
+            startAction = { RowIcon(MiuixIcons.Regular.Info) },
+            onClick = { openUrl(context, MainActivity.REPO + "/blob/main/docs/PLUGIN.md") },
+        )
     }
 
     PluginErrorDialog(showError, error) { showError = false }
@@ -785,12 +783,12 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
     val p = detail
     OverlayDialog(
         show = showDetail && p != null,
-        title = p?.name,
-        summary = p?.author?.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.plugin_author, it) },
+        title = if (confirmDelete) stringResource(R.string.plugin_delete_confirm, p?.name.orEmpty()) else p?.name,
+        summary = p?.author?.takeIf { it.isNotEmpty() && !confirmDelete }?.let { stringResource(R.string.plugin_author, it) },
         onDismissRequest = { showDetail = false },
     ) {
         if (p != null) {
-            if (p.examples.isNotEmpty()) {
+            if (p.examples.isNotEmpty() && !confirmDelete) {
                 Text(
                     stringResource(R.string.plugin_examples),
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
@@ -806,12 +804,22 @@ private fun MijiaSection(repo: SettingsRepo, onFeatureChanged: () -> Unit) {
                 )
                 Spacer(Modifier.height(24.dp))
             }
-            DialogButtons(
-                cancel = stringResource(R.string.plugin_delete),
-                confirm = stringResource(R.string.plugin_close),
-                onCancel = { showDetail = false; save(plugins.filter { it.model != p.model }) },
-                onConfirm = { showDetail = false },
-            )
+            // 删除要再确认一次，避免误点
+            if (confirmDelete) {
+                DialogButtons(
+                    cancel = stringResource(android.R.string.cancel),
+                    confirm = stringResource(R.string.plugin_delete),
+                    onCancel = { confirmDelete = false },
+                    onConfirm = { showDetail = false; save(plugins.filter { it.model != p.model }) },
+                )
+            } else {
+                DialogButtons(
+                    cancel = stringResource(R.string.plugin_delete),
+                    confirm = stringResource(R.string.plugin_close),
+                    onCancel = { confirmDelete = true },
+                    onConfirm = { showDetail = false },
+                )
+            }
         }
     }
 }

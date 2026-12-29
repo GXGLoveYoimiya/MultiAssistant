@@ -25,7 +25,7 @@ Chaque fonction dispose de son propre interrupteur. Toutes sont désactivées pa
 
 ### Autres
 
-- La page Accueil affiche l'état du module, le nombre de fonctions actives, l'assistant vocal par défaut ainsi que les versions de l'application Google, de Super XiaoAi et du Réveil vocal Super XiaoAi. Le bouton en haut à droite redémarre l'app Google.
+- La page Accueil affiche l'état du module, le nombre de fonctions actives, l'assistant vocal par défaut ainsi que les versions de l'application Google, de Super XiaoAi et du Réveil vocal Super XiaoAi. Le bouton en haut à droite redémarre l'app Google et Super XiaoAi.
 - L'interface est disponible en 11 langues. Elle suit la langue du système par défaut, et vous pouvez en choisir une manuellement sur la page Paramètres.
 - Vous pouvez rechercher manuellement les mises à jour sur la page Paramètres.
 

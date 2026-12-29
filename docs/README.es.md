@@ -25,7 +25,7 @@ Cada función tiene su propio interruptor. Todas están desactivadas de forma pr
 
 ### Otros
 
-- La página Inicio muestra el estado del módulo, el número de funciones activas, el asistente de voz predeterminado y las versiones de la app de Google, Super XiaoAi y Activación por voz de Super XiaoAi. El botón de la esquina superior derecha reinicia la app de Google.
+- La página Inicio muestra el estado del módulo, el número de funciones activas, el asistente de voz predeterminado y las versiones de la app de Google, Super XiaoAi y Activación por voz de Super XiaoAi. El botón de la esquina superior derecha reinicia la app de Google y Super XiaoAi.
 - La interfaz está disponible en 11 idiomas. Sigue el idioma del sistema de forma predeterminada y se puede elegir uno manualmente en la página Ajustes.
 - Puedes buscar actualizaciones manualmente en la página Ajustes.
 

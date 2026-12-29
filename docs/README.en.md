@@ -25,7 +25,7 @@ Each feature has its own switch. All are off by default; turn on what you need i
 
 ### Other
 
-- The home page shows the module status, the number of features turned on, the default voice assistant, and the versions of the Google app, Super XiaoAi, and Super XiaoAi voice wake-up. The button in the top-right corner restarts the Google app.
+- The home page shows the module status, the number of features turned on, the default voice assistant, and the versions of the Google app, Super XiaoAi, and Super XiaoAi voice wake-up. The button in the top-right corner restarts the Google app and Super XiaoAi.
 - The interface is available in 11 languages. It follows the system language by default, and you can choose one manually on the Settings page.
 - You can check for updates manually on the Settings page.
 

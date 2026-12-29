@@ -43,7 +43,6 @@
     <string name="pref_xiaoai_mic_share_sub">Auf manchen Xiaomi-Geräten blockiert Hey Google die Sprachaktivierung von Super XiaoAi. Aktivieren für parallele Nutzung. Root und Neustart erforderlich.</string>
     <string name="pref_xiaoai_mic_share_no_root">Auf einigen Xiaomi-Geräten verhindert aktiviertes Hey Google die Sprachaktivierung von Super XiaoAi. Erfordert Root-Rechte.</string>
     <string name="pref_xiaoai_mic_share_no_module">Zugehöriges KernelSU/Magisk-Modul (multiassistant) nicht gefunden. Installiere und aktiviere das Modul, um diese Funktion zu nutzen.</string>
-    <string name="features_section_mijia">Xiaomi Home</string>
     <string name="pref_mijia_title">Weitere Xiaomi Home-Geräte steuern</string>
     <string name="pref_mijia_sub">Super XiaoAi kann einige Xiaomi Home-Geräte nicht steuern. Aktivieren, um sie mit Geräte-Plug-ins per Sprache zu steuern. Nur für Bluetooth-Geräte, das Telefon muss in der Nähe sein. Wähle Xiaomi Home im LSPosed-Bereich aus.</string>
     <string name="pref_mijia_keep_title">Bluetooth verbunden halten</string>
@@ -59,6 +58,7 @@
     <string name="plugin_author">Autor: %1$s</string>
     <string name="plugin_examples">Beispiele für Sprachbefehle</string>
     <string name="plugin_delete">Löschen</string>
+    <string name="plugin_delete_confirm">„%1$s“ löschen?</string>
     <string name="plugin_close">Schließen</string>
 
     <!-- Einstellungen -->

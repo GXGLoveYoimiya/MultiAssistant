@@ -43,7 +43,6 @@
     <string name="pref_xiaoai_mic_share_sub">一部の Xiaomi 端末では Hey Google が有効だと Super XiaoAi の音声起動が使えません。有効にすると両方同時に使えます。Root 権限が必要で、再起動後に有効になります。</string>
     <string name="pref_xiaoai_mic_share_no_root">一部の Xiaomi 端末では Hey Google を有効にすると Super XiaoAi の音声起動が使えなくなります。Root 権限が必要です。</string>
     <string name="pref_xiaoai_mic_share_no_module">専用の KernelSU/Magisk モジュール（multiassistant）が見つかりません。インストールして有効にすると利用できます。</string>
-    <string name="features_section_mijia">Xiaomi Home</string>
     <string name="pref_mijia_title">操作できる Xiaomi Home デバイスを追加</string>
     <string name="pref_mijia_sub">Super XiaoAi では一部の Xiaomi Home デバイスを操作できません。有効にすると、デバイスプラグインを使って音声で操作できます。対応するのは Bluetooth デバイスのみで、スマートフォンが近くにある必要があります。LSPosed のスコープで Xiaomi Home を選択してください。</string>
     <string name="pref_mijia_keep_title">Bluetooth 接続を維持</string>
@@ -59,6 +58,7 @@
     <string name="plugin_author">作者：%1$s</string>
     <string name="plugin_examples">話しかけ方の例</string>
     <string name="plugin_delete">削除</string>
+    <string name="plugin_delete_confirm">「%1$s」を削除しますか？</string>
     <string name="plugin_close">閉じる</string>
 
     <!-- 設定 -->

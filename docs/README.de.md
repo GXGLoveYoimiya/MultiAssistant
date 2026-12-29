@@ -25,7 +25,7 @@ Jede Funktion hat einen eigenen Schalter. Alle sind standardmäßig deaktiviert;
 
 ### Sonstiges
 
-- Die Seite Start zeigt den Modulstatus, die Anzahl der aktiven Funktionen, den Standard-Sprachassistenten sowie die Versionen der Google-App, von Super XiaoAi und von Super XiaoAi Sprachaktivierung. Die Schaltfläche oben rechts startet die Google-App neu.
+- Die Seite Start zeigt den Modulstatus, die Anzahl der aktiven Funktionen, den Standard-Sprachassistenten sowie die Versionen der Google-App, von Super XiaoAi und von Super XiaoAi Sprachaktivierung. Die Schaltfläche oben rechts startet die Google-App und Super XiaoAi neu.
 - Die Oberfläche ist in 11 Sprachen verfügbar. Standardmäßig folgt sie der Systemsprache; auf der Seite Einstellungen lässt sich eine Sprache manuell auswählen.
 - Auf der Seite Einstellungen lässt sich manuell nach Updates suchen.
 

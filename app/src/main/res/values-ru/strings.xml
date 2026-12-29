@@ -43,7 +43,6 @@
     <string name="pref_xiaoai_mic_share_sub">На некоторых Xiaomi включённый Hey Google блокирует голосовую активацию Super XiaoAi. Включите для совместной работы. Нужны Root и перезагрузка.</string>
     <string name="pref_xiaoai_mic_share_no_root">На некоторых смартфонах Xiaomi включение Hey Google отключает голосовую активацию Super XiaoAi. Требуются права Root.</string>
     <string name="pref_xiaoai_mic_share_no_module">Сопутствующий модуль KernelSU/Magisk (multiassistant) не найден. Установите и включите его для использования этой функции.</string>
-    <string name="features_section_mijia">Xiaomi Home</string>
     <string name="pref_mijia_title">Управление другими устройствами Xiaomi Home</string>
     <string name="pref_mijia_sub">Super XiaoAi не может управлять некоторыми устройствами Xiaomi Home. Включите, чтобы управлять ими голосом с помощью плагинов. Поддерживаются только устройства Bluetooth, телефон должен находиться рядом. Выберите Xiaomi Home в области действия LSPosed.</string>
     <string name="pref_mijia_keep_title">Сохранять подключение Bluetooth</string>
@@ -59,6 +58,7 @@
     <string name="plugin_author">Автор: %1$s</string>
     <string name="plugin_examples">Примеры голосовых команд</string>
     <string name="plugin_delete">Удалить</string>
+    <string name="plugin_delete_confirm">Удалить «%1$s»?</string>
     <string name="plugin_close">Закрыть</string>
 
     <!-- Настройки -->

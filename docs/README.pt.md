@@ -25,7 +25,7 @@ Cada recurso tem seu próprio interruptor. Todos vêm desativados por padrão; a
 
 ### Outros
 
-- A página Início mostra o status do módulo, o número de recursos ativos, o assistente de voz padrão e as versões do app do Google, do Super XiaoAi e da Ativação por voz do Super XiaoAi. O botão no canto superior direito reinicia o app do Google.
+- A página Início mostra o status do módulo, o número de recursos ativos, o assistente de voz padrão e as versões do app do Google, do Super XiaoAi e da Ativação por voz do Super XiaoAi. O botão no canto superior direito reinicia o app do Google e o Super XiaoAi.
 - A interface está disponível em 11 idiomas. Ela segue o idioma do sistema por padrão, e você pode escolher um manualmente na página Configurações.
 - É possível verificar atualizações manualmente na página Configurações.
 
