@@ -6,7 +6,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.util.Locale
 
-/** 设置页“检查更新”：查 GitHub 上最新的 Release（只在用户点了才查，不在后台跑）。 */
+/** 查 GitHub 上最新的 Release：设置页的“检查更新”，以及打开小爱或 Google 应用时的自动检查（UpdatePrompt）。 */
 object UpdateCheck {
     private const val API = "https://api.github.com/repos/GXGLoveYoimiya/MultiAssistant/releases/latest"
     private const val RELEASES = MainActivity.REPO + "/releases/latest"

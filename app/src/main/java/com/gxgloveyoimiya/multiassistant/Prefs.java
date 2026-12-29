@@ -4,7 +4,7 @@ import de.robv.android.xposed.XSharedPreferences;
 
 /**
  * 模块设置。界面用 MODE_WORLD_READABLE 写，被挂钩的进程里用 XSharedPreferences 读。
- * 每项功能一个开关，全部默认关闭。
+ * 每项功能一个开关，功能全部默认关闭。
  */
 final class Prefs {
     static final String PKG = "com.gxgloveyoimiya.multiassistant";
@@ -31,6 +31,9 @@ final class Prefs {
     static final String MIJIA_KEEP_CONNECTED = "mijia_keep_connected";
     /** 已导入的设备插件，JSON 数组 */
     static final String DEVICE_PLUGINS = "device_plugins";
+
+    /** 打开小爱或 Google 应用主界面时检查模块更新。唯一默认开启的开关 */
+    static final String AUTO_UPDATE = "auto_update";
 
     private static XSharedPreferences xsp;
     private static long lastCheck;
@@ -65,10 +68,14 @@ final class Prefs {
     }
 
     static boolean on(String key) {
+        return on(key, false);
+    }
+
+    static boolean on(String key, boolean def) {
         try {
-            return get().getBoolean(key, false);
+            return get().getBoolean(key, def);
         } catch (Throwable t) {
-            return false;
+            return def;
         }
     }
 }

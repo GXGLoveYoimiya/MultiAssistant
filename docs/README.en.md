@@ -27,7 +27,7 @@ Each feature has its own switch. All are off by default; turn on what you need i
 
 - The home page shows the module status, the number of features turned on, the default voice assistant, and the versions of the Google app, Super XiaoAi, and Super XiaoAi voice wake-up. The button in the top-right corner restarts the Google app and Super XiaoAi.
 - The interface is available in 11 languages. It follows the system language by default, and you can choose one manually on the Settings page.
-- You can check for updates manually on the Settings page.
+- Updates are checked automatically when you open Super XiaoAi or the Google app, and a dialog appears when a new version is available. You can turn this off or check manually on the Settings page.
 
 ## Requirements
 
@@ -53,7 +53,7 @@ Each feature has its own switch. All are off by default; turn on what you need i
 - The module relies on internal code of the system framework, the Google app, and Super XiaoAi, so some features may stop working after system or app updates.
 - After boot, the Google app sometimes does not start listening for Hey Google on its own. The module restarts its voice process automatically, so wake-up may take a minute or two to become available after boot.
 - "Coexist with Hey Google" changes the audio configuration of the Qualcomm platform and only works on phones with Qualcomm chips. The system partition itself is not modified; uninstalling the companion module restores the original configuration.
-- No data is collected. The module only contacts GitHub when you tap "Check for updates" on the Settings page.
+- No data is collected. The module only contacts GitHub to check for updates; with "Check for updates automatically" turned off, only when you check manually.
 
 ## Building
 

@@ -74,6 +74,8 @@
     <string name="pref_nav_blur">背景模糊</string>
     <string name="pref_nav_blur_summary">模糊懸浮底欄後方內容（需 Android 13 或以上）</string>
     <string name="settings_section_update">更新</string>
+    <string name="settings_auto_update">自動檢查更新</string>
+    <string name="settings_auto_update_sub">開啟超級小愛或 Google 應用程式時檢查，有新版本時顯示對話框</string>
     <string name="settings_check_now">檢查更新</string>
     <string name="settings_version">目前版本 %1$s</string>
     <string name="settings_checking">正在檢查…</string>

@@ -74,6 +74,8 @@
     <string name="pref_nav_blur">Desenfoque de fondo</string>
     <string name="pref_nav_blur_summary">Desenfoca el contenido detrás de la barra flotante (Android 13 o superior)</string>
     <string name="settings_section_update">Actualizaciones</string>
+    <string name="settings_auto_update">Buscar actualizaciones automáticamente</string>
+    <string name="settings_auto_update_sub">Se comprueba al abrir Super XiaoAi o la aplicación de Google y se muestra un aviso si hay una versión nueva</string>
     <string name="settings_check_now">Buscar actualizaciones</string>
     <string name="settings_version">Versión actual %1$s</string>
     <string name="settings_checking">Comprobando…</string>

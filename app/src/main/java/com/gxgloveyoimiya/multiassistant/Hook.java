@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import de.robv.android.xposed.IXposedHookLoadPackage;
+import de.robv.android.xposed.IXposedHookZygoteInit;
 import de.robv.android.xposed.XposedBridge;
 import de.robv.android.xposed.callbacks.XC_LoadPackage;
 
@@ -14,9 +15,10 @@ import de.robv.android.xposed.callbacks.XC_LoadPackage;
  *   Google 应用：熄屏 Hey Google
  *   小爱 / 小爱语音唤醒：系统应用身份（客户端检查）；小爱：按设备插件控制米家设备
  *   米家：在后台通过蓝牙读写设备
+ *   Google 应用 / 小爱：打开主界面时提示模块更新
  * 每个功能在自己的代码里读开关，开关关闭时不改变任何行为。
  */
-public class Hook implements IXposedHookLoadPackage {
+public class Hook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
     static final String TAG = "MultiAssistant: ";
     static final String GSA = "com.google.android.googlequicksearchbox";
     static final String XIAOAI = "com.miui.voiceassist";
@@ -24,6 +26,11 @@ public class Hook implements IXposedHookLoadPackage {
     static final String MIJIA = "com.xiaomi.smarthome";
     static final String XIAOAI_WAKE = "com.miui.voicetrigger";
     static final Set<String> XIAOAI_PKGS = new HashSet<>(Arrays.asList(XIAOAI, XIAOAI_WAKE));
+
+    @Override
+    public void initZygote(StartupParam p) {
+        UpdatePrompt.modulePath = p.modulePath;
+    }
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lp) {
@@ -39,6 +46,7 @@ public class Hook implements IXposedHookLoadPackage {
             }
         } else if (GSA.equals(pkg)) {
             GoogleScreenOffHook.setup(lp);
+            UpdatePrompt.setup();
         } else if (HOME.equals(pkg)) {
             if (Xiaomi.isXiaomi()) CornerGestureHook.setupHome(lp.classLoader);
         } else if (MIJIA.equals(pkg)) {
@@ -46,7 +54,10 @@ public class Hook implements IXposedHookLoadPackage {
             if (MIJIA.equals(lp.processName)) MijiaBleHook.setup(lp.classLoader);
         } else if (XIAOAI_PKGS.contains(pkg)) {
             XiaoAiAppHook.setup(lp.classLoader);
-            if (XIAOAI.equals(pkg)) XiaoAiDeviceHook.setup(lp.classLoader, XIAOAI.equals(lp.processName));
+            if (XIAOAI.equals(pkg)) {
+                XiaoAiDeviceHook.setup(lp.classLoader, XIAOAI.equals(lp.processName));
+                UpdatePrompt.setup();
+            }
         }
     }
 

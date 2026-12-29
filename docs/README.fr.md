@@ -27,7 +27,7 @@ Chaque fonction dispose de son propre interrupteur. Toutes sont désactivées pa
 
 - La page Accueil affiche l'état du module, le nombre de fonctions actives, l'assistant vocal par défaut ainsi que les versions de l'application Google, de Super XiaoAi et du Réveil vocal Super XiaoAi. Le bouton en haut à droite redémarre l'app Google et Super XiaoAi.
 - L'interface est disponible en 11 langues. Elle suit la langue du système par défaut, et vous pouvez en choisir une manuellement sur la page Paramètres.
-- Vous pouvez rechercher manuellement les mises à jour sur la page Paramètres.
+- Les mises à jour sont recherchées automatiquement à l'ouverture de Super XiaoAi ou de l'application Google, et un message s'affiche si une nouvelle version est disponible. Vous pouvez désactiver cette option ou lancer une recherche manuelle sur la page Paramètres.
 
 ## Prérequis
 
@@ -53,7 +53,7 @@ Chaque fonction dispose de son propre interrupteur. Toutes sont désactivées pa
 - Le module repose sur le code interne du framework système, de l'application Google et de Super XiaoAi ; certaines fonctions peuvent donc cesser de fonctionner après une mise à jour du système ou des applications.
 - Après le démarrage, l'application Google ne commence parfois pas à écouter Hey Google d'elle-même. Le module redémarre automatiquement son processus vocal, le réveil peut donc prendre une ou deux minutes après le démarrage.
 - « Coexister avec Hey Google » modifie la configuration audio de la plateforme Qualcomm et ne fonctionne que sur les téléphones équipés de puces Qualcomm. La partition système elle-même n'est pas modifiée ; la désinstallation du module associé rétablit la configuration d'origine.
-- Aucune donnée n'est collectée. Le module ne contacte GitHub que lorsque vous appuyez sur « Rechercher des mises à jour » sur la page Paramètres.
+- Aucune donnée n'est collectée. Le module ne contacte GitHub que pour rechercher des mises à jour ; si « Rechercher automatiquement les mises à jour » est désactivé, uniquement lors d'une recherche manuelle.
 
 ## Compilation
 

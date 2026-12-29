@@ -74,6 +74,8 @@
     <string name="pref_nav_blur">Hintergrundunschärfe</string>
     <string name="pref_nav_blur_summary">Inhalt hinter der schwebenden Leiste weichzeichnen (ab Android 13)</string>
     <string name="settings_section_update">Updates</string>
+    <string name="settings_auto_update">Automatisch nach Updates suchen</string>
+    <string name="settings_auto_update_sub">Sucht beim Öffnen von Super XiaoAi oder der Google App und zeigt einen Hinweis, wenn eine neue Version verfügbar ist</string>
     <string name="settings_check_now">Nach Updates suchen</string>
     <string name="settings_version">Aktuelle Version %1$s</string>
     <string name="settings_checking">Wird geprüft…</string>

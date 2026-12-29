@@ -363,6 +363,7 @@ private fun App(repo: SettingsRepo) {
                     bottom = bottom,
                 )
                 else -> SettingsPage(
+                    repo,
                     labels[2],
                     floating,
                     { floating = it; ui.edit().putBoolean(MainActivity.KEY_FLOATING_NAV, it).apply() },
@@ -913,6 +914,7 @@ private sealed interface UpdateState {
 
 @Composable
 private fun SettingsPage(
+    repo: SettingsRepo,
     title: String,
     floating: Boolean, setFloating: (Boolean) -> Unit,
     blur: Boolean, setBlur: (Boolean) -> Unit,
@@ -991,6 +993,14 @@ private fun SettingsPage(
         item {
             SmallTitle(stringResource(R.string.settings_section_update))
             Group {
+                var auto by remember { mutableStateOf(repo.getBool(Prefs.AUTO_UPDATE, true)) }
+                SwitchPreference(
+                    title = stringResource(R.string.settings_auto_update),
+                    summary = stringResource(R.string.settings_auto_update_sub),
+                    startAction = { RowIcon(MiuixIcons.Regular.Refresh) },
+                    checked = auto,
+                    onCheckedChange = { auto = it; repo.setBool(Prefs.AUTO_UPDATE, it) },
+                )
                 val u = update
                 ArrowPreference(
                     title = if (u is UpdateState.Available) stringResource(R.string.settings_new_version, u.version)

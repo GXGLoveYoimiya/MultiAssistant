@@ -27,7 +27,7 @@ Cada función tiene su propio interruptor. Todas están desactivadas de forma pr
 
 - La página Inicio muestra el estado del módulo, el número de funciones activas, el asistente de voz predeterminado y las versiones de la app de Google, Super XiaoAi y Activación por voz de Super XiaoAi. El botón de la esquina superior derecha reinicia la app de Google y Super XiaoAi.
 - La interfaz está disponible en 11 idiomas. Sigue el idioma del sistema de forma predeterminada y se puede elegir uno manualmente en la página Ajustes.
-- Puedes buscar actualizaciones manualmente en la página Ajustes.
+- Las actualizaciones se buscan automáticamente al abrir Super XiaoAi o la aplicación de Google, y se muestra un aviso si hay una versión nueva. Puedes desactivarlo o buscarlas manualmente en la página Ajustes.
 
 ## Requisitos
 
@@ -53,7 +53,7 @@ Cada función tiene su propio interruptor. Todas están desactivadas de forma pr
 - El módulo depende del código interno del marco del sistema, la app de Google y Super XiaoAi, por lo que algunas funciones pueden dejar de funcionar tras actualizaciones del sistema o de las aplicaciones.
 - Tras arrancar, a veces la app de Google no empieza a escuchar Hey Google por sí sola. El módulo reinicia automáticamente su proceso de voz, por lo que la activación puede tardar uno o dos minutos en estar disponible después del arranque.
 - “Coexistir con Hey Google” modifica la configuración de audio de la plataforma Qualcomm y solo funciona en teléfonos con chips Qualcomm. La partición del sistema no se modifica; al desinstalar el módulo complementario se restaura la configuración original.
-- No se recopila ningún dato. El módulo solo se conecta a GitHub cuando pulsas “Buscar actualizaciones” en la página Ajustes.
+- No se recopila ningún dato. El módulo solo se conecta a GitHub para buscar actualizaciones; si desactivas “Buscar actualizaciones automáticamente”, solo cuando las buscas manualmente.
 
 ## Compilación
 

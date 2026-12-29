@@ -74,6 +74,8 @@
     <string name="pref_nav_blur">背景のぼかし</string>
     <string name="pref_nav_blur_summary">フローティングバーの背後をぼかします（Android 13 以降）</string>
     <string name="settings_section_update">アップデート</string>
+    <string name="settings_auto_update">アップデートを自動で確認</string>
+    <string name="settings_auto_update_sub">Super XiaoAi または Google アプリを開いたときに確認し、新しいバージョンがあればダイアログで通知します</string>
     <string name="settings_check_now">アップデートを確認</string>
     <string name="settings_version">現在のバージョン %1$s</string>
     <string name="settings_checking">確認中…</string>
