@@ -46,6 +46,10 @@
     <string name="pref_xiaoai_mic_share_sub">Sur certains Xiaomi, Hey Google empêche le réveil vocal de Super XiaoAi. Activez pour utiliser les deux ensemble. Accès Root et redémarrage requis.</string>
     <string name="pref_xiaoai_mic_share_no_root">Sur certains téléphones Xiaomi, l\'activation de Hey Google empêche le réveil vocal de Super XiaoAi de fonctionner. Nécessite l\'accès Root.</string>
     <string name="pref_xiaoai_mic_share_no_module">Module KernelSU/Magisk associé (multiassistant) introuvable. Installez et activez ce module pour utiliser cette fonction.</string>
+    <string name="pref_privacy_title">Réduire les données envoyées par Super XiaoAi</string>
+    <string name="pref_privacy_sub">Bloque les statistiques d\'utilisation, les journaux et les requêtes publicitaires, et n\'envoie pas le nombre d\'appels par contact. La reconnaissance vocale et les réponses utilisent toujours les serveurs de Xiaomi. Redémarrez Super XiaoAi pour une prise en compte complète.</string>
+    <string name="pref_no_contacts_title">Ne pas envoyer les contacts</string>
+    <string name="pref_no_contacts_sub">Empêche Super XiaoAi d\'envoyer vos contacts aux serveurs de Xiaomi. Les noms peuvent être moins bien reconnus lorsque vous demandez un appel ou un message.</string>
     <string name="pref_mijia_title">Contrôler plus d\'appareils Xiaomi Home</string>
     <string name="pref_mijia_sub">Super XiaoAi ne peut pas contrôler certains appareils Xiaomi Home. Activez cette option pour les contrôler à la voix grâce à des plug-ins. Seuls les appareils Bluetooth sont pris en charge et le téléphone doit être à proximité. Sélectionnez Xiaomi Home dans la portée LSPosed.</string>
     <string name="pref_mijia_keep_title">Maintenir la connexion Bluetooth</string>

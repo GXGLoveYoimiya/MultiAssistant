@@ -21,6 +21,8 @@ Each feature has its own switch. All are off by default; turn on what you need i
 
 - **Fix Super XiaoAi**: Global ROMs do not support Super XiaoAi, causing install signature conflicts or broken wake-up, screen recognition, and circle select. Enable for normal installation and use. Takes effect after reboot.
 - **Coexist with Hey Google**: On some Xiaomi phones, enabling Hey Google breaks Super XiaoAi voice wake-up. Enable to use both together. Requires Root access and the companion KernelSU/Magisk module. Takes effect after reboot.
+- **Reduce Super XiaoAi data reporting**: Blocks usage statistics, logs, ad requests, and uploads of how often you call each contact. Speech recognition and answers still use Xiaomi servers. Restart Super XiaoAi to apply fully.
+- **Do not upload contacts**: Stops Super XiaoAi from uploading your contacts to Xiaomi servers. It may be less accurate at recognizing names when you ask it to call or message someone.
 - **Control more Xiaomi Home devices**: Super XiaoAi cannot control some Xiaomi Home devices. Enable to control them by voice with device plugins. A plugin is a JSON file without any code; give the [plugin guide](PLUGIN.md) (in Chinese) to an AI to make one for your own device. Bluetooth devices only, and the phone must be nearby.
 
 ### Other

@@ -167,14 +167,14 @@ private data class MicShareState(
 private fun countEnabled(repo: SettingsRepo, isXiaomi: Boolean, micShare: MicShareState): Int {
     val general = GENERAL_KEYS.count { repo.getBool(it) }
     if (!isXiaomi) return general
-    val mijia = if (repo.getBool(Prefs.MIJIA_DEVICES)) 1 else 0
-    if (!repo.getBool(Prefs.XIAOAI_FIX)) return general + mijia
+    val xiaoai = listOf(Prefs.MIJIA_DEVICES, Prefs.XIAOAI_PRIVACY, Prefs.XIAOAI_NO_CONTACTS).count { repo.getBool(it) }
+    if (!repo.getBool(Prefs.XIAOAI_FIX)) return general + xiaoai
     val mic = if (micShare.loaded) {
         if (micShare.enabled) 1 else 0
     } else {
         if (repo.getBool(Prefs.XIAOAI_MIC_SHARE)) 1 else 0
     }
-    return general + mijia + 1 + mic
+    return general + xiaoai + 1 + mic
 }
 
 private fun openUrl(context: Context, url: String) {
@@ -731,6 +731,20 @@ private fun FeaturesPage(
                             onCheckedChange = onToggleMicShare,
                         )
                     }
+                    PrefSwitch(
+                        repo,
+                        Prefs.XIAOAI_PRIVACY,
+                        MiuixIcons.Regular.Hide,
+                        stringResource(R.string.pref_privacy_title),
+                        stringResource(R.string.pref_privacy_sub),
+                    ) { onFeatureChanged() }
+                    PrefSwitch(
+                        repo,
+                        Prefs.XIAOAI_NO_CONTACTS,
+                        MiuixIcons.Regular.Contacts,
+                        stringResource(R.string.pref_no_contacts_title),
+                        stringResource(R.string.pref_no_contacts_sub),
+                    ) { onFeatureChanged() }
                     MijiaItems(repo, onFeatureChanged)
                 }
             }

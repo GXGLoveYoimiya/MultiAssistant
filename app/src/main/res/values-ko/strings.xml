@@ -46,6 +46,10 @@
     <string name="pref_xiaoai_mic_share_sub">일부 Xiaomi 기기에서는 Hey Google을 켜면 Super XiaoAi 음성 호출이 작동하지 않습니다. 켜면 둘 다 동시에 사용할 수 있습니다. Root 권한이 필요하며 재시작 후 적용됩니다.</string>
     <string name="pref_xiaoai_mic_share_no_root">일부 Xiaomi 기기에서는 Hey Google을 켜면 Super XiaoAi 음성 호출이 작동하지 않습니다. Root 권한이 필요합니다.</string>
     <string name="pref_xiaoai_mic_share_no_module">전용 KernelSU/Magisk 모듈(multiassistant)이 감지되지 않았습니다. 모듈을 설치하고 활성화해야 이 기능을 사용할 수 있습니다.</string>
+    <string name="pref_privacy_title">Super XiaoAi 데이터 전송 줄이기</string>
+    <string name="pref_privacy_sub">사용 통계, 로그, 광고 요청을 차단하고 연락처별 통화 횟수를 업로드하지 않습니다. 음성 인식과 답변에는 계속 Xiaomi 서버를 사용합니다. Super XiaoAi를 다시 시작하면 완전히 적용됩니다.</string>
+    <string name="pref_no_contacts_title">연락처 업로드 안 함</string>
+    <string name="pref_no_contacts_sub">Super XiaoAi가 연락처를 Xiaomi 서버에 업로드하지 않도록 합니다. 전화나 메시지를 요청할 때 이름 인식 정확도가 낮아질 수 있습니다.</string>
     <string name="pref_mijia_title">더 많은 Xiaomi Home 기기 제어</string>
     <string name="pref_mijia_sub">Super XiaoAi는 일부 Xiaomi Home 기기를 제어할 수 없습니다. 사용 설정하면 기기 플러그인으로 이러한 기기를 음성으로 제어할 수 있습니다. 블루투스 기기만 지원하며 휴대전화가 가까이 있어야 합니다. LSPosed 범위에서 Xiaomi Home을 선택하세요.</string>
     <string name="pref_mijia_keep_title">블루투스 연결 유지</string>

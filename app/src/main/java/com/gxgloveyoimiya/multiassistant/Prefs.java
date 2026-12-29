@@ -25,6 +25,11 @@ final class Prefs {
      */
     static final String XIAOAI_MIC_SHARE = "xiaoai_mic_share";
 
+    /** 拦掉小爱与功能无关的统计、日志、广告上报，以及通话频率上传。小爱进程，重启小爱后完全生效 */
+    static final String XIAOAI_PRIVACY = "xiaoai_privacy";
+    /** 不把联系人上传到小米服务器（可能影响按名字打电话）。小爱进程 */
+    static final String XIAOAI_NO_CONTACTS = "xiaoai_no_contacts";
+
     /** 用小爱控制只能由米家蓝牙控制的设备，具体设备由插件文件描述。米家+小爱进程 */
     static final String MIJIA_DEVICES = "mijia_devices";
     /** 控制过的米家设备一直保持蓝牙连接 */

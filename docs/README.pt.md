@@ -21,6 +21,8 @@ Cada recurso tem seu próprio interruptor. Todos vêm desativados por padrão; a
 
 - **Corrigir Super XiaoAi**: ROMs globais causam conflito de assinatura ao instalar o Super XiaoAi ou falhas na ativação, reconhecimento de tela e seleção circular. Ative para uso normal. Requer reiniciar o telefone.
 - **Coexistir com Hey Google**: Em alguns Xiaomi, ativar o Hey Google desativa a voz do Super XiaoAi. Ative para usar ambos juntos. Requer Root, o módulo complementar KernelSU/Magisk e reiniciar o telefone.
+- **Reduzir o envio de dados do Super XiaoAi**: Bloqueia estatísticas de uso, registros e solicitações de anúncios, e não envia quantas vezes você liga para cada contato. O reconhecimento de voz e as respostas continuam usando os servidores da Xiaomi. Reinicie o Super XiaoAi para aplicar por completo.
+- **Não enviar os contatos**: Impede que o Super XiaoAi envie seus contatos aos servidores da Xiaomi. Os nomes podem ser reconhecidos com menos precisão ao pedir ligações ou mensagens.
 - **Controlar mais dispositivos do Xiaomi Home**: O Super XiaoAi não consegue controlar alguns dispositivos do Xiaomi Home. Ative para controlá-los por voz com plug-ins. Um plug-in é um arquivo JSON sem código; entregue o [guia de plug-ins](PLUGIN.md) (em chinês) a uma IA para criar um para o seu dispositivo. Compatível apenas com dispositivos Bluetooth, com o telefone por perto.
 
 ### Outros
