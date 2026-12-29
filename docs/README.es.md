@@ -45,7 +45,7 @@ Cada función tiene su propio interruptor. Todas están desactivadas de forma pr
    - Launcher del sistema (`com.miui.home`), necesario en HyperOS para abrir Google deslizando desde una esquina inferior
    - Super XiaoAi (`com.miui.voiceassist`) y Activación por voz de Super XiaoAi (`com.miui.voicetrigger`), necesarias para “Reparar Super XiaoAi”
    - Xiaomi Home (`com.xiaomi.smarthome`), necesaria para “Controlar más dispositivos de Xiaomi Home”
-3. Para “Coexistir con Hey Google”, descarga también el módulo complementario (`MultiAssistant_module_v1.1.zip`) desde Releases e instálalo en KernelSU o Magisk.
+3. Para “Coexistir con Hey Google”, descarga también el módulo complementario (`MultiAssistant_module_v1.2.zip`) desde Releases e instálalo en KernelSU o Magisk.
 4. Abre Multi Assistant, activa las funciones que necesites y reinicia el teléfono o la app de Google según indique cada interruptor.
 
 ## Limitaciones

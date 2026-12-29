@@ -380,6 +380,7 @@ final class DevicePlugin {
             Object v = p.get("value");
             if (v instanceof String && ((String) v).startsWith("{")) {
                 String key = ((String) v).replaceAll("[{}]", "");
+                if (words != null && !c.numbers.containsKey(key)) throw new JSONException("numbers must define {" + key + "}");
                 for (List<String> names : c.vars) {
                     if (!names.contains(key)) throw new JSONException("every phrase in say must contain {" + key + "}");
                 }

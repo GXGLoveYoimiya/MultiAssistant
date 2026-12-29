@@ -45,7 +45,7 @@ Android では、デフォルトの音声アシスタントは一度に 1 つし
    - システムランチャー（`com.miui.home`）：HyperOS で画面下の隅からスワイプして Google を開くのに必要
    - Super XiaoAi（`com.miui.voiceassist`）と Super XiaoAi 音声起動（`com.miui.voicetrigger`）：「Super XiaoAi を修復」に必要
    - Xiaomi Home（`com.xiaomi.smarthome`）：「操作できる Xiaomi Home デバイスを追加」に必要
-3. 「Hey Google と共存」を使う場合は、Releases から付属モジュール（`MultiAssistant_module_v1.1.zip`）もダウンロードし、KernelSU または Magisk でインストールします。
+3. 「Hey Google と共存」を使う場合は、Releases から付属モジュール（`MultiAssistant_module_v1.2.zip`）もダウンロードし、KernelSU または Magisk でインストールします。
 4. Multi Assistant を開いて必要な機能をオンにし、各スイッチの説明に従って端末または Google アプリを再起動します。
 
 ## 制限事項

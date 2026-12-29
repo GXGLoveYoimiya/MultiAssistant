@@ -26,6 +26,9 @@ import java.lang.reflect.Modifier;
 import java.lang.reflect.Proxy;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 
@@ -67,8 +70,9 @@ final class MijiaBleHook {
     private static volatile boolean started;        // 米家已经开始处理连接请求
     private static Context appContext;
     private static volatile boolean skipRead;       // 登录已成功，跳过固件版本读取
-    private static volatile String authedMac;       // 已登录的设备
-    private static Handler handler;
+    private static final Set<String> AUTHED = ConcurrentHashMap.newKeySet();       // 已登录的设备
+    private static final Handler HANDLER = new Handler(Looper.getMainLooper());
+    private static final Map<String, Runnable> DISCONNECT = new ConcurrentHashMap<>();     // 每台设备各自计时
 
     private MijiaBleHook() {
     }
@@ -229,11 +233,12 @@ final class MijiaBleHook {
             }
             if (mac == null) return result(false, -5, "米家里没有这台设备", null);
         }
-        if (handler != null) handler.removeCallbacksAndMessages(null);      // 执行期间不要断开
+        Runnable pending = DISCONNECT.remove(mac);
+        if (pending != null) HANDLER.removeCallbacks(pending);      // 执行期间不要断开
         try {
             return send(ctx, mac, opcode, json);
         } finally {
-            scheduleDisconnect(mac);
+            scheduleDisconnect(mac, model);
         }
     }
 
@@ -254,15 +259,15 @@ final class MijiaBleHook {
         Object cb = proxy("com.xiaomi.router.miio.miioplugin.IPluginCallback2", rw);
         XposedHelpers.callMethod(service(ctx), "bleSpecOperation", mac, opcode, json, "", cb);
         boolean replied = rw.await(10);
-        if (!replied || rw.code != 0) authedMac = null;     // 下次重新登录
+        if (!replied || rw.code != 0) AUTHED.remove(mac);     // 下次重新登录
         if (!replied) return result(false, -7, "设备没有回应", null);
         Hook.log("米家设备控制：连接 " + (t1 - t0) + "ms，指令 " + (SystemClock.uptimeMillis() - t1) + "ms，结果 " + rw.code);
         return result(rw.code == 0, rw.code, rw.msg, rw.data);
     }
 
     private static int connect(Context ctx, String mac) throws Exception {
-        if (mac.equals(authedMac) && gattConnected(ctx, mac)) return 0;
-        authedMac = null;
+        if (AUTHED.contains(mac) && gattConnected(ctx, mac)) return 0;
+        AUTHED.remove(mac);
         Reply r = new Reply();
         connecting = true;
         try {
@@ -279,7 +284,7 @@ final class MijiaBleHook {
             connecting = false;
             skipRead = false;
         }
-        if (r.code == 0) authedMac = mac;
+        if (r.code == 0) AUTHED.add(mac);
         return r.code;
     }
 
@@ -293,26 +298,34 @@ final class MijiaBleHook {
         }
     }
 
-    private static synchronized void scheduleDisconnect(String mac) {
-        if (handler == null) handler = new Handler(Looper.getMainLooper());
-        handler.removeCallbacksAndMessages(null);
-        handler.postDelayed(() -> {
+    private static void scheduleDisconnect(String mac, String model) {
+        Runnable task = () -> {
             // 开了“保持蓝牙连接”就不断开；用户正开着米家时也不断开，免得打断设备页面
             ActivityManager.RunningAppProcessInfo me = new ActivityManager.RunningAppProcessInfo();
             ActivityManager.getMyMemoryState(me);
-            if (Prefs.on(Prefs.MIJIA_KEEP_CONNECTED)
+            if (keep(model)
                     || me.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
-                scheduleDisconnect(mac);
+                scheduleDisconnect(mac, model);
                 return;
             }
-            authedMac = null;
+            DISCONNECT.remove(mac);
+            AUTHED.remove(mac);
             try {
                 Object bm = XposedHelpers.callStaticMethod(XposedHelpers.findClass("com.xiaomi.smarthome.bluetooth.XmBluetoothManager", loader), "getInstance");
                 XposedHelpers.callMethod(bm, "disconnect", mac);
             } catch (Throwable t) {
                 Hook.log("米家设备断开失败 " + t);
             }
-        }, KEEP_MS);
+        };
+        Runnable old = DISCONNECT.put(mac, task);
+        if (old != null) HANDLER.removeCallbacks(old);
+        HANDLER.postDelayed(task, KEEP_MS);
+    }
+
+    /** 功能关掉或插件删除后就不再保持连接 */
+    private static boolean keep(String model) {
+        return model != null && Prefs.on(Prefs.MIJIA_DEVICES) && Prefs.on(Prefs.MIJIA_KEEP_CONNECTED)
+                && Prefs.string(Prefs.DEVICE_PLUGINS).contains("\"" + model + "\"");
     }
 
     /** 米家刚启动时设备列表要过一会儿才有 */
