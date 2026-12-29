@@ -13,7 +13,10 @@
 
     <!-- Home -->
     <string name="main_restart">Restart voice assistants</string>
-    <string name="restart_ok">Voice assistants restarted</string>
+    <string name="restart_google_ok">Google restarted</string>
+    <string name="restart_xiaoai_ok">Super XiaoAi restarted</string>
+    <string name="restart_all">Restart both</string>
+    <string name="restart_all_ok">Both restarted</string>
     <string name="restart_fail">Failed to restart. Check Root access and try again</string>
     <string name="status_working">Active</string>
     <string name="status_inactive">Not enabled</string>

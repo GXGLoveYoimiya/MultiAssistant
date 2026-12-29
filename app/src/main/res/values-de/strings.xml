@@ -12,7 +12,10 @@
 
     <!-- Start -->
     <string name="main_restart">Sprachassistenten neu starten</string>
-    <string name="restart_ok">Sprachassistenten neu gestartet</string>
+    <string name="restart_google_ok">Google neu gestartet</string>
+    <string name="restart_xiaoai_ok">Super XiaoAi neu gestartet</string>
+    <string name="restart_all">Beide neu starten</string>
+    <string name="restart_all_ok">Beide neu gestartet</string>
     <string name="restart_fail">Neustart fehlgeschlagen. Prüfe die Root-Rechte und versuche es erneut</string>
     <string name="status_working">Aktiv</string>
     <string name="status_inactive">Inaktiv</string>

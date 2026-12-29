@@ -12,7 +12,10 @@
 
     <!-- Главная -->
     <string name="main_restart">Перезапустить голосовых помощников</string>
-    <string name="restart_ok">Голосовые помощники перезапущены</string>
+    <string name="restart_google_ok">Google перезапущен</string>
+    <string name="restart_xiaoai_ok">Super XiaoAi перезапущен</string>
+    <string name="restart_all">Перезапустить оба</string>
+    <string name="restart_all_ok">Оба перезапущены</string>
     <string name="restart_fail">Не удалось перезапустить. Проверьте права Root и повторите попытку</string>
     <string name="status_working">Активен</string>
     <string name="status_inactive">Отключён</string>

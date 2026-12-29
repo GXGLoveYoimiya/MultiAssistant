@@ -12,7 +12,10 @@
 
     <!-- ホーム -->
     <string name="main_restart">音声アシスタントを再起動</string>
-    <string name="restart_ok">音声アシスタントを再起動しました</string>
+    <string name="restart_google_ok">Google を再起動しました</string>
+    <string name="restart_xiaoai_ok">Super XiaoAi を再起動しました</string>
+    <string name="restart_all">両方を再起動</string>
+    <string name="restart_all_ok">両方を再起動しました</string>
     <string name="restart_fail">再起動に失敗しました。Root 権限を確認してやり直してください</string>
     <string name="status_working">動作中</string>
     <string name="status_inactive">無効</string>

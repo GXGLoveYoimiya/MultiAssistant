@@ -12,7 +12,10 @@
 
     <!-- Inicio -->
     <string name="main_restart">Reiniciar los asistentes de voz</string>
-    <string name="restart_ok">Asistentes de voz reiniciados</string>
+    <string name="restart_google_ok">Google se ha reiniciado</string>
+    <string name="restart_xiaoai_ok">Super XiaoAi se ha reiniciado</string>
+    <string name="restart_all">Reiniciar ambos</string>
+    <string name="restart_all_ok">Se han reiniciado ambos</string>
     <string name="restart_fail">Error al reiniciar. Comprueba los permisos Root e inténtalo de nuevo</string>
     <string name="status_working">Activo</string>
     <string name="status_inactive">Inactivo</string>

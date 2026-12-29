@@ -12,7 +12,10 @@
 
     <!-- Accueil -->
     <string name="main_restart">Redémarrer les assistants vocaux</string>
-    <string name="restart_ok">Assistants vocaux redémarrés</string>
+    <string name="restart_google_ok">Google a redémarré</string>
+    <string name="restart_xiaoai_ok">Super XiaoAi a redémarré</string>
+    <string name="restart_all">Redémarrer les deux</string>
+    <string name="restart_all_ok">Les deux ont redémarré</string>
     <string name="restart_fail">Échec du redémarrage. Vérifiez l\'accès Root et réessayez</string>
     <string name="status_working">Actif</string>
     <string name="status_inactive">Inactif</string>

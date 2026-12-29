@@ -12,7 +12,10 @@
 
     <!-- 主頁 -->
     <string name="main_restart">重啟語音助理</string>
-    <string name="restart_ok">已重啟語音助理</string>
+    <string name="restart_google_ok">已重啟 Google</string>
+    <string name="restart_xiaoai_ok">已重啟超級小愛</string>
+    <string name="restart_all">全部重啟</string>
+    <string name="restart_all_ok">已全部重啟</string>
     <string name="restart_fail">重啟失敗，請檢查 Root 權限後重試</string>
     <string name="status_working">運作中</string>
     <string name="status_inactive">未啟用</string>

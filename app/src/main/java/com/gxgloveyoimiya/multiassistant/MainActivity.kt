@@ -75,10 +75,15 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import java.io.ByteArrayOutputStream
+import java.io.IOException
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
@@ -89,6 +94,7 @@ import top.yukonga.miuix.kmp.basic.NavigationBarItem
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextButton
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.blur.rememberLayerBackdrop
 import top.yukonga.miuix.kmp.glass.GlassNavigationBar
@@ -114,11 +120,6 @@ import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.OverlayDropdownPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import org.json.JSONArray
-import org.json.JSONObject
-import java.io.ByteArrayOutputStream
-import java.io.IOException
-import kotlin.math.abs
 
 /** 主界面：MIUIX 风格，底栏分 主页 / 功能 / 设置 三页。 */
 class MainActivity : LocalizedActivity() {
@@ -401,33 +402,31 @@ private fun HomePage(
     val noneText = stringResource(R.string.env_none)
     var restarting by remember { mutableStateOf(false) }
 
-    val okMsg = stringResource(R.string.restart_ok)
+    var showRestart by remember { mutableStateOf(false) }
+    val googleOkMsg = stringResource(R.string.restart_google_ok)
+    val xiaoaiOkMsg = stringResource(R.string.restart_xiaoai_ok)
+    val allOkMsg = stringResource(R.string.restart_all_ok)
     val failMsg = stringResource(R.string.restart_fail)
-    fun restart() {
+    fun xiaoai() = restartXiaoAi(wake = xiaoaiWakeVer != null, mijia = repo.getBool(Prefs.MIJIA_DEVICES))
+    fun restart(okMsg: String, action: () -> Boolean) {
+        showRestart = false
         if (restarting) return
         restarting = true
         scope.launch {
-            val ok = withContext(Dispatchers.IO) {
-                restartAssistants(
-                    google = googleVer != null,
-                    xiaoai = xiaoaiVer != null,
-                    wake = xiaoaiWakeVer != null,
-                    mijia = xiaoaiVer != null && repo.getBool(Prefs.MIJIA_DEVICES),
-                )
-            }
+            val ok = withContext(Dispatchers.IO) { action() }
             restarting = false
             Toast.makeText(context, if (ok) okMsg else failMsg, Toast.LENGTH_SHORT).show()
         }
     }
 
-    // 右上角：重启 Google 应用和超级小爱（改完开关后用），重启中显示转圈
+    // 右上角：选择重启 Google 或超级小爱（改完开关后用），重启中显示转圈
     PageList(
         stringResource(R.string.app_name),
         bottom = bottom,
         userScrollEnabled = gestureAxis.intValue != AXIS_H,
         actions = {
             if (restarting) Spinner()
-            else IconButton(onClick = { restart() }, enabled = googleVer != null || xiaoaiVer != null, modifier = Modifier.padding(end = 4.dp)) {
+            else IconButton(onClick = { showRestart = true }, enabled = googleVer != null || xiaoaiVer != null, modifier = Modifier.padding(end = 4.dp)) {
                 Icon(
                     MiuixIcons.Regular.Refresh,
                     contentDescription = stringResource(R.string.main_restart),
@@ -436,7 +435,39 @@ private fun HomePage(
             }
         },
     ) {
-        item { StatusCard(repo.shared, verName) }
+        item {
+            StatusCard(repo.shared, verName)
+            OverlayDialog(
+                show = showRestart,
+                title = stringResource(R.string.main_restart),
+                onDismissRequest = { showRestart = false },
+            ) {
+                Column {
+                    if (googleVer != null) {
+                        DialogOption("Google", { restart(googleOkMsg, ::restartGoogle) }) { AppIcon(PKG_GOOGLE) }
+                    }
+                    if (xiaoaiVer != null) {
+                        DialogOption(stringResource(R.string.info_xiaoai), { restart(xiaoaiOkMsg) { xiaoai() } }) { AppIcon(PKG_XIAOAI) }
+                    }
+                    if (googleVer != null && xiaoaiVer != null) {
+                        DialogOption(stringResource(R.string.restart_all), { restart(allOkMsg) { restartGoogle() && xiaoai() } }) {
+                            Icon(
+                                MiuixIcons.Regular.Refresh,
+                                contentDescription = null,
+                                modifier = Modifier.size(28.dp),
+                                tint = MiuixTheme.colorScheme.onBackground,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    TextButton(
+                        text = stringResource(android.R.string.cancel),
+                        onClick = { showRestart = false },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+        }
 
         // 两张小卡片：已开启的功能数（点了去功能页）、默认助手（点了去系统默认助手设置）
         item {
@@ -527,21 +558,21 @@ private fun appVersionFull(c: Context): Pair<String, Long> = try {
     "?" to 0L
 }
 
+/** 用 root 强行停止 Google 应用，下次调用或后台拉起时重新加载模块。 */
+private fun restartGoogle(): Boolean = runSu("am force-stop $PKG_GOOGLE").first == 0
+
 /**
- * 用 root 强行停止各助手，下次调用或后台拉起时重新加载模块。
- * 小爱语音唤醒被强行停止后不会自己恢复，要主动启动；开了米家设备控制时米家也要重启，
+ * 重启超级小爱。语音唤醒被强行停止后不会自己恢复，要主动启动；开了米家设备控制时米家也要重启，
  * 并把小爱在后台拉起来，好提前连接设备。
  */
-private fun restartAssistants(google: Boolean, xiaoai: Boolean, wake: Boolean, mijia: Boolean): Boolean {
-    val stop = buildList {
-        if (google) add(PKG_GOOGLE)
-        if (mijia) add(Hook.MIJIA)
-        if (xiaoai) add(PKG_XIAOAI)
-        if (wake) add(PKG_XIAOAI_WAKE)
-    }
+private fun restartXiaoAi(wake: Boolean, mijia: Boolean): Boolean {
     val cmd = buildList {
-        stop.forEach { add("am force-stop $it") }
-        if (wake) add("am start-foreground-service -n $PKG_XIAOAI_WAKE/.VoiceTriggerService")
+        if (mijia) add("am force-stop ${Hook.MIJIA}")
+        add("am force-stop $PKG_XIAOAI")
+        if (wake) {
+            add("am force-stop $PKG_XIAOAI_WAKE")
+            add("am start-foreground-service -n $PKG_XIAOAI_WAKE/.VoiceTriggerService")
+        }
     }.joinToString(" && ")
     val ok = runSu(cmd).first == 0
     if (ok && mijia) runSu("timeout 4 content query --uri content://com.miui.voiceassist.xiaoai.manager.provider")
