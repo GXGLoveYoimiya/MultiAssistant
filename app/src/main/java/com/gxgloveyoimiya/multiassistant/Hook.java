@@ -26,11 +26,13 @@ public class Hook implements IXposedHookLoadPackage, IXposedHookZygoteInit {
     static final String HOME = "com.miui.home";
     static final String MIJIA = "com.xiaomi.smarthome";
     static final String XIAOAI_WAKE = "com.miui.voicetrigger";
+    /** 模块安装包的位置 */
+    static String modulePath;
     static final Set<String> XIAOAI_PKGS = new HashSet<>(Arrays.asList(XIAOAI, XIAOAI_WAKE));
 
     @Override
     public void initZygote(StartupParam p) {
-        UpdatePrompt.modulePath = p.modulePath;
+        modulePath = p.modulePath;      // 这时主线程还没准备好，不能碰其他类
     }
 
     @Override

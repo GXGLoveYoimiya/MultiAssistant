@@ -102,11 +102,14 @@ final class XiaoAiPrivacyHook {
         if (c != null) XposedBridge.hookAllMethods(c, "onStartCommand", skip("播放进度", Service.START_NOT_STICKY));
     }
 
-    private static void contacts(ClassLoader cl) {
+    private static void contacts(ClassLoader cl) throws NoSuchMethodException {
         Class<?> c = XposedHelpers.findClassIfExists(CONTACTS, cl);
         if (c == null) return;
         int n = 0;
-        for (Class<?> inner : c.getDeclaredClasses()) {
+        // 上传方法在它的一个内部类里，从属关系在打包时被抹掉了，只能按名字逐个找
+        for (char ch = 'a'; ch <= 'z'; ch++) {
+            Class<?> inner = XposedHelpers.findClassIfExists(CONTACTS + "$" + ch, cl);
+            if (inner == null) continue;
             for (Method m : inner.getDeclaredMethods()) {
                 if (!"onUploader".equals(m.getName())) continue;
                 XposedBridge.hookMethod(m, new XC_MethodHook() {
@@ -121,7 +124,7 @@ final class XiaoAiPrivacyHook {
                 n++;
             }
         }
-        if (n == 0) Hook.log("减少上报：没有找到联系人上传的代码，这一项不生效");
+        if (n == 0) throw new NoSuchMethodException("onUploader");
     }
 
     /** 联系人和通话频率共用一个上传方法，按类型区分 */

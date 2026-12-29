@@ -37,8 +37,6 @@ final class UpdatePrompt {
     private static final long INTERVAL_MS = 12 * 3600_000L;
     private static final long SHOW_DELAY_MS = 1000;
 
-    static String modulePath;
-
     // 以下除 running、checkedAt 外都只在主线程用
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static WeakReference<Activity> page = new WeakReference<>(null);
@@ -111,7 +109,7 @@ final class UpdatePrompt {
 
     private static void check(Context app) {
         // 模块刚更新过、本进程还在用旧版时，安装包已经不在原来的位置，不用再提示
-        if (!new File(modulePath).exists()) return;
+        if (!new File(Hook.modulePath).exists()) return;
         String current = module(app).versionName;
         UpdateCheck.Release r = UpdateCheck.INSTANCE.fetchLatest();
         checkedAt = SystemClock.elapsedRealtime();
@@ -123,7 +121,7 @@ final class UpdatePrompt {
     }
 
     private static PackageInfo module(Context c) {
-        PackageInfo pi = c.getPackageManager().getPackageArchiveInfo(modulePath, 0);
+        PackageInfo pi = c.getPackageManager().getPackageArchiveInfo(Hook.modulePath, 0);
         if (pi == null) throw new IllegalStateException("读不到模块安装包");
         return pi;
     }
@@ -132,7 +130,7 @@ final class UpdatePrompt {
     @SuppressWarnings("deprecation")
     private static Resources resources(Context c, PackageInfo pi) throws Exception {
         ApplicationInfo ai = pi.applicationInfo;
-        ai.sourceDir = ai.publicSourceDir = modulePath;
+        ai.sourceDir = ai.publicSourceDir = Hook.modulePath;
         Resources r = c.getPackageManager().getResourcesForApplication(ai);
         r.updateConfiguration(c.getResources().getConfiguration(), c.getResources().getDisplayMetrics());
         return r;
