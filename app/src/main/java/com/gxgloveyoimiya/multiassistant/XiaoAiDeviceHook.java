@@ -29,7 +29,7 @@ import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedHelpers;
 
 /**
- * 小爱进程，开关 Prefs.MIJIA_DEVICES。
+ * 小爱进程，开关 Prefs.MIJIA_DEVICES（设备控制）、XIAOAI_OPEN_APPS（按名字打开应用）、XIAOAI_FIX（去掉多余的浏览器检查）。
  * 小爱服务器发来的每条指令都是一段 JSON，由 APIUtils.readInstruction(String) 解析。这里先看语音识别结果，
  * 与设备插件里的说法匹配时，让米家在后台控制设备（见 MijiaBleHook），并把同一轮对话里服务器的“暂不支持”换成插件的回答。
  * 服务器的语音是直接发来的音频，改文字没用，所以跳过它，改让小爱念插件的回答；执行失败时再念一次原因。
@@ -52,7 +52,8 @@ final class XiaoAiDeviceHook {
     private static final class Turn {
         String text = "";
         boolean decided, spoken, aboutDevice;
-        DevicePlugin.Match match;
+        /** 由模块接手时要说的话；null 表示交给服务器 */
+        String reply;
     }
 
     /** 说完一句后，这段时间内可以省掉设备名接着说 */
@@ -83,7 +84,7 @@ final class XiaoAiDeviceHook {
             XposedHelpers.findAndHookMethod(api, "readInstruction", String.class, new XC_MethodHook() {
                 @Override
                 protected void beforeHookedMethod(MethodHookParam p) {
-                    if (p.args[0] == null || !Prefs.on(Prefs.MIJIA_DEVICES)) return;
+                    if (p.args[0] == null) return;
                     try {
                         String changed = onInstruction((String) p.args[0]);
                         if (changed != null) p.args[0] = changed;
@@ -109,7 +110,7 @@ final class XiaoAiDeviceHook {
         String name = header.optString("namespace") + "." + header.optString("name"), id = header.optString("dialog_id");
 
         if ("SpeechRecognizer.RecognizeResult".equals(name)) {
-            if (payload == null) return null;
+            if (payload == null || !(Prefs.on(Prefs.MIJIA_DEVICES) || Prefs.on(Prefs.XIAOAI_OPEN_APPS))) return null;
             Turn turn = TURNS.get(id);
             if (turn == null) {
                 TURNS.put(id, turn = new Turn());
@@ -122,19 +123,21 @@ final class XiaoAiDeviceHook {
             return null;
         }
         Turn turn = TURNS.get(id);
-        if (turn == null) return null;
+        boolean fixed = "Launcher.LaunchApp".equals(name) && Prefs.on(Prefs.XIAOAI_FIX)
+                && XiaoAiLaunch.fixBrowser(app(), header, payload);
+        if (turn == null) return fixed ? o.toString() : null;
         // 识别结果不一定带 is_final，服务器开始回答就说明识别已经结束
         if (name.startsWith("Nlp.") || name.startsWith("Template.") || name.startsWith("SpeechSynthesizer.")) decide(turn);
-        if (turn.match == null) {
+        if (turn.reply == null) {
             // 说的是插件里的设备，但没有听懂：保留服务器的回答，不让它误开应用（比如浏览器）
-            if (!turn.aboutDevice || !"Launcher.LaunchApp".equals(name)) return null;
+            if (!turn.aboutDevice || !"Launcher.LaunchApp".equals(name)) return fixed ? o.toString() : null;
             header.put("name", "Ignored");
             return o.toString();
         }
         switch (name) {
             case "Template.Toast":
                 if (payload == null) return null;
-                payload.put("text", turn.match.reply);
+                payload.put("text", turn.reply);
                 return o.toString();
             case "SpeechSynthesizer.Speak":
                 if (payload == null) return null;
@@ -161,13 +164,18 @@ final class XiaoAiDeviceHook {
     private static void speakReply(Turn turn) {
         if (turn.spoken) return;
         turn.spoken = true;
-        speak(turn.match.reply);
+        speak(turn.reply);
     }
 
     private static void decide(Turn turn) {
         if (turn.decided) return;
         turn.decided = true;
         if (turn.text.isEmpty()) return;        // 连续对话时没说话的一轮
+        if (Prefs.on(Prefs.XIAOAI_OPEN_APPS) && (turn.reply = XiaoAiLaunch.openByName(app(), turn.text)) != null) {
+            last = null;
+            return;
+        }
+        if (!Prefs.on(Prefs.MIJIA_DEVICES)) return;
         List<DevicePlugin> all = plugins();
         DevicePlugin.Match m = DevicePlugin.match(all, turn.text);
         long now = SystemClock.elapsedRealtime();
@@ -180,7 +188,7 @@ final class XiaoAiDeviceHook {
         last = m;       // 中间说了别的就不再接着算
         lastTime = now;
         if (m == null) return;
-        turn.match = m;
+        turn.reply = m.reply;
         Hook.log("小爱设备控制：匹配到插件 " + m.plugin.model);
         DevicePlugin.Match task = m;
         WORKER.execute(() -> run(task));

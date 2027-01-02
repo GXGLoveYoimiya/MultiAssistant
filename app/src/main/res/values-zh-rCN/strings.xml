@@ -48,6 +48,8 @@
     <string name="pref_xiaoai_mic_share_no_module">未检测到配套的 KernelSU/Magisk 模块（multiassistant），安装并启用该模块后才能开启此功能。</string>
     <string name="pref_privacy_title">减少小爱上报数据</string>
     <string name="pref_privacy_sub">拦截使用统计、日志和广告请求，不上传与各联系人的通话次数。语音识别和回答仍会使用小米的服务器。重启超级小爱后完全生效。</string>
+    <string name="pref_open_apps_title">按名称打开应用</string>
+    <string name="pref_open_apps_sub">对超级小爱说“打开软件”加应用名称，即可打开手机中的同名应用，包括应用商店中没有的应用。</string>
     <string name="pref_no_contacts_title">不上传联系人</string>
     <string name="pref_no_contacts_sub">不让超级小爱把联系人上传到小米的服务器。让小爱打电话或发消息时，识别姓名可能不如之前准确。</string>
     <string name="pref_mijia_title">控制更多米家设备</string>

@@ -48,6 +48,8 @@
     <string name="pref_xiaoai_mic_share_no_module">전용 KernelSU/Magisk 모듈(multiassistant)이 감지되지 않았습니다. 모듈을 설치하고 활성화해야 이 기능을 사용할 수 있습니다.</string>
     <string name="pref_privacy_title">Super XiaoAi 데이터 전송 줄이기</string>
     <string name="pref_privacy_sub">사용 통계, 로그, 광고 요청을 차단하고 연락처별 통화 횟수를 업로드하지 않습니다. 음성 인식과 답변에는 계속 Xiaomi 서버를 사용합니다. Super XiaoAi를 다시 시작하면 완전히 적용됩니다.</string>
+    <string name="pref_open_apps_title">이름으로 앱 열기</string>
+    <string name="pref_open_apps_sub">Super XiaoAi에게 \"打开软件\"과 앱 이름을 말하면 휴대전화에 있는 같은 이름의 앱을 엽니다. 앱 스토어에 없는 앱도 열 수 있습니다.</string>
     <string name="pref_no_contacts_title">연락처 업로드 안 함</string>
     <string name="pref_no_contacts_sub">Super XiaoAi가 연락처를 Xiaomi 서버에 업로드하지 않도록 합니다. 전화나 메시지를 요청할 때 이름 인식 정확도가 낮아질 수 있습니다.</string>
     <string name="pref_mijia_title">더 많은 Xiaomi Home 기기 제어</string>

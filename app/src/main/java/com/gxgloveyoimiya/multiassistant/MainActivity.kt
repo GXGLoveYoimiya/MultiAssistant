@@ -167,7 +167,7 @@ private data class MicShareState(
 private fun countEnabled(repo: SettingsRepo, isXiaomi: Boolean, micShare: MicShareState): Int {
     val general = GENERAL_KEYS.count { repo.getBool(it) }
     if (!isXiaomi) return general
-    val xiaoai = listOf(Prefs.MIJIA_DEVICES, Prefs.XIAOAI_PRIVACY, Prefs.XIAOAI_NO_CONTACTS).count { repo.getBool(it) }
+    val xiaoai = listOf(Prefs.MIJIA_DEVICES, Prefs.XIAOAI_OPEN_APPS, Prefs.XIAOAI_PRIVACY, Prefs.XIAOAI_NO_CONTACTS).count { repo.getBool(it) }
     if (!repo.getBool(Prefs.XIAOAI_FIX)) return general + xiaoai
     val mic = if (micShare.loaded) {
         if (micShare.enabled) 1 else 0
@@ -731,6 +731,13 @@ private fun FeaturesPage(
                             onCheckedChange = onToggleMicShare,
                         )
                     }
+                    PrefSwitch(
+                        repo,
+                        Prefs.XIAOAI_OPEN_APPS,
+                        MiuixIcons.Regular.Layers,
+                        stringResource(R.string.pref_open_apps_title),
+                        stringResource(R.string.pref_open_apps_sub),
+                    ) { onFeatureChanged() }
                     PrefSwitch(
                         repo,
                         Prefs.XIAOAI_PRIVACY,

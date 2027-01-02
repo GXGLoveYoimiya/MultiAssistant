@@ -48,6 +48,8 @@
     <string name="pref_xiaoai_mic_share_no_module">Módulo complementar KernelSU/Magisk (multiassistant) não detectado. Instale e ative o módulo para usar este recurso.</string>
     <string name="pref_privacy_title">Reduzir o envio de dados do Super XiaoAi</string>
     <string name="pref_privacy_sub">Bloqueia estatísticas de uso, registros e solicitações de anúncios, e não envia quantas vezes você liga para cada contato. O reconhecimento de voz e as respostas continuam usando os servidores da Xiaomi. Reinicie o Super XiaoAi para aplicar por completo.</string>
+    <string name="pref_open_apps_title">Abrir apps pelo nome</string>
+    <string name="pref_open_apps_sub">Diga ao Super XiaoAi \"打开软件\" seguido do nome de um app para abri-lo no telefone, mesmo que ele não esteja na loja de apps.</string>
     <string name="pref_no_contacts_title">Não enviar os contatos</string>
     <string name="pref_no_contacts_sub">Impede que o Super XiaoAi envie seus contatos aos servidores da Xiaomi. Os nomes podem ser reconhecidos com menos precisão ao pedir ligações ou mensagens.</string>
     <string name="pref_mijia_title">Controlar mais dispositivos do Xiaomi Home</string>

@@ -30,6 +30,9 @@ final class Prefs {
     /** 不把联系人上传到小米服务器（可能影响按名字打电话）。小爱进程 */
     static final String XIAOAI_NO_CONTACTS = "xiaoai_no_contacts";
 
+    /** 对小爱说“打开软件”加名字时，直接打开手机里同名的应用（含自己装的、商店里没有的）。小爱进程 */
+    static final String XIAOAI_OPEN_APPS = "xiaoai_open_apps";
+
     /** 用小爱控制只能由米家蓝牙控制的设备，具体设备由插件文件描述。米家+小爱进程 */
     static final String MIJIA_DEVICES = "mijia_devices";
     /** 控制过的米家设备一直保持蓝牙连接 */
